@@ -201,6 +201,9 @@ Stateless survey preview and test-validation endpoints. Allows business users to
                                                                             <li class="tocify-item level-3" data-unique="business-POSTapi-v1-business-organizations--organization_id--surveys--survey_id--preview-pages--page_id--validate">
                                             <a href="#business-POSTapi-v1-business-organizations--organization_id--surveys--survey_id--preview-pages--page_id--validate">Validate Step in Preview</a>
                                         </li>
+                                                                            <li class="tocify-item level-3" data-unique="business-POSTapi-v1-business-organizations--organization_id--surveys--survey_id--preview-pages--page_id--back">
+                                            <a href="#business-POSTapi-v1-business-organizations--organization_id--surveys--survey_id--preview-pages--page_id--back">Previous Preview Page</a>
+                                        </li>
                                                                     </ul>
                                                                                 <li class="tocify-item level-2" data-unique="business-survey-builder-pages-manage-survey-pages-localized-page-titlesdescriptions-and-page-sequence">
                                 <a href="#business-survey-builder-pages-manage-survey-pages-localized-page-titlesdescriptions-and-page-sequence">Survey Builder (Pages)
@@ -331,7 +334,7 @@ Platform moderation queue for reviewing submitted business surveys, approving or
     </ul>
 
     <ul class="toc-footer" id="last-updated">
-        <li>Last updated: October 25, 2026</li>
+        <li>Last updated: November 1, 2026</li>
     </ul>
 </div>
 
@@ -2163,7 +2166,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --data "{
     \"default_locale\": \"uz\",
     \"locales\": [
-        \"ru\"
+        \"en\"
     ],
     \"title\": [
         \"architecto\"
@@ -2196,7 +2199,7 @@ const headers = {
 let body = {
     "default_locale": "uz",
     "locales": [
-        "ru"
+        "en"
     ],
     "title": [
         "architecto"
@@ -6195,7 +6198,7 @@ Stateless survey preview and test-validation endpoints. Allows business users to
 <small class="badge badge-darkred">requires authentication</small>
 </p>
 
-<p>Previews the survey flow and initial page in the requested locale. Makes zero database writes.</p>
+<p>Previews the survey flow and initial page in the requested locale. Shares current_step, next, next_step and can_complete with participation. Makes zero database writes. Render current_step on this read; navigation is provisional until validation.</p>
 
 <span id="example-requests-GETapi-v1-business-organizations--organization_id--surveys--survey_id--preview">
 <blockquote>Example request:</blockquote>
@@ -6249,6 +6252,30 @@ fetch(url, {
         &quot;description&quot;: &quot;Xizmatlarimiz sifatini oshirish bo&lsquo;yicha fikringiz muhim&quot;,
         &quot;welcome_message&quot;: &quot;Assalomu alaykum!&quot;,
         &quot;thank_you_message&quot;: &quot;Tashakkur!&quot;
+    },
+    &quot;next&quot;: {
+        &quot;type&quot;: &quot;page&quot;,
+        &quot;id&quot;: 2
+    },
+    &quot;can_complete&quot;: false,
+    &quot;next_step&quot;: {
+        &quot;page&quot;: {
+            &quot;id&quot;: 2,
+            &quot;position&quot;: 2,
+            &quot;title&quot;: null,
+            &quot;description&quot;: null,
+            &quot;questions&quot;: []
+        },
+        &quot;progress&quot;: {
+            &quot;current_step&quot;: 2,
+            &quot;total_steps&quot;: 2,
+            &quot;percent&quot;: 100,
+            &quot;is_first_page&quot;: false,
+            &quot;is_last_page&quot;: true
+        },
+        &quot;next&quot;: {
+            &quot;type&quot;: &quot;completed&quot;
+        }
     },
     &quot;current_step&quot;: {
         &quot;page&quot;: {
@@ -6442,7 +6469,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <small class="badge badge-darkred">requires authentication</small>
 </p>
 
-<p>Test-validates answers for a specific page in preview mode without recording responses in the database.</p>
+<p>Test-validates answers using the participation navigation envelope without recording responses in the database. Render next_step after non-terminal validation. Terminal responses include next_step:null and can_complete:true. The next page's unanswered required questions do not block returning its localized, visibility-filtered payload.</p>
 
 <span id="example-requests-POSTapi-v1-business-organizations--organization_id--surveys--survey_id--preview-pages--page_id--validate">
 <blockquote>Example request:</blockquote>
@@ -6499,6 +6526,30 @@ fetch(url, {
 
 <code class="language-json" style="max-height: 300px;">{
     &quot;valid&quot;: true,
+    &quot;next&quot;: {
+        &quot;type&quot;: &quot;page&quot;,
+        &quot;id&quot;: 2
+    },
+    &quot;can_complete&quot;: false,
+    &quot;next_step&quot;: {
+        &quot;page&quot;: {
+            &quot;id&quot;: 2,
+            &quot;position&quot;: 2,
+            &quot;title&quot;: null,
+            &quot;description&quot;: null,
+            &quot;questions&quot;: []
+        },
+        &quot;progress&quot;: {
+            &quot;current_step&quot;: 2,
+            &quot;total_steps&quot;: 2,
+            &quot;percent&quot;: 100,
+            &quot;is_first_page&quot;: false,
+            &quot;is_last_page&quot;: true
+        },
+        &quot;next&quot;: {
+            &quot;type&quot;: &quot;completed&quot;
+        }
+    },
     &quot;current_step&quot;: {
         &quot;page&quot;: {
             &quot;id&quot;: 1,
@@ -6729,6 +6780,275 @@ You can check the Dev Tools console for debugging information.</code></pre>
                data-component="body">
     <br>
 <p>Answers from earlier applicable preview pages; used for conditional visibility and branching.</p>
+        </div>
+        </form>
+
+                    <h2 id="business-POSTapi-v1-business-organizations--organization_id--surveys--survey_id--preview-pages--page_id--back">Previous Preview Page</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+<p>Returns the previous page on the backend-calculated path without validating unfinished current-page answers or writing analytics records. First-page Back is a no-op.</p>
+
+<span id="example-requests-POSTapi-v1-business-organizations--organization_id--surveys--survey_id--preview-pages--page_id--back">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request POST \
+    "http://dl.test/api/v1/business/organizations/1/surveys/1/preview/pages/1/back" \
+    --header "Authorization: Bearer {YOUR_AUTH_TOKEN}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"locale\": \"uz\",
+    \"previous_answers\": {
+        \"101\": 502
+    }
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://dl.test/api/v1/business/organizations/1/surveys/1/preview/pages/1/back"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_AUTH_TOKEN}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "locale": "uz",
+    "previous_answers": {
+        "101": 502
+    }
+};
+
+fetch(url, {
+    method: "POST",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-POSTapi-v1-business-organizations--organization_id--surveys--survey_id--preview-pages--page_id--back">
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;current_step&quot;: {
+        &quot;page&quot;: {
+            &quot;id&quot;: 1
+        },
+        &quot;next&quot;: {
+            &quot;type&quot;: &quot;page&quot;,
+            &quot;id&quot;: 2
+        }
+    },
+    &quot;next&quot;: {
+        &quot;type&quot;: &quot;page&quot;,
+        &quot;id&quot;: 2
+    },
+    &quot;next_step&quot;: {
+        &quot;page&quot;: {
+            &quot;id&quot;: 2
+        }
+    },
+    &quot;can_complete&quot;: false,
+    &quot;answers&quot;: {
+        &quot;101&quot;: 502
+    },
+    &quot;previous_answers&quot;: {}
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-POSTapi-v1-business-organizations--organization_id--surveys--survey_id--preview-pages--page_id--back" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-POSTapi-v1-business-organizations--organization_id--surveys--survey_id--preview-pages--page_id--back"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-POSTapi-v1-business-organizations--organization_id--surveys--survey_id--preview-pages--page_id--back"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-POSTapi-v1-business-organizations--organization_id--surveys--survey_id--preview-pages--page_id--back" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-POSTapi-v1-business-organizations--organization_id--surveys--survey_id--preview-pages--page_id--back">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-POSTapi-v1-business-organizations--organization_id--surveys--survey_id--preview-pages--page_id--back" data-method="POST"
+      data-path="api/v1/business/organizations/{organization_id}/surveys/{survey_id}/preview/pages/{page_id}/back"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-v1-business-organizations--organization_id--surveys--survey_id--preview-pages--page_id--back', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-POSTapi-v1-business-organizations--organization_id--surveys--survey_id--preview-pages--page_id--back"
+                    onclick="tryItOut('POSTapi-v1-business-organizations--organization_id--surveys--survey_id--preview-pages--page_id--back');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-POSTapi-v1-business-organizations--organization_id--surveys--survey_id--preview-pages--page_id--back"
+                    onclick="cancelTryOut('POSTapi-v1-business-organizations--organization_id--surveys--survey_id--preview-pages--page_id--back');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-POSTapi-v1-business-organizations--organization_id--surveys--survey_id--preview-pages--page_id--back"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-black">POST</small>
+            <b><code>api/v1/business/organizations/{organization_id}/surveys/{survey_id}/preview/pages/{page_id}/back</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="POSTapi-v1-business-organizations--organization_id--surveys--survey_id--preview-pages--page_id--back"
+               value="Bearer {YOUR_AUTH_TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {YOUR_AUTH_TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="POSTapi-v1-business-organizations--organization_id--surveys--survey_id--preview-pages--page_id--back"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="POSTapi-v1-business-organizations--organization_id--surveys--survey_id--preview-pages--page_id--back"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>organization_id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="organization_id"                data-endpoint="POSTapi-v1-business-organizations--organization_id--surveys--survey_id--preview-pages--page_id--back"
+               value="1"
+               data-component="url">
+    <br>
+<p>The ID of the organization. Example: <code>1</code></p>
+            </div>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>survey_id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="survey_id"                data-endpoint="POSTapi-v1-business-organizations--organization_id--surveys--survey_id--preview-pages--page_id--back"
+               value="1"
+               data-component="url">
+    <br>
+<p>The ID of the survey. Example: <code>1</code></p>
+            </div>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>page_id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="page_id"                data-endpoint="POSTapi-v1-business-organizations--organization_id--surveys--survey_id--preview-pages--page_id--back"
+               value="1"
+               data-component="url">
+    <br>
+<p>The ID of the page. Example: <code>1</code></p>
+            </div>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>organization</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="organization"                data-endpoint="POSTapi-v1-business-organizations--organization_id--surveys--survey_id--preview-pages--page_id--back"
+               value="1"
+               data-component="url">
+    <br>
+<p>The ID of the organization. Example: <code>1</code></p>
+            </div>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>survey</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="survey"                data-endpoint="POSTapi-v1-business-organizations--organization_id--surveys--survey_id--preview-pages--page_id--back"
+               value="1"
+               data-component="url">
+    <br>
+<p>The ID of the survey. Example: <code>1</code></p>
+            </div>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>page</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="page"                data-endpoint="POSTapi-v1-business-organizations--organization_id--surveys--survey_id--preview-pages--page_id--back"
+               value="2"
+               data-component="url">
+    <br>
+<p>The ID of the current preview page. Example: <code>2</code></p>
+            </div>
+                            <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>locale</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="locale"                data-endpoint="POSTapi-v1-business-organizations--organization_id--surveys--survey_id--preview-pages--page_id--back"
+               value="uz"
+               data-component="body">
+    <br>
+<p>The preview locale. Example: <code>uz</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>previous_answers</code></b>&nbsp;&nbsp;
+<small>object</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="previous_answers"                data-endpoint="POSTapi-v1-business-organizations--organization_id--surveys--survey_id--preview-pages--page_id--back"
+               value=""
+               data-component="body">
+    <br>
+<p>Answers from earlier applicable preview pages.</p>
         </div>
         </form>
 
@@ -9668,7 +9988,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <small class="badge badge-darkred">requires authentication</small>
 </p>
 
-<p>Starts participation in an ACTIVE survey or resumes an in-progress session. Guarantees exactly one participation per user per survey (<code>UNIQUE(survey_id, user_id)</code>).</p>
+<p>Starts participation in an ACTIVE survey or resumes an in-progress session. Guarantees exactly one participation per user per survey (<code>UNIQUE(survey_id, user_id)</code>). In-progress responses share current_step, next, next_step and can_complete with preview. Render current_step; read navigation is provisional until page submission.</p>
 
 <span id="example-requests-POSTapi-v1-respondent-surveys--survey_id--participate">
 <blockquote>Example request:</blockquote>
@@ -9718,6 +10038,19 @@ fetch(url, {
 <code class="language-json" style="max-height: 300px;">{
     &quot;participation_id&quot;: 1,
     &quot;status&quot;: &quot;in_progress&quot;,
+    &quot;next&quot;: {
+        &quot;type&quot;: &quot;page&quot;,
+        &quot;id&quot;: 2
+    },
+    &quot;next_step&quot;: {
+        &quot;page&quot;: {
+            &quot;id&quot;: 2
+        },
+        &quot;next&quot;: {
+            &quot;type&quot;: &quot;completed&quot;
+        }
+    },
+    &quot;can_complete&quot;: false,
     &quot;survey&quot;: {
         &quot;id&quot;: 1,
         &quot;title&quot;: &quot;Mijozlar qoniqishi so&lsquo;rovi&quot;,
@@ -9908,7 +10241,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <small class="badge badge-darkred">requires authentication</small>
 </p>
 
-<p>Load the current survey page and answered state for an in-progress session.</p>
+<p>Load the current survey page and answered state for an in-progress session. Includes the same navigation envelope as preview; render current_step on reads and Back. Read navigation is provisional until page submission.</p>
 
 <span id="example-requests-GETapi-v1-respondent-participations--participation_id-">
 <blockquote>Example request:</blockquote>
@@ -9950,6 +10283,19 @@ fetch(url, {
 <code class="language-json" style="max-height: 300px;">{
     &quot;participation_id&quot;: 1,
     &quot;status&quot;: &quot;in_progress&quot;,
+    &quot;next&quot;: {
+        &quot;type&quot;: &quot;page&quot;,
+        &quot;id&quot;: 2
+    },
+    &quot;next_step&quot;: {
+        &quot;page&quot;: {
+            &quot;id&quot;: 2
+        },
+        &quot;next&quot;: {
+            &quot;type&quot;: &quot;completed&quot;
+        }
+    },
+    &quot;can_complete&quot;: false,
     &quot;current_step&quot;: {
         &quot;page&quot;: {
             &quot;id&quot;: 1,
@@ -10155,6 +10501,7 @@ fetch(url, {
         &quot;type&quot;: &quot;completed&quot;
     },
     &quot;can_complete&quot;: true,
+    &quot;next_step&quot;: null,
     &quot;current_step&quot;: {
         &quot;page&quot;: {
             &quot;id&quot;: 2,
@@ -11458,7 +11805,7 @@ vary: Origin
 <code class="language-json" style="max-height: 300px;">{
     &quot;status&quot;: &quot;ok&quot;,
     &quot;version&quot;: &quot;v1&quot;,
-    &quot;timestamp&quot;: &quot;2026-10-20T15:57:00+00:00&quot;
+    &quot;timestamp&quot;: &quot;2026-11-01T14:15:29+00:00&quot;
 }</code>
  </pre>
     </span>

@@ -823,13 +823,19 @@ Keyingi page 12ni sinash:
 
 `answers` required map, bo‘sh bo‘lsa `{}`. `previous_answers` optional map, faqat oldingi applicable sahifalar javoblari; ikkala map maksimum 1000 kalit. Locale optional string. Oldingi required savollar ham tekshiriladi. Kelajak/skipped page’ni preview validate qilish — `INVALID_PAGE_FLOW`.
 
-Response **200**: `{"valid":true,"current_step": Step}`. `Step` yuqoridagi `page/progress/next` shakli. Invalid answer’da success `valid:false` kelmaydi; 422 error envelope keladi.
+Response **200**: `{"valid":true,"current_step":Step,"next":{"type":"page","id":12},"next_step":Step,"can_complete":false}`. `current_step` — yuborilgan page; `next_step` — backend locale va visibility’ni hisoblab tayyorlagan keyingi page. Uning required savollariga hali javob berilmagani payload qaytarilishini bloklamaydi. Invalid answer’da success `valid:false` kelmaydi; 422 error envelope keladi.
 
-**Preview validate response keyingi page payloadini bermaydi:** `current_step` validatsiya qilingan page’ning o‘zi. `current_step.next`dan keyingi IDni oling. Hozir alohida «preview current-page GET» yo‘q; required javoblar berilmagan keyingi page validate’i ham page payload o‘rniga 422 qaytaradi.
+Terminal response: `{"valid":true,"current_step":Step,"next":{"type":"completed"},"next_step":null,"can_complete":true}`. Preview’da thank-you ekranini ko‘rsating; real participation complete endpointini chaqirmang.
 
-Shuning uchun interaktiv conditional preview renderer’i builder detail’dagi page va GET logic qoidalaridan foydalanadi: oldingi applicable answers asosida `show_question`ni hisoblaydi, faqat visible inputlarni ko‘rsatadi, keyin backend validate bilan javob/yo‘nalishni tekshiradi. Bu faqat stateless preview uchun; haqiqiy respondent frontendida visibility/nav hisoblanmaydi, backend Step ishlatiladi. Agar preview renderer’i ham har qadamda tayyor localized/visible server payload talab qilsa, hozir buning alohida APIsi yo‘q.
+GET preview ham `current_step`, `next`, `next_step`, `can_complete` qaytaradi. Start/read/Back’da `current_step`, muvaffaqiyatli non-terminal validate/save’dan keyin `next_step` render qilinadi. GET/Back’dagi yo‘nalish va `can_complete` hozircha provisional: joriy javoblar submit qilingandan keyin tasdiqlanadi. Bu contract participation bilan bir xil; frontend `show_question`, branching yoki localization’ni o‘zi hisoblamaydi.
 
-Accumulated answers va Back history frontend xotirada saqlanadi. Oldingi javob o‘zgarsa downstream preview javoblarni tozalab, yo‘lni boshidan tekshiring. GET preview qaytargan resolved matnlar/faqat birinchi page o‘zi butun keyingi preview daraxti emas; builder detail’dan tanlangan locale matnlarini oling. Respondentdagidek doimiy server preview sessiyasi yo‘q.
+### 8.3. Preview Back
+
+**`POST /api/v1/business/organizations/{organization}/surveys/{survey}/preview/pages/{page}/back`**.
+
+Body: `{"locale":"uz","previous_answers":{"101":502}}`. Faqat oldingi applicable page javoblarini yuboring; joriy tugallanmagan page javoblari kerak emas. Backend oldingi tashrif buyurilgan page’ni hisoblaydi: 10 → 12 bo‘lsa Back 10ga qaytaradi. Birinchi page’da Back no-op.
+
+Response umumiy navigation envelope va qaytilgan page formasi uchun direct `answers`, undan oldingi pagelar uchun `previous_answers` qaytaradi. `current_step`ni render qilib, shu ikki map bilan formani tiklang va keyingi so‘rov contextini yuboring. Oldingi javob tahrirlanganda downstream contextni tashlang. Preview stateless bo‘lib qoladi; participation/answer/analytics yozilmaydi.
 
 <a id="moderation"></a>
 ## 9. Moderatsiya va lifecycle APIlari
@@ -1076,7 +1082,7 @@ Response **200**:
 }
 ```
 
-Terminal save’da `next_step` yo‘q, `current_step` bor. Keyin **`POST /api/v1/respondent/participations/{participation}/complete`**, body yo‘q.
+Terminal save’da `next_step:null`, `current_step` bor. Keyin **`POST /api/v1/respondent/participations/{participation}/complete`**, body yo‘q.
 
 Response **200**:
 
@@ -1510,6 +1516,7 @@ Placeholderlar: `{organization}`, `{survey}`, `{page}`, `{question}`, `{option}`
 | PUT | `/api/v1/business/organizations/{organization}/surveys/{survey}/logic` | 7 |
 | GET | `/api/v1/business/organizations/{organization}/surveys/{survey}/preview` | 8.1 |
 | POST | `/api/v1/business/organizations/{organization}/surveys/{survey}/preview/pages/{page}/validate` | 8.2 |
+| POST | `/api/v1/business/organizations/{organization}/surveys/{survey}/preview/pages/{page}/back` | 8.3 |
 
 ### Lifecycle va moderatsiya
 

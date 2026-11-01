@@ -29,7 +29,7 @@ class RespondentParticipationController extends Controller
     /**
      * Start or Resume Participation
      *
-     * Starts participation in an ACTIVE survey or resumes an in-progress session. Guarantees exactly one participation per user per survey (`UNIQUE(survey_id, user_id)`).
+     * Starts participation in an ACTIVE survey or resumes an in-progress session. Guarantees exactly one participation per user per survey (`UNIQUE(survey_id, user_id)`). In-progress responses share current_step, next, next_step and can_complete with preview. Render current_step; read navigation is provisional until page submission.
      *
      * @authenticated
      *
@@ -40,6 +40,9 @@ class RespondentParticipationController extends Controller
      * @response 201 {
      *   "participation_id": 1,
      *   "status": "in_progress",
+     *   "next": {"type":"page","id":2},
+     *   "next_step": {"page":{"id":2},"next":{"type":"completed"}},
+     *   "can_complete": false,
      *   "survey": {
      *     "id": 1,
      *     "title": "Mijozlar qoniqishi so‘rovi",
@@ -107,7 +110,7 @@ class RespondentParticipationController extends Controller
         }
 
         $currentPage = $participation->currentPage ?? $survey->pages()->orderBy('position')->firstOrFail();
-        $step = $flow->getStep($survey, $currentPage, $participation->locale, $flow->answers($participation));
+        $navigation = $flow->navigation($survey, $currentPage, $participation->locale, $flow->answers($participation));
 
         return response()->json([
             'participation_id' => $participation->id,
@@ -118,14 +121,14 @@ class RespondentParticipationController extends Controller
                 'title' => $survey->title[$participation->locale] ?? '',
                 'welcome_message' => $survey->welcome_message[$participation->locale] ?? null,
             ],
-            'current_step' => $step,
+            ...$navigation,
         ], 201);
     }
 
     /**
      * Get Current Participation Step
      *
-     * Load the current survey page and answered state for an in-progress session.
+     * Load the current survey page and answered state for an in-progress session. Includes the same navigation envelope as preview; render current_step on reads and Back. Read navigation is provisional until page submission.
      *
      * @authenticated
      *
@@ -134,6 +137,9 @@ class RespondentParticipationController extends Controller
      * @response 200 {
      *   "participation_id": 1,
      *   "status": "in_progress",
+     *   "next": {"type":"page","id":2},
+     *   "next_step": {"page":{"id":2},"next":{"type":"completed"}},
+     *   "can_complete": false,
      *   "current_step": {
      *     "page": {
      *       "id": 1,
@@ -170,13 +176,13 @@ class RespondentParticipationController extends Controller
             throw new ApiException('Current page not found.', 'NOT_FOUND', 404);
         }
 
-        $step = $flow->getStep($participation->survey, $currentPage, $participation->locale, $flow->answers($participation));
+        $navigation = $flow->navigation($participation->survey, $currentPage, $participation->locale, $flow->answers($participation));
 
         return response()->json([
             'participation_id' => $participation->id,
             'status' => $participation->status->value,
             'locale' => $participation->locale,
-            'current_step' => $step,
+            ...$navigation,
             'answers' => $participation->answers()->with('options')->get()->mapWithKeys(fn ($answer) => [
                 $answer->question_id => [
                     'text_value' => $answer->text_value,
@@ -204,6 +210,7 @@ class RespondentParticipationController extends Controller
      * @response 200 {
      *   "next": {"type": "completed"},
      *   "can_complete": true,
+     *   "next_step": null,
      *   "current_step": {
      *     "page": {"id": 2, "position": 2, "title": "Baholash", "description": null, "questions": []},
      *     "progress": {"current_step": 2, "total_steps": 2, "percent": 100, "is_first_page": false, "is_last_page": true},

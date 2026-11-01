@@ -61,7 +61,7 @@ Non-final page response:
 }
 ```
 
-Final page response contains `next: {"type":"completed"}`, `can_complete: true`, and `current_step` for that page. This destination indicates that the client can request completion; it does not finalize participation by itself.
+Every in-progress navigation response includes `current_step`, `next`, `next_step` and `can_complete`, matching stateless preview. Non-final saves include the submitted page as `current_step` and the destination page as `next_step`. Final saves contain `next: {"type":"completed"}`, `can_complete: true`, `next_step: null`, and `current_step` for that page. This destination indicates that the client can request completion; it does not finalize participation by itself.
 
 **Contract change:** old integer/string `next` values are replaced by the typed destination above, consistently for preview and respondent flows.
 
@@ -69,7 +69,7 @@ Final page response contains `next: {"type":"completed"}`, `can_complete: true`,
 
 `GET /api/v1/respondent/participations/{participation}`
 
-An in-progress response includes `participation_id`, `status`, `locale`, `current_step`, and `answers` keyed by question ID. Each saved answer contains `text_value`, `number_value`, and `option_ids`. A completed participation returns `completed: true` without a current page.
+An in-progress response includes `participation_id`, `status`, `locale`, the shared navigation fields, and `answers` keyed by question ID. Each saved answer contains `text_value`, `number_value`, and `option_ids`. Render `current_step` on start/read/Back and `next_step` after non-final saves. Read destinations and `can_complete` are provisional until current answers are submitted. A completed participation returns `completed: true` without a current page.
 
 ## Complete
 

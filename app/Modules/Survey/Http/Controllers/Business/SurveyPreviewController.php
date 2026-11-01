@@ -6,7 +6,9 @@ use App\Exceptions\ApiException;
 use App\Http\Controllers\Controller;
 use App\Modules\Organization\Models\Organization;
 use App\Modules\Participation\Services\SurveyFlow;
+use App\Modules\Survey\Actions\BackPreviewSurveyAction;
 use App\Modules\Survey\Actions\PreviewSurveyStepAction;
+use App\Modules\Survey\Http\Requests\BackPreviewRequest;
 use App\Modules\Survey\Http\Requests\PreviewStepRequest;
 use App\Modules\Survey\Models\Survey;
 use App\Modules\Survey\Models\SurveyPage;
@@ -26,7 +28,7 @@ class SurveyPreviewController extends Controller
     /**
      * Preview Survey
      *
-     * Previews the survey flow and initial page in the requested locale. Makes zero database writes.
+     * Previews the survey flow and initial page in the requested locale. Shares current_step, next, next_step and can_complete with participation. Makes zero database writes. Render current_step on this read; navigation is provisional until validation.
      *
      * @authenticated
      *
@@ -44,6 +46,13 @@ class SurveyPreviewController extends Controller
      *     "description": "Xizmatlarimiz sifatini oshirish bo‘yicha fikringiz muhim",
      *     "welcome_message": "Assalomu alaykum!",
      *     "thank_you_message": "Tashakkur!"
+     *   },
+     *   "next": {"type":"page","id":2},
+     *   "can_complete": false,
+     *   "next_step": {
+     *     "page": {"id":2,"position":2,"title":null,"description":null,"questions":[]},
+     *     "progress": {"current_step":2,"total_steps":2,"percent":100,"is_first_page":false,"is_last_page":true},
+     *     "next": {"type":"completed"}
      *   },
      *   "current_step": {
      *     "page": {
@@ -89,6 +98,7 @@ class SurveyPreviewController extends Controller
 
         app(SurveyLogicValidator::class)->validate($survey, $survey->logicRules()->get()->toArray());
         $step = $flow->getInitialStep($survey, $locale);
+        $page = $survey->pages->firstWhere('id', $step['page']['id']);
 
         return response()->json([
             'survey' => [
@@ -100,14 +110,14 @@ class SurveyPreviewController extends Controller
                 'welcome_message' => $survey->welcome_message[$locale] ?? null,
                 'thank_you_message' => $survey->thank_you_message[$locale] ?? null,
             ],
-            'current_step' => $step,
+            ...$flow->navigation($survey, $page, $locale),
         ]);
     }
 
     /**
      * Validate Step in Preview
      *
-     * Test-validates answers for a specific page in preview mode without recording responses in the database.
+     * Test-validates answers using the participation navigation envelope without recording responses in the database. Render next_step after non-terminal validation. Terminal responses include next_step:null and can_complete:true. The next page's unanswered required questions do not block returning its localized, visibility-filtered payload.
      *
      * @authenticated
      *
@@ -121,6 +131,13 @@ class SurveyPreviewController extends Controller
      *
      * @response 200 {
      *   "valid": true,
+     *   "next": {"type":"page","id":2},
+     *   "can_complete": false,
+     *   "next_step": {
+     *     "page": {"id":2,"position":2,"title":null,"description":null,"questions":[]},
+     *     "progress": {"current_step":2,"total_steps":2,"percent":100,"is_first_page":false,"is_last_page":true},
+     *     "next": {"type":"completed"}
+     *   },
      *   "current_step": {
      *     "page": {
      *       "id": 1,
@@ -161,6 +178,44 @@ class SurveyPreviewController extends Controller
         $locale = (string) $request->input('locale', $survey->default_locale);
 
         return response()->json($action->execute($survey, $page, $locale, $request->validated('answers'), $request->validated('previous_answers', [])));
+    }
+
+    /**
+     * Previous Preview Page
+     *
+     * Returns the previous page on the backend-calculated path without validating unfinished current-page answers or writing analytics records. First-page Back is a no-op.
+     *
+     * @authenticated
+     *
+     * @urlParam organization int required The ID of the organization. Example: 1
+     * @urlParam survey int required The ID of the survey. Example: 1
+     * @urlParam page int required The ID of the current preview page. Example: 2
+     *
+     * @bodyParam locale string The preview locale. Example: uz
+     * @bodyParam previous_answers object Answers from earlier applicable preview pages. Example: {"101": 502}
+     *
+     * @response 200 {"current_step":{"page":{"id":1},"next":{"type":"page","id":2}},"next":{"type":"page","id":2},"next_step":{"page":{"id":2}},"can_complete":false,"answers":{"101":502},"previous_answers":{}}
+     */
+    public function back(
+        BackPreviewRequest $request,
+        Organization $organization,
+        Survey $survey,
+        SurveyPage $page,
+        BackPreviewSurveyAction $action,
+    ): JsonResponse {
+        $this->authorize('view', $organization);
+        $this->validateBelongsToOrg($survey, $organization);
+
+        if ($page->survey_id !== $survey->id) {
+            throw new ApiException('Page does not belong to survey.', 'NOT_FOUND', 404);
+        }
+
+        return response()->json($action->execute(
+            $survey,
+            $page,
+            (string) $request->input('locale', $survey->default_locale),
+            $request->validated('previous_answers', []),
+        ));
     }
 
     protected function validateBelongsToOrg(Survey $survey, Organization $organization): void

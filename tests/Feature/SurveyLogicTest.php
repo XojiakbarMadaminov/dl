@@ -12,6 +12,7 @@ use App\Modules\Survey\Models\SurveyQuestion;
 use App\Modules\Survey\Models\SurveyQuestionOption;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Testing\TestResponse;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class SurveyLogicTest extends TestCase
@@ -235,6 +236,146 @@ class SurveyLogicTest extends TestCase
             'previous_answers' => [$this->questions[0]->id => $this->options[1]->id],
             'answers' => [$this->questions[2]->id => 4],
         ])->assertOk()->assertJsonPath('current_step.next.type', 'completed');
+        $this->assertDatabaseCount('participations', 0);
+        $this->assertDatabaseCount('answers', 0);
+    }
+
+    public static function navigationScenarios(): array
+    {
+        return [['linear'], ['hidden'], ['jump'], ['early'], ['priority']];
+    }
+
+    #[DataProvider('navigationScenarios')]
+    public function test_preview_and_participation_return_identical_navigation(string $scenario): void
+    {
+        $complete = $this->jumpRule();
+        $complete['action'] = 'complete';
+        $complete['priority'] = 5;
+        unset($complete['target_page_id']);
+        $this->rules(match ($scenario) {
+            'hidden' => [$this->visibilityRule()],
+            'jump' => [$this->jumpRule(), $this->visibilityRule()],
+            'early' => [$complete],
+            'priority' => [$this->jumpRule(), $complete],
+            default => [],
+        });
+        $keys = array_flip(['current_step', 'next', 'next_step', 'can_complete']);
+        $initial = $this->getJson("{$this->builder}/preview")->assertOk();
+        $answers = [$this->questions[0]->id => $this->options[1]->id];
+        $preview = $this->postJson("{$this->builder}/preview/pages/{$this->pages[0]->id}/validate", ['answers' => $answers])
+            ->assertOk()->assertJsonPath('valid', true);
+        if (in_array($scenario, ['early', 'priority'], true)) {
+            $preview->assertJsonPath('can_complete', true)->assertJsonPath('next_step', null);
+        } else {
+            $nextIndex = $scenario === 'jump' ? 2 : 1;
+            $preview->assertJsonPath('can_complete', false)->assertJsonPath('next_step.page.id', $this->pages[$nextIndex]->id);
+            if ($scenario === 'hidden') {
+                $preview->assertJsonCount(0, 'next_step.page.questions');
+            }
+        }
+        $this->assertDatabaseCount('participations', 0);
+        $this->assertDatabaseCount('answers', 0);
+        $this->assertDatabaseCount('answer_options', 0);
+
+        $this->survey->update(['status' => SurveyStatus::ACTIVE]);
+        $start = $this->actingAs($this->respondent)->postJson("/api/v1/respondent/surveys/{$this->survey->id}/participate")->assertCreated();
+        $this->assertSame(array_intersect_key($initial->json(), $keys), array_intersect_key($start->json(), $keys));
+        $participation = '/api/v1/respondent/participations/'.$start->json('participation_id');
+        $saved = $this->save($participation, 0, $this->options[1]->id)->assertOk();
+        $this->assertSame(array_intersect_key($preview->json(), $keys), array_intersect_key($saved->json(), $keys));
+
+        if (! $saved->json('can_complete')) {
+            $nextPageId = $saved->json('next.id');
+            $back = $this->postJson("{$participation}/back")->assertOk();
+            $previewBack = $this->actingAs($this->owner)->postJson("{$this->builder}/preview/pages/{$nextPageId}/back", ['previous_answers' => $answers])
+                ->assertOk()->assertJsonPath('answers.'.$this->questions[0]->id, $this->options[1]->id)
+                ->assertJsonPath('previous_answers', []);
+            $this->assertSame(array_intersect_key($back->json(), $keys), array_intersect_key($previewBack->json(), $keys));
+        }
+    }
+
+    public function test_preview_returns_localized_next_page_before_its_required_answers_are_supplied(): void
+    {
+        $this->actingAs($this->owner);
+        $this->survey->update(['locales' => ['uz', 'ru'], 'title' => ['uz' => 'Survey', 'ru' => 'Опрос']]);
+        $this->questions[1]->update(['title' => ['uz' => 'Savol', 'ru' => 'Вопрос']]);
+        $this->postJson("{$this->builder}/preview/pages/{$this->pages[0]->id}/validate", [
+            'locale' => 'ru', 'answers' => [$this->questions[0]->id => $this->options[0]->id],
+        ])->assertOk()->assertJsonPath('next_step.page.questions.0.title', 'Вопрос')
+            ->assertJsonPath('next_step.page.questions.0.is_required', true);
+        $this->postJson("{$this->builder}/preview/pages/{$this->pages[1]->id}/validate", [
+            'previous_answers' => [$this->questions[0]->id => $this->options[0]->id], 'answers' => [],
+        ])->assertUnprocessable()->assertJsonPath('error.code', 'INVALID_ANSWER');
+    }
+
+    public function test_preview_terminal_validation_and_error_responses_match_participation(): void
+    {
+        $this->rules([$this->jumpRule()]);
+        $previous = [$this->questions[0]->id => $this->options[1]->id];
+        $preview = $this->postJson("{$this->builder}/preview/pages/{$this->pages[2]->id}/validate", [
+            'previous_answers' => $previous, 'answers' => [$this->questions[2]->id => 5],
+        ])->assertOk()->assertJsonPath('can_complete', true)->assertJsonPath('next_step', null);
+        $invalid = $this->postJson("{$this->builder}/preview/pages/{$this->pages[2]->id}/validate", [
+            'previous_answers' => $previous, 'answers' => [$this->questions[2]->id => 6],
+        ])->assertUnprocessable();
+        $this->assertDatabaseCount('participations', 0);
+        $this->assertDatabaseCount('answers', 0);
+        $participation = $this->start();
+        $this->save($participation, 0, $this->options[1]->id)->assertOk();
+        $this->assertSame($invalid->json(), $this->save($participation, 2, 6)->assertUnprocessable()->json());
+        $saved = $this->save($participation, 2, 5)->assertOk();
+        $keys = array_flip(['current_step', 'next', 'next_step', 'can_complete']);
+        $this->assertSame(array_intersect_key($preview->json(), $keys), array_intersect_key($saved->json(), $keys));
+        $read = $this->getJson($participation)->assertOk();
+        $this->assertSame(array_intersect_key($saved->json(), $keys), array_intersect_key($read->json(), $keys));
+    }
+
+    public function test_preview_back_is_no_op_on_first_page_and_branch_edits_return_the_new_visible_page(): void
+    {
+        $this->rules([$this->jumpRule(), $this->visibilityRule()]);
+        $this->postJson("{$this->builder}/preview/pages/{$this->pages[0]->id}/back")
+            ->assertOk()->assertJsonPath('current_step.page.id', $this->pages[0]->id);
+        $back = $this->postJson("{$this->builder}/preview/pages/{$this->pages[2]->id}/back", [
+            'previous_answers' => [$this->questions[0]->id => $this->options[1]->id],
+        ])->assertOk()->assertJsonPath('current_step.page.id', $this->pages[0]->id);
+        $this->postJson("{$this->builder}/preview/pages/{$this->pages[0]->id}/validate", [
+            'previous_answers' => $back->json('previous_answers'),
+            'answers' => [$this->questions[0]->id => $this->options[0]->id],
+        ])->assertOk()->assertJsonPath('next_step.page.id', $this->pages[1]->id)
+            ->assertJsonCount(1, 'next_step.page.questions');
+        $this->assertDatabaseCount('participations', 0);
+        $this->assertDatabaseCount('answers', 0);
+    }
+
+    public function test_preview_back_guards_context_locale_and_organization_access(): void
+    {
+        $this->rules([$this->jumpRule()]);
+        $url = "{$this->builder}/preview/pages/{$this->pages[1]->id}/back";
+        $this->postJson($url, ['previous_answers' => [$this->questions[0]->id => $this->options[1]->id]])
+            ->assertUnprocessable()->assertJsonPath('error.code', 'INVALID_PAGE_FLOW');
+        $this->postJson($url)->assertUnprocessable()->assertJsonPath('error.code', 'INVALID_ANSWER');
+        $this->postJson($url, ['previous_answers' => 'bad'])->assertUnprocessable()->assertJsonPath('error.code', 'VALIDATION_ERROR');
+        $this->postJson("{$this->builder}/preview/pages/{$this->pages[0]->id}/back", ['locale' => 'ru'])
+            ->assertUnprocessable()->assertJsonPath('error.code', 'UNSUPPORTED_SURVEY_LOCALE');
+        $this->actingAs($this->respondent)->postJson($url)->assertForbidden();
+        $other = (new CreateOrganizationAction)->execute('Other Org', $this->owner, '234567890');
+        $this->actingAs($this->owner)->postJson("/api/v1/business/organizations/{$other->id}/surveys/{$this->survey->id}/preview/pages/{$this->pages[0]->id}/back")
+            ->assertNotFound();
+    }
+
+    public function test_preview_back_restores_the_returned_page_answers_and_prunes_its_previous_context(): void
+    {
+        $this->actingAs($this->owner);
+        $previous = [$this->questions[0]->id => $this->options[0]->id];
+        $back = $this->postJson("{$this->builder}/preview/pages/{$this->pages[2]->id}/back", [
+            'previous_answers' => $previous + [$this->questions[1]->id => 'Saved text'],
+        ])->assertOk()->assertJsonPath('current_step.page.id', $this->pages[1]->id)
+            ->assertJsonPath('answers', [(string) $this->questions[1]->id => 'Saved text'])
+            ->assertJsonPath('previous_answers', $previous);
+        $this->postJson("{$this->builder}/preview/pages/{$this->pages[1]->id}/back", [
+            'previous_answers' => $back->json('previous_answers'),
+        ])->assertOk()->assertJsonPath('current_step.page.id', $this->pages[0]->id)
+            ->assertJsonPath('answers', $previous)->assertJsonPath('previous_answers', []);
         $this->assertDatabaseCount('participations', 0);
         $this->assertDatabaseCount('answers', 0);
     }

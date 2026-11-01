@@ -156,6 +156,8 @@ Endpoint: `GET /api/v1/business/organizations/{organization}/surveys/{survey}/pr
 To test validate respondent inputs on a specific page:
 Supply `previous_answers` for earlier applicable pages when testing later conditional pages; preview creates no participation/answer records.
 Endpoint: `POST /api/v1/business/organizations/{organization}/surveys/{survey}/preview/pages/{page}/validate`
+
+Preview uses the same `current_step`, `next`, nullable `next_step` and `can_complete` envelope as participation. Render the localized, visibility-filtered `next_step` after non-terminal validation. Use `POST .../preview/pages/{page}/back` with `previous_answers` for backend-calculated Back navigation. See [the preview contract](API-SURVEY-LOGIC.md#stateless-preview) for request context and form restoration.
 ```json
 {
   "locale": "uz",

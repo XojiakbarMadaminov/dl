@@ -124,6 +124,26 @@ class SurveyFlow
         return $this->getStep($survey, $firstPage, $locale);
     }
 
+    /**
+     * Shared navigation envelope for participation and stateless preview.
+     * On reads the destination is provisional until page answers are submitted.
+     *
+     * @return array{current_step: array, next: array, next_step: array|null, can_complete: bool}
+     */
+    public function navigation(Survey $survey, SurveyPage $page, string $locale, array $answers = []): array
+    {
+        $step = $this->getStep($survey, $page, $locale, $answers);
+        $canComplete = $step['next']['type'] === 'completed';
+        $nextPage = $canComplete ? null : $survey->pages->firstWhere('id', $step['next']['id']);
+
+        return [
+            'current_step' => $step,
+            'next' => $step['next'],
+            'next_step' => $nextPage === null ? null : $this->getStep($survey, $nextPage, $locale, $answers),
+            'can_complete' => $canComplete,
+        ];
+    }
+
     /** @param array<int|string, mixed> $answers */
     public function isVisible(Survey $survey, int $questionId, array $answers): bool
     {

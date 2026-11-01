@@ -157,6 +157,13 @@ Details and explicit architecture conflicts: `docs/AUDIT-DOCS-CODE.md`.
 - [x] Check reached-page authorization before answer validation and preserve its stable flow error code.
 - [x] Connect configured auth/API rate limits to routes and preserve HTTP retry headers in structured errors.
 
+## Preview / participation navigation parity — 2026-11-01
+
+- [x] Share the `current_step`, typed `next`, nullable `next_step` and `can_complete` envelope across preview and in-progress participation navigation.
+- [x] Return localized, visibility-filtered next-page payloads from preview validation without validating unanswered destination questions.
+- [x] Add stateless backend-calculated preview Back with earlier-answer context and form restoration.
+- [x] Verify response parity for linear flow, hidden required questions, branching, priority, early completion and Back without preview analytics writes; update frontend and generated API documentation.
+
 ## Future phases — do not implement until explicitly approved
 
 - [ ] Same-page reactive visibility, nested groups and additional advanced operators.

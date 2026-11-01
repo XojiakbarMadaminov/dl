@@ -58,6 +58,7 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
         // Preview
         Route::get('surveys/{survey}/preview', [SurveyPreviewController::class, 'show']);
         Route::post('surveys/{survey}/preview/pages/{page}/validate', [SurveyPreviewController::class, 'validateStep']);
+        Route::post('surveys/{survey}/preview/pages/{page}/back', [SurveyPreviewController::class, 'back']);
 
         // Pages
         Route::post('surveys/{survey}/pages', [SurveyPageController::class, 'store']);

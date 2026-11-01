@@ -44,6 +44,12 @@ Welcome to the Dialog API documentation for frontend engineers. This guide is yo
 - **CSRF Cookie Endpoint**: `http://localhost:8000/sanctum/csrf-cookie`
 - **Documentation Web View**: `http://localhost:8000/docs`
 
+### Postman setup
+
+Import `postman/Dialog_API_Collection.postman_collection.json`. The collection defaults to the dev host, `https://dialog-api-dev.duckdns.org`; import/select `postman/Dialog_Local_Environment.postman_environment.json` for local testing. In Postman, `baseUrl` is the **host only**, without `/api/v1` or a trailing slash, because each request already contains `/api/v1`.
+
+Copy the `token` returned by register/login into the `token` variable in the selected environment (or collection variables if no environment is selected). Authenticated requests inherit `Bearer {{token}}`. Replace the token when switching business/respondent/admin users. Fill the ID variables from actual API responses in that environment; IDs in request/response examples are illustrative. `public/docs/collection.json` is the same importable collection served with the HTML documentation.
+
 ### Local frontend CORS
 
 In `local`/`testing`, HTTP and HTTPS origins on `localhost`, `127.0.0.1` and `[::1]` are allowed on any port (for example 3000, 5173 or 4200). Preflight OPTIONS allows the API methods and Authorization/JSON headers without requiring login. The actual request still requires a valid Bearer token where applicable. CORS headers also accompany API validation/authentication errors, so the frontend can read their error envelopes.
@@ -81,7 +87,7 @@ Run `php artisan migrate:fresh --seed` to initialize the database with predictab
 ## 5. Golden Rules for Frontend Engineers
 
 1. **Backend Owns Navigation**:
-   Never calculate the next survey page on the client. Read typed `next` destinations from the backend; render `next_step` after non-final saves and `current_step` on preview/current-page reads.
+   Preview and participation share `current_step`, typed `next`, nullable `next_step` and `can_complete`. Render `current_step` on start/read/Back and `next_step` after non-final page submissions (including preview validation). Backend resolves localization, visibility, branching and Back; clients never evaluate survey rules. See [stateless preview](API-SURVEY-LOGIC.md#stateless-preview).
 2. **Handle the Standard Error Envelope**:
    All error responses have the format `{"error": {"code": "...", "message": "...", "fields": {...}}}`. Field errors map directly to input validation states.
 3. **Surveys are Immutable Once Live**:

@@ -71,7 +71,7 @@ Malformed payloads return 422 `VALIDATION_ERROR`. Invalid references, operators,
 
 ## Participation and navigation
 
-Existing start, read, page save and complete endpoints keep their typed destinations:
+Preview and in-progress participation start, read, page save and Back responses share four navigation fields: `current_step`, typed `next`, nullable `next_step`, and `can_complete`. They are built by the same `SurveyFlow::navigation` method. Completed participation responses retain their existing completion envelope.
 
 ```json
 {"next":{"type":"page","id":12},"can_complete":false,"next_step":{"page":{"id":12}}}
@@ -81,7 +81,7 @@ Existing start, read, page save and complete endpoints keep their typed destinat
 {"next":{"type":"completed"},"can_complete":true,"current_step":{"page":{"id":10}}}
 ```
 
-These snippets show routing fields only; normal localized question payloads and progress remain present. The frontend must save the page and use the resulting destination. `next` on a read/initial preview is provisional until the current page's answers are submitted.
+These snippets show routing fields only; normal localized question payloads and progress remain present. Every navigation response includes `current_step`; terminal destinations include `next_step: null`. On submit, render `next_step` when `can_complete` is false; otherwise offer completion. On initial/read/Back responses, render `current_step`. `next` and `can_complete` on reads are provisional until the current page's answers are submitted; they do not validate or finalize answers. Do not automatically advance using `next_step.next`.
 
 - Only visible questions appear in respondent payloads; hidden required questions do not block saving/completion. Hidden/unknown answer keys are ignored, not persisted.
 - A page may contain zero visible questions. Save it with `{"answers":{}}` to continue. Empty physical pages are still rejected before review.
@@ -104,7 +104,13 @@ These snippets show routing fields only; normal localized question payloads and 
 }
 ```
 
-`previous_answers` uses the same direct scalar/array format as normal page answers and belongs to earlier applicable pages. The action validates earlier pages and the current page, applies the same visibility/navigation engine, and returns `valid` plus `current_step`. No participation, answer or analytics records are created. Keep accumulated preview answers and visited-page history in frontend memory; restart or prune them after editing earlier answers. Initial preview still uses GET `/preview`.
+`previous_answers` uses the same direct scalar/array format as normal page answers and belongs to earlier applicable pages. The action validates earlier pages and the current page, applies the same visibility/navigation engine, and returns `valid: true` plus the shared navigation envelope. `current_step` is the submitted page; `next_step` is the fully localized next page with only visible questions, ready to render even when its required questions have not been answered. Terminal destinations return `can_complete: true` and `next_step: null`. Preview completion displays the survey's thank-you content locally; it does not call the real participation complete endpoint.
+
+Initial preview uses GET `/preview` and returns `survey` plus the same navigation fields. Render `current_step` initially. No participation, answer or analytics records are created, and no frontend rule evaluation or builder-page localization is needed.
+
+`POST {base}/preview/pages/{page}/back` accepts optional `locale` and `previous_answers`, using the same earlier-page answer context as validation. Do not send unfinished current-page answers. The backend derives the visited prefix of the forward-only path, validates earlier pages, and returns the actual previous applicable page as `current_step`; first-page Back is a no-op. Missing required earlier answers, future/skipped answer context, invalid rules, foreign resources and unauthorized organizations are rejected using the existing error envelope.
+
+Back also returns direct scalar/array `answers` for the returned page and `previous_answers` containing only pages before it. Use these fields to restore the form and as context for the next validate/Back request. Keep accumulated preview answers in memory and discard downstream context after editing earlier pages. This stateless transport differs from persisted participation storage; navigation and question rendering remain backend-owned in both modes.
 
 ## Publish validation and editing references
 

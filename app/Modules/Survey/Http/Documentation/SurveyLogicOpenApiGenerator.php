@@ -9,6 +9,16 @@ class SurveyLogicOpenApiGenerator extends OpenApiGenerator
 {
     public function pathItem(array $pathItem, array $groupedEndpoints, OutputEndpointData $endpoint): array
     {
+        foreach ($pathItem['responses'] ?? [] as $status => $response) {
+            if ((int) $status >= 200 && (int) $status < 300 && isset($response['content']['application/json']['schema']['properties']['next_step'])) {
+                $schema = &$pathItem['responses'][$status]['content']['application/json']['schema'];
+                $schema['properties']['next_step']['type'] = 'object';
+                $schema['properties']['next_step']['nullable'] = true;
+                $schema['required'] = array_values(array_unique(array_merge($schema['required'] ?? [], ['current_step', 'next', 'next_step', 'can_complete'])));
+                unset($schema);
+            }
+        }
+
         if ($endpoint->httpMethods[0] !== 'PUT' || ! str_ends_with($endpoint->uri, '/surveys/{survey_id}/logic')) {
             return $pathItem;
         }

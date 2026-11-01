@@ -1,17 +1,58 @@
 {
     "variable": [
         {
-            "id": "baseUrl",
             "key": "baseUrl",
-            "type": "string",
-            "name": "string",
-            "value": "http:\/\/dl.test"
+            "value": "https:\/\/dialog-api-dev.duckdns.org",
+            "description": "Host only; do not append \/api\/v1 or a trailing slash.",
+            "type": "string"
+        },
+        {
+            "key": "token",
+            "value": "",
+            "description": "Sanctum plainTextToken returned by register\/login for the current actor.",
+            "type": "string"
+        },
+        {
+            "key": "organizationId",
+            "value": "",
+            "description": "Organization ID from the selected environment.",
+            "type": "string"
+        },
+        {
+            "key": "surveyId",
+            "value": "",
+            "description": "Survey ID from the selected environment.",
+            "type": "string"
+        },
+        {
+            "key": "pageId",
+            "value": "",
+            "description": "Page ID from builder or respondent current_step\/next_step.",
+            "type": "string"
+        },
+        {
+            "key": "questionId",
+            "value": "",
+            "description": "Question ID belonging to the selected survey.",
+            "type": "string"
+        },
+        {
+            "key": "optionId",
+            "value": "",
+            "description": "Option ID belonging to the selected choice question.",
+            "type": "string"
+        },
+        {
+            "key": "participationId",
+            "value": "",
+            "description": "Participation ID returned by respondent participate.",
+            "type": "string"
         }
     ],
     "info": {
         "name": "Dialog API Collection",
-        "_postman_id": "fed59842-39cc-4171-bc35-26a1879026a9",
-        "description": "Dialog Survey Platform API collection for frontend engineers",
+        "_postman_id": "94246bea-eedc-4433-adc9-202d884a4954",
+        "description": "Dialog API collection for frontend integration. Updated 2026-11-01 against the registered Laravel API routes.\n\nSet baseUrl to the host only, without \/api\/v1 or a trailing slash. Default: https:\/\/dialog-api-dev.duckdns.org. Local: http:\/\/localhost:8000.\n\nRegister or log in, then copy response.token into the token variable. All authenticated requests inherit Bearer {{token}}. To switch business\/respondent\/admin context, log in as the intended user and replace token; admin routes require a platform admin.\n\nFill organizationId, surveyId, pageId, questionId, optionId and participationId using IDs returned by this environment's API. Example IDs inside request\/response bodies are illustrative and must be replaced with the actual survey's IDs. No local or dev database IDs are assumed.\n\nLocalized builder fields are objects keyed by uz, ru, en. Every selected locale requires a survey title. Survey creation also creates the first page; read survey.pages[0].id from the response.\n\nPUT \/surveys\/:survey_id\/logic replaces the entire rule set atomically; include all rules to retain. {\"rules\":[]} clears all rules. Rules can change only in draft\/changes_requested. Visibility uses earlier-page answers; navigation moves forward only. The frontend follows backend next\/current_step\/next_step destinations.\n\nFull request\/response and integration guide: docs\/FRONTEND-API-HANDBOOK.md. API runtime availability depends on deployment; importing this collection does not deploy routes.",
         "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json",
         "version": "1.0.0"
     },
@@ -42,7 +83,12 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"name\":\"Dilshod Karimov\",\"email\":\"owner@dialog.uz\",\"password\":\"Secret123!\",\"password_confirmation\":\"Secret123!\",\"locale\":\"uz\"}"
+                            "raw": "{\n    \"name\": \"Dilshod Karimov\",\n    \"email\": \"owner@dialog.uz\",\n    \"password\": \"Secret123!\",\n    \"password_confirmation\": \"Secret123!\",\n    \"locale\": \"uz\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
                         },
                         "description": "Create only a user account with email and password. To create an organization, use the authenticated POST \/api\/v1\/business\/organizations endpoint with name and inn after registration.",
                         "auth": {
@@ -86,7 +132,12 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"email\":\"owner@dialog.uz\",\"password\":\"Secret123!\",\"device_name\":\"Android\"}"
+                            "raw": "{\n    \"email\": \"owner@dialog.uz\",\n    \"password\": \"Secret123!\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
                         },
                         "description": "Authenticate with email and password to receive a Sanctum bearer token and user profile.",
                         "auth": {
@@ -248,7 +299,12 @@
                                 ],
                                 "body": {
                                     "mode": "raw",
-                                    "raw": "{\"name\":\"Dialog Analytics Group\",\"inn\":\"123456789\"}"
+                                    "raw": "{\n    \"name\": \"Dialog Analytics Group\",\n    \"inn\": \"123456789\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
                                 },
                                 "description": "Create a new organization with a name and unique INN after user registration. The authenticated user automatically becomes the OWNER."
                             },
@@ -277,16 +333,9 @@
                                     "raw": "{{baseUrl}}\/api\/v1\/business\/organizations\/:organization_id",
                                     "variable": [
                                         {
-                                            "id": "organization_id",
                                             "key": "organization_id",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
-                                        },
-                                        {
-                                            "id": "organization",
-                                            "key": "organization",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
+                                            "value": "{{organizationId}}",
+                                            "description": "Use organizationId from this environment; no example database ID is assumed."
                                         }
                                     ]
                                 },
@@ -329,16 +378,9 @@
                                     "raw": "{{baseUrl}}\/api\/v1\/business\/organizations\/:organization_id",
                                     "variable": [
                                         {
-                                            "id": "organization_id",
                                             "key": "organization_id",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
-                                        },
-                                        {
-                                            "id": "organization",
-                                            "key": "organization",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
+                                            "value": "{{organizationId}}",
+                                            "description": "Use organizationId from this environment; no example database ID is assumed."
                                         }
                                     ]
                                 },
@@ -355,7 +397,12 @@
                                 ],
                                 "body": {
                                     "mode": "raw",
-                                    "raw": "{\"name\":\"Dialog Analytics Worldwide\",\"inn\":\"123456789\"}"
+                                    "raw": "{\n    \"name\": \"Dialog Analytics Worldwide\",\n    \"inn\": \"123456789\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
                                 },
                                 "description": "Update organization details. Requires OWNER or MANAGER role in the organization."
                             },
@@ -397,16 +444,9 @@
                                     "raw": "{{baseUrl}}\/api\/v1\/business\/organizations\/:organization_id\/surveys?page=1",
                                     "variable": [
                                         {
-                                            "id": "organization_id",
                                             "key": "organization_id",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
-                                        },
-                                        {
-                                            "id": "organization",
-                                            "key": "organization",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
+                                            "value": "{{organizationId}}",
+                                            "description": "Use organizationId from this environment; no example database ID is assumed."
                                         }
                                     ]
                                 },
@@ -428,7 +468,7 @@
                                 {
                                     "header": [],
                                     "code": 200,
-                                    "body": "{\n  \"data\": [\n    {\n      \"id\": 1,\n      \"organization_id\": 1,\n      \"status\": \"draft\",\n      \"default_locale\": \"uz\",\n      \"locales\": [\"uz\", \"ru\", \"en\"],\n      \"title\": {\n        \"uz\": \"Mijozlar qoniqishi so\u2018rovi\",\n        \"ru\": \"\u041e\u043f\u0440\u043e\u0441 \u0443\u0434\u043e\u0432\u043b\u0435\u0442\u0432\u043e\u0440\u0435\u043d\u043d\u043e\u0441\u0442\u0438 \u043a\u043b\u0438\u0435\u043d\u0442\u043e\u0432\",\n        \"en\": \"Customer Satisfaction Survey\"\n      },\n      \"description\": null,\n      \"welcome_message\": null,\n      \"thank_you_message\": null,\n      \"internal_note\": \"Q4 Survey\",\n      \"published_at\": null,\n      \"closed_at\": null,\n      \"archived_at\": null,\n      \"created_at\": \"2026-10-17T12:00:00.000000Z\"\n    }\n  ],\n  \"links\": {\n    \"first\": \"http:\/\/localhost:8000\/api\/v1\/business\/organizations\/1\/surveys?page=1\",\n    \"last\": \"http:\/\/localhost:8000\/api\/v1\/business\/organizations\/1\/surveys?page=1\",\n    \"prev\": null,\n    \"next\": null\n  },\n  \"meta\": {\n    \"current_page\": 1,\n    \"from\": 1,\n    \"last_page\": 1,\n    \"per_page\": 20,\n    \"to\": 1,\n    \"total\": 1\n  }\n}",
+                                    "body": "{\n  \"data\": [\n    {\n      \"id\": 1,\n      \"organization_id\": 1,\n      \"status\": \"draft\",\n      \"default_locale\": \"uz\",\n      \"locales\": [\"uz\", \"ru\", \"en\"],\n      \"title\": {\n        \"uz\": \"Mijozlar qoniqishi so‘rovi\",\n        \"ru\": \"Опрос удовлетворенности клиентов\",\n        \"en\": \"Customer Satisfaction Survey\"\n      },\n      \"description\": null,\n      \"welcome_message\": null,\n      \"thank_you_message\": null,\n      \"internal_note\": \"Q4 Survey\",\n      \"published_at\": null,\n      \"closed_at\": null,\n      \"archived_at\": null,\n      \"created_at\": \"2026-10-17T12:00:00.000000Z\"\n    }\n  ],\n  \"links\": {\n    \"first\": \"http:\/\/localhost:8000\/api\/v1\/business\/organizations\/1\/surveys?page=1\",\n    \"last\": \"http:\/\/localhost:8000\/api\/v1\/business\/organizations\/1\/surveys?page=1\",\n    \"prev\": null,\n    \"next\": null\n  },\n  \"meta\": {\n    \"current_page\": 1,\n    \"from\": 1,\n    \"last_page\": 1,\n    \"per_page\": 20,\n    \"to\": 1,\n    \"total\": 1\n  }\n}",
                                     "name": ""
                                 }
                             ]
@@ -443,16 +483,9 @@
                                     "raw": "{{baseUrl}}\/api\/v1\/business\/organizations\/:organization_id\/surveys",
                                     "variable": [
                                         {
-                                            "id": "organization_id",
                                             "key": "organization_id",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
-                                        },
-                                        {
-                                            "id": "organization",
-                                            "key": "organization",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
+                                            "value": "{{organizationId}}",
+                                            "description": "Use organizationId from this environment; no example database ID is assumed."
                                         }
                                     ]
                                 },
@@ -469,7 +502,12 @@
                                 ],
                                 "body": {
                                     "mode": "raw",
-                                    "raw": "{\"default_locale\":\"uz\",\"locales\":[\"ru\"],\"title\":[\"architecto\"],\"description\":[\"architecto\"],\"welcome_message\":[\"architecto\"],\"thank_you_message\":[\"architecto\"],\"internal_note\":\"Q4 2026 Customer Satisfaction Track\"}"
+                                    "raw": "{\n    \"default_locale\": \"uz\",\n    \"locales\": [\n        \"uz\",\n        \"ru\",\n        \"en\"\n    ],\n    \"title\": {\n        \"uz\": \"Mijozlar qoniqishi so‘rovi\",\n        \"ru\": \"Опрос удовлетворенности клиентов\",\n        \"en\": \"Customer Satisfaction Survey\"\n    },\n    \"description\": {\n        \"uz\": \"Xizmatlar sifatini yaxshilash bo‘yicha fikringiz\",\n        \"ru\": \"Ваше мнение для улучшения качества сервиса\",\n        \"en\": \"Your feedback to improve service quality\"\n    },\n    \"welcome_message\": {\n        \"uz\": \"Assalomu alaykum! So‘rovnomamizga xush kelibsiz.\",\n        \"ru\": \"Добро пожаловать в наш опрос!\",\n        \"en\": \"Welcome to our satisfaction survey!\"\n    },\n    \"thank_you_message\": {\n        \"uz\": \"Ishtirokingiz uchun katta rahmat!\",\n        \"ru\": \"Спасибо за участие!\",\n        \"en\": \"Thank you for your valuable participation!\"\n    },\n    \"internal_note\": \"Q4 2026 Customer Satisfaction Track\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
                                 },
                                 "description": "Create a new draft survey within an organization. Selected locales must be a subset of [uz, ru, en], and default_locale must belong to selected locales."
                             },
@@ -477,7 +515,7 @@
                                 {
                                     "header": [],
                                     "code": 201,
-                                    "body": "{\n  \"survey\": {\n    \"id\": 1,\n    \"organization_id\": 1,\n    \"status\": \"draft\",\n    \"default_locale\": \"uz\",\n    \"locales\": [\"uz\", \"ru\", \"en\"],\n    \"title\": {\n      \"uz\": \"Mijozlar qoniqishi so\u2018rovi\",\n      \"ru\": \"\u041e\u043f\u0440\u043e\u0441 \u0443\u0434\u043e\u0432\u043b\u0435\u0442\u0432\u043e\u0440\u0435\u043d\u043d\u043e\u0441\u0442\u0438 \u043a\u043b\u0438\u0435\u043d\u0442\u043e\u0432\",\n      \"en\": \"Customer Satisfaction Survey\"\n    },\n    \"description\": null,\n    \"welcome_message\": null,\n    \"thank_you_message\": null,\n    \"internal_note\": \"Q4 Survey\",\n    \"published_at\": null,\n    \"closed_at\": null,\n    \"archived_at\": null,\n    \"created_at\": \"2026-10-17T12:00:00.000000Z\"\n  }\n}",
+                                    "body": "{\n  \"survey\": {\n    \"id\": 1,\n    \"organization_id\": 1,\n    \"status\": \"draft\",\n    \"default_locale\": \"uz\",\n    \"locales\": [\"uz\", \"ru\", \"en\"],\n    \"title\": {\n      \"uz\": \"Mijozlar qoniqishi so‘rovi\",\n      \"ru\": \"Опрос удовлетворенности клиентов\",\n      \"en\": \"Customer Satisfaction Survey\"\n    },\n    \"description\": null,\n    \"welcome_message\": null,\n    \"thank_you_message\": null,\n    \"internal_note\": \"Q4 Survey\",\n    \"published_at\": null,\n    \"closed_at\": null,\n    \"archived_at\": null,\n    \"created_at\": \"2026-10-17T12:00:00.000000Z\"\n  }\n}",
                                     "name": ""
                                 },
                                 {
@@ -498,28 +536,14 @@
                                     "raw": "{{baseUrl}}\/api\/v1\/business\/organizations\/:organization_id\/surveys\/:survey_id",
                                     "variable": [
                                         {
-                                            "id": "organization_id",
                                             "key": "organization_id",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
+                                            "value": "{{organizationId}}",
+                                            "description": "Use organizationId from this environment; no example database ID is assumed."
                                         },
                                         {
-                                            "id": "survey_id",
                                             "key": "survey_id",
-                                            "value": 1,
-                                            "description": "The ID of the survey."
-                                        },
-                                        {
-                                            "id": "organization",
-                                            "key": "organization",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
-                                        },
-                                        {
-                                            "id": "survey",
-                                            "key": "survey",
-                                            "value": 1,
-                                            "description": "The ID of the survey."
+                                            "value": "{{surveyId}}",
+                                            "description": "Use surveyId from this environment; no example database ID is assumed."
                                         }
                                     ]
                                 },
@@ -541,7 +565,7 @@
                                 {
                                     "header": [],
                                     "code": 200,
-                                    "body": "{\n  \"survey\": {\n    \"id\": 1,\n    \"organization_id\": 1,\n    \"status\": \"draft\",\n    \"default_locale\": \"uz\",\n    \"locales\": [\"uz\", \"ru\", \"en\"],\n    \"title\": {\n      \"uz\": \"Mijozlar qoniqishi so\u2018rovi\",\n      \"ru\": \"\u041e\u043f\u0440\u043e\u0441 \u0443\u0434\u043e\u0432\u043b\u0435\u0442\u0432\u043e\u0440\u0435\u043d\u043d\u043e\u0441\u0442\u0438 \u043a\u043b\u0438\u0435\u043d\u0442\u043e\u0432\",\n      \"en\": \"Customer Satisfaction Survey\"\n    },\n    \"pages\": [\n      {\n        \"id\": 1,\n        \"position\": 1,\n        \"title\": {\"uz\": \"Xizmatlardan foydalanish\", \"ru\": \"\u0418\u0441\u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u043d\u0438\u0435 \u0441\u0435\u0440\u0432\u0438\u0441\u043e\u0432\", \"en\": \"Service Usage\"},\n        \"questions\": [\n          {\n            \"id\": 1,\n            \"type\": \"single_choice\",\n            \"title\": {\"uz\": \"Savol matni\", \"ru\": \"\u0422\u0435\u043a\u0441\u0442 \u0432\u043e\u043f\u0440\u043e\u0441\u0430\", \"en\": \"Question text\"},\n            \"is_required\": true,\n            \"position\": 1,\n            \"options\": [\n              {\"id\": 1, \"label\": {\"uz\": \"Ha\", \"ru\": \"\u0414\u0430\", \"en\": \"Yes\"}, \"position\": 1}\n            ]\n          }\n        ]\n      }\n    ]\n  }\n}",
+                                    "body": "{\n  \"survey\": {\n    \"id\": 1,\n    \"organization_id\": 1,\n    \"status\": \"draft\",\n    \"default_locale\": \"uz\",\n    \"locales\": [\"uz\", \"ru\", \"en\"],\n    \"title\": {\n      \"uz\": \"Mijozlar qoniqishi so‘rovi\",\n      \"ru\": \"Опрос удовлетворенности клиентов\",\n      \"en\": \"Customer Satisfaction Survey\"\n    },\n    \"pages\": [\n      {\n        \"id\": 1,\n        \"position\": 1,\n        \"title\": {\"uz\": \"Xizmatlardan foydalanish\", \"ru\": \"Использование сервисов\", \"en\": \"Service Usage\"},\n        \"questions\": [\n          {\n            \"id\": 1,\n            \"type\": \"single_choice\",\n            \"title\": {\"uz\": \"Savol matni\", \"ru\": \"Текст вопроса\", \"en\": \"Question text\"},\n            \"is_required\": true,\n            \"position\": 1,\n            \"options\": [\n              {\"id\": 1, \"label\": {\"uz\": \"Ha\", \"ru\": \"Да\", \"en\": \"Yes\"}, \"position\": 1}\n            ]\n          }\n        ]\n      }\n    ]\n  }\n}",
                                     "name": ""
                                 }
                             ]
@@ -556,28 +580,14 @@
                                     "raw": "{{baseUrl}}\/api\/v1\/business\/organizations\/:organization_id\/surveys\/:survey_id",
                                     "variable": [
                                         {
-                                            "id": "organization_id",
                                             "key": "organization_id",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
+                                            "value": "{{organizationId}}",
+                                            "description": "Use organizationId from this environment; no example database ID is assumed."
                                         },
                                         {
-                                            "id": "survey_id",
                                             "key": "survey_id",
-                                            "value": 1,
-                                            "description": "The ID of the survey."
-                                        },
-                                        {
-                                            "id": "organization",
-                                            "key": "organization",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
-                                        },
-                                        {
-                                            "id": "survey",
-                                            "key": "survey",
-                                            "value": 1,
-                                            "description": "The ID of the survey."
+                                            "value": "{{surveyId}}",
+                                            "description": "Use surveyId from this environment; no example database ID is assumed."
                                         }
                                     ]
                                 },
@@ -594,7 +604,12 @@
                                 ],
                                 "body": {
                                     "mode": "raw",
-                                    "raw": "{\"default_locale\":\"uz\",\"locales\":[\"en\"],\"title\":[\"architecto\"],\"description\":[\"architecto\"],\"welcome_message\":[\"architecto\"],\"thank_you_message\":[\"architecto\"],\"internal_note\":\"Reviewed with stakeholders.\"}"
+                                    "raw": "{\n    \"default_locale\": \"uz\",\n    \"locales\": [\n        \"uz\",\n        \"ru\",\n        \"en\"\n    ],\n    \"title\": {\n        \"uz\": \"Mijozlar qoniqishi so‘rovi (Yangilangan)\",\n        \"ru\": \"Опрос удовлетворенности клиентов (Обновленный)\",\n        \"en\": \"Customer Satisfaction Survey (Updated)\"\n    },\n    \"description\": {\n        \"uz\": \"Xizmatlar sifatini oshirish bo‘yicha fikrlar\",\n        \"ru\": \"Мнения для улучшения качества сервиса\",\n        \"en\": \"Feedback to improve service quality\"\n    },\n    \"welcome_message\": {\n        \"uz\": \"Xush kelibsiz!\",\n        \"ru\": \"Добро пожаловать!\",\n        \"en\": \"Welcome!\"\n    },\n    \"thank_you_message\": {\n        \"uz\": \"Rahmat!\",\n        \"ru\": \"Спасибо!\",\n        \"en\": \"Thank you!\"\n    },\n    \"internal_note\": \"Reviewed with stakeholders.\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
                                 },
                                 "description": "Update metadata, title, or locales of a draft survey. Surveys in active, closed, or archived status cannot be edited."
                             },
@@ -602,7 +617,7 @@
                                 {
                                     "header": [],
                                     "code": 200,
-                                    "body": "{\n  \"survey\": {\n    \"id\": 1,\n    \"organization_id\": 1,\n    \"status\": \"draft\",\n    \"default_locale\": \"uz\",\n    \"locales\": [\"uz\", \"ru\", \"en\"],\n    \"title\": {\"uz\": \"Mijozlar qoniqishi so\u2018rovi (Yangilangan)\"}\n  }\n}",
+                                    "body": "{\n  \"survey\": {\n    \"id\": 1,\n    \"organization_id\": 1,\n    \"status\": \"draft\",\n    \"default_locale\": \"uz\",\n    \"locales\": [\"uz\", \"ru\", \"en\"],\n    \"title\": {\"uz\": \"Mijozlar qoniqishi so‘rovi (Yangilangan)\"}\n  }\n}",
                                     "name": ""
                                 },
                                 {
@@ -623,28 +638,14 @@
                                     "raw": "{{baseUrl}}\/api\/v1\/business\/organizations\/:organization_id\/surveys\/:survey_id",
                                     "variable": [
                                         {
-                                            "id": "organization_id",
                                             "key": "organization_id",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
+                                            "value": "{{organizationId}}",
+                                            "description": "Use organizationId from this environment; no example database ID is assumed."
                                         },
                                         {
-                                            "id": "survey_id",
                                             "key": "survey_id",
-                                            "value": 1,
-                                            "description": "The ID of the survey."
-                                        },
-                                        {
-                                            "id": "organization",
-                                            "key": "organization",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
-                                        },
-                                        {
-                                            "id": "survey",
-                                            "key": "survey",
-                                            "value": 1,
-                                            "description": "The ID of the survey."
+                                            "value": "{{surveyId}}",
+                                            "description": "Use surveyId from this environment; no example database ID is assumed."
                                         }
                                     ]
                                 },
@@ -693,16 +694,14 @@
                                     "raw": "{{baseUrl}}\/api\/v1\/business\/organizations\/:organization_id\/surveys\/:survey_id\/logic",
                                     "variable": [
                                         {
-                                            "id": "organization_id",
                                             "key": "organization_id",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
+                                            "value": "{{organizationId}}",
+                                            "description": "Use organizationId from this environment; no example database ID is assumed."
                                         },
                                         {
-                                            "id": "survey_id",
                                             "key": "survey_id",
-                                            "value": 1,
-                                            "description": "The ID of the survey."
+                                            "value": "{{surveyId}}",
+                                            "description": "Use surveyId from this environment; no example database ID is assumed."
                                         }
                                     ]
                                 },
@@ -739,16 +738,14 @@
                                     "raw": "{{baseUrl}}\/api\/v1\/business\/organizations\/:organization_id\/surveys\/:survey_id\/logic",
                                     "variable": [
                                         {
-                                            "id": "organization_id",
                                             "key": "organization_id",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
+                                            "value": "{{organizationId}}",
+                                            "description": "Use organizationId from this environment; no example database ID is assumed."
                                         },
                                         {
-                                            "id": "survey_id",
                                             "key": "survey_id",
-                                            "value": 1,
-                                            "description": "The ID of the survey."
+                                            "value": "{{surveyId}}",
+                                            "description": "Use surveyId from this environment; no example database ID is assumed."
                                         }
                                     ]
                                 },
@@ -765,9 +762,14 @@
                                 ],
                                 "body": {
                                     "mode": "raw",
-                                    "raw": "{\"rules\":[{\"action\":\"show_question\",\"target_question_id\":202,\"priority\":0,\"match\":\"all\",\"conditions\":[{\"question_id\":101,\"operator\":\"equals\",\"value\":501}]}]}"
+                                    "raw": "{\n    \"rules\": [\n        {\n            \"action\": \"show_question\",\n            \"target_question_id\": 202,\n            \"priority\": 0,\n            \"match\": \"all\",\n            \"conditions\": [\n                {\n                    \"question_id\": 101,\n                    \"operator\": \"equals\",\n                    \"value\": 501\n                }\n            ]\n        }\n    ]\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
                                 },
-                                "description": "Atomically replaces all rules. Send rules: [] to remove all logic. See API-SURVEY-LOGIC.md for the contract."
+                                "description": "Atomically replaces all rules. Send rules: [] to remove all logic. See API-SURVEY-LOGIC.md for the contract.\n\nThis is full replacement, not append or per-question PATCH. Include existing rules to keep them; {\"rules\":[]} clears all rules. Maximum 100 rules and 20 conditions per rule. IDs are regenerated. Editable states: draft, changes_requested.\n\nActions: show_question requires target_question_id (one rule per target); skip_to_page requires source_page_id and target_page_id; complete requires source_page_id. match=all is AND, match=any is OR. Smaller priority wins navigation ties, then input order.\n\nFor show_question, condition questions must be on earlier pages than the target. Navigation may use earlier\/current-page conditions and jump only forward. Example: question 101 is single_choice on an earlier page, option 501 belongs to it, and question 202 is on a later page. Replace all example IDs with actual survey IDs."
                             },
                             "response": [
                                 {
@@ -819,28 +821,14 @@
                                     "raw": "{{baseUrl}}\/api\/v1\/business\/organizations\/:organization_id\/surveys\/:survey_id\/results\/summary?status=completed&participation_locale=ru&locale=uz",
                                     "variable": [
                                         {
-                                            "id": "organization_id",
                                             "key": "organization_id",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
+                                            "value": "{{organizationId}}",
+                                            "description": "Use organizationId from this environment; no example database ID is assumed."
                                         },
                                         {
-                                            "id": "survey_id",
                                             "key": "survey_id",
-                                            "value": 1,
-                                            "description": "The ID of the survey."
-                                        },
-                                        {
-                                            "id": "organization",
-                                            "key": "organization",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
-                                        },
-                                        {
-                                            "id": "survey",
-                                            "key": "survey",
-                                            "value": 1,
-                                            "description": "The ID of the survey."
+                                            "value": "{{surveyId}}",
+                                            "description": "Use surveyId from this environment; no example database ID is assumed."
                                         }
                                     ]
                                 },
@@ -893,43 +881,22 @@
                                             "disabled": false
                                         }
                                     ],
-                                    "raw": "{{baseUrl}}\/api\/v1\/business\/organizations\/:organization_id\/surveys\/:survey_id\/results\/questions\/:question_id?status=&participation_locale=&locale=uz",
+                                    "raw": "{{baseUrl}}\/api\/v1\/business\/organizations\/:organization_id\/surveys\/:survey_id\/results\/questions\/:question_id?locale=uz",
                                     "variable": [
                                         {
-                                            "id": "organization_id",
                                             "key": "organization_id",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
+                                            "value": "{{organizationId}}",
+                                            "description": "Use organizationId from this environment; no example database ID is assumed."
                                         },
                                         {
-                                            "id": "survey_id",
                                             "key": "survey_id",
-                                            "value": 1,
-                                            "description": "The ID of the survey."
+                                            "value": "{{surveyId}}",
+                                            "description": "Use surveyId from this environment; no example database ID is assumed."
                                         },
                                         {
-                                            "id": "question_id",
                                             "key": "question_id",
-                                            "value": 1,
-                                            "description": "The ID of the question."
-                                        },
-                                        {
-                                            "id": "organization",
-                                            "key": "organization",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
-                                        },
-                                        {
-                                            "id": "survey",
-                                            "key": "survey",
-                                            "value": 1,
-                                            "description": "The ID of the survey."
-                                        },
-                                        {
-                                            "id": "question",
-                                            "key": "question",
-                                            "value": 1,
-                                            "description": "The ID of the question."
+                                            "value": "{{questionId}}",
+                                            "description": "Use questionId from this environment; no example database ID is assumed."
                                         }
                                     ]
                                 },
@@ -988,31 +955,17 @@
                                             "disabled": false
                                         }
                                     ],
-                                    "raw": "{{baseUrl}}\/api\/v1\/business\/organizations\/:organization_id\/surveys\/:survey_id\/participations?status=completed&participation_locale=&locale=uz&page=1",
+                                    "raw": "{{baseUrl}}\/api\/v1\/business\/organizations\/:organization_id\/surveys\/:survey_id\/participations?status=completed&locale=uz&page=1",
                                     "variable": [
                                         {
-                                            "id": "organization_id",
                                             "key": "organization_id",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
+                                            "value": "{{organizationId}}",
+                                            "description": "Use organizationId from this environment; no example database ID is assumed."
                                         },
                                         {
-                                            "id": "survey_id",
                                             "key": "survey_id",
-                                            "value": 1,
-                                            "description": "The ID of the survey."
-                                        },
-                                        {
-                                            "id": "organization",
-                                            "key": "organization",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
-                                        },
-                                        {
-                                            "id": "survey",
-                                            "key": "survey",
-                                            "value": 1,
-                                            "description": "The ID of the survey."
+                                            "value": "{{surveyId}}",
+                                            "description": "Use surveyId from this environment; no example database ID is assumed."
                                         }
                                     ]
                                 },
@@ -1049,40 +1002,19 @@
                                     "raw": "{{baseUrl}}\/api\/v1\/business\/organizations\/:organization_id\/surveys\/:survey_id\/participations\/:participation_id",
                                     "variable": [
                                         {
-                                            "id": "organization_id",
                                             "key": "organization_id",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
+                                            "value": "{{organizationId}}",
+                                            "description": "Use organizationId from this environment; no example database ID is assumed."
                                         },
                                         {
-                                            "id": "survey_id",
                                             "key": "survey_id",
-                                            "value": 1,
-                                            "description": "The ID of the survey."
+                                            "value": "{{surveyId}}",
+                                            "description": "Use surveyId from this environment; no example database ID is assumed."
                                         },
                                         {
-                                            "id": "participation_id",
                                             "key": "participation_id",
-                                            "value": 1,
-                                            "description": "The ID of the participation."
-                                        },
-                                        {
-                                            "id": "organization",
-                                            "key": "organization",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
-                                        },
-                                        {
-                                            "id": "survey",
-                                            "key": "survey",
-                                            "value": 1,
-                                            "description": "The ID of the survey."
-                                        },
-                                        {
-                                            "id": "participation",
-                                            "key": "participation",
-                                            "value": 1,
-                                            "description": "The ID of the participation session."
+                                            "value": "{{participationId}}",
+                                            "description": "Use participationId from this environment; no example database ID is assumed."
                                         }
                                     ]
                                 },
@@ -1135,31 +1067,17 @@
                                             "disabled": false
                                         }
                                     ],
-                                    "raw": "{{baseUrl}}\/api\/v1\/business\/organizations\/:organization_id\/surveys\/:survey_id\/results\/export?status=&participation_locale=&locale=uz",
+                                    "raw": "{{baseUrl}}\/api\/v1\/business\/organizations\/:organization_id\/surveys\/:survey_id\/results\/export?locale=uz",
                                     "variable": [
                                         {
-                                            "id": "organization_id",
                                             "key": "organization_id",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
+                                            "value": "{{organizationId}}",
+                                            "description": "Use organizationId from this environment; no example database ID is assumed."
                                         },
                                         {
-                                            "id": "survey_id",
                                             "key": "survey_id",
-                                            "value": 1,
-                                            "description": "The ID of the survey."
-                                        },
-                                        {
-                                            "id": "organization",
-                                            "key": "organization",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
-                                        },
-                                        {
-                                            "id": "survey",
-                                            "key": "survey",
-                                            "value": 1,
-                                            "description": "The ID of the survey."
+                                            "value": "{{surveyId}}",
+                                            "description": "Use surveyId from this environment; no example database ID is assumed."
                                         }
                                     ]
                                 },
@@ -1202,28 +1120,14 @@
                                     "raw": "{{baseUrl}}\/api\/v1\/business\/organizations\/:organization_id\/surveys\/:survey_id\/submit-review",
                                     "variable": [
                                         {
-                                            "id": "organization_id",
                                             "key": "organization_id",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
+                                            "value": "{{organizationId}}",
+                                            "description": "Use organizationId from this environment; no example database ID is assumed."
                                         },
                                         {
-                                            "id": "survey_id",
                                             "key": "survey_id",
-                                            "value": 1,
-                                            "description": "The ID of the survey."
-                                        },
-                                        {
-                                            "id": "organization",
-                                            "key": "organization",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
-                                        },
-                                        {
-                                            "id": "survey",
-                                            "key": "survey",
-                                            "value": 1,
-                                            "description": "The ID of the survey."
+                                            "value": "{{surveyId}}",
+                                            "description": "Use surveyId from this environment; no example database ID is assumed."
                                         }
                                     ]
                                 },
@@ -1245,7 +1149,7 @@
                                 {
                                     "header": [],
                                     "code": 200,
-                                    "body": "{\n  \"survey\": {\n    \"id\": 1,\n    \"status\": \"pending_review\",\n    \"title\": {\"uz\": \"Mijozlar qoniqishi so\u2018rovi\"}\n  },\n  \"message\": \"Survey submitted for review successfully.\"\n}",
+                                    "body": "{\n  \"survey\": {\n    \"id\": 1,\n    \"status\": \"pending_review\",\n    \"title\": {\"uz\": \"Mijozlar qoniqishi so‘rovi\"}\n  },\n  \"message\": \"Survey submitted for review successfully.\"\n}",
                                     "name": ""
                                 },
                                 {
@@ -1266,28 +1170,14 @@
                                     "raw": "{{baseUrl}}\/api\/v1\/business\/organizations\/:organization_id\/surveys\/:survey_id\/publish",
                                     "variable": [
                                         {
-                                            "id": "organization_id",
                                             "key": "organization_id",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
+                                            "value": "{{organizationId}}",
+                                            "description": "Use organizationId from this environment; no example database ID is assumed."
                                         },
                                         {
-                                            "id": "survey_id",
                                             "key": "survey_id",
-                                            "value": 1,
-                                            "description": "The ID of the survey."
-                                        },
-                                        {
-                                            "id": "organization",
-                                            "key": "organization",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
-                                        },
-                                        {
-                                            "id": "survey",
-                                            "key": "survey",
-                                            "value": 1,
-                                            "description": "The ID of the survey."
+                                            "value": "{{surveyId}}",
+                                            "description": "Use surveyId from this environment; no example database ID is assumed."
                                         }
                                     ]
                                 },
@@ -1330,28 +1220,14 @@
                                     "raw": "{{baseUrl}}\/api\/v1\/business\/organizations\/:organization_id\/surveys\/:survey_id\/pause",
                                     "variable": [
                                         {
-                                            "id": "organization_id",
                                             "key": "organization_id",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
+                                            "value": "{{organizationId}}",
+                                            "description": "Use organizationId from this environment; no example database ID is assumed."
                                         },
                                         {
-                                            "id": "survey_id",
                                             "key": "survey_id",
-                                            "value": 1,
-                                            "description": "The ID of the survey."
-                                        },
-                                        {
-                                            "id": "organization",
-                                            "key": "organization",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
-                                        },
-                                        {
-                                            "id": "survey",
-                                            "key": "survey",
-                                            "value": 1,
-                                            "description": "The ID of the survey."
+                                            "value": "{{surveyId}}",
+                                            "description": "Use surveyId from this environment; no example database ID is assumed."
                                         }
                                     ]
                                 },
@@ -1388,28 +1264,14 @@
                                     "raw": "{{baseUrl}}\/api\/v1\/business\/organizations\/:organization_id\/surveys\/:survey_id\/resume",
                                     "variable": [
                                         {
-                                            "id": "organization_id",
                                             "key": "organization_id",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
+                                            "value": "{{organizationId}}",
+                                            "description": "Use organizationId from this environment; no example database ID is assumed."
                                         },
                                         {
-                                            "id": "survey_id",
                                             "key": "survey_id",
-                                            "value": 1,
-                                            "description": "The ID of the survey."
-                                        },
-                                        {
-                                            "id": "organization",
-                                            "key": "organization",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
-                                        },
-                                        {
-                                            "id": "survey",
-                                            "key": "survey",
-                                            "value": 1,
-                                            "description": "The ID of the survey."
+                                            "value": "{{surveyId}}",
+                                            "description": "Use surveyId from this environment; no example database ID is assumed."
                                         }
                                     ]
                                 },
@@ -1446,28 +1308,14 @@
                                     "raw": "{{baseUrl}}\/api\/v1\/business\/organizations\/:organization_id\/surveys\/:survey_id\/close",
                                     "variable": [
                                         {
-                                            "id": "organization_id",
                                             "key": "organization_id",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
+                                            "value": "{{organizationId}}",
+                                            "description": "Use organizationId from this environment; no example database ID is assumed."
                                         },
                                         {
-                                            "id": "survey_id",
                                             "key": "survey_id",
-                                            "value": 1,
-                                            "description": "The ID of the survey."
-                                        },
-                                        {
-                                            "id": "organization",
-                                            "key": "organization",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
-                                        },
-                                        {
-                                            "id": "survey",
-                                            "key": "survey",
-                                            "value": 1,
-                                            "description": "The ID of the survey."
+                                            "value": "{{surveyId}}",
+                                            "description": "Use surveyId from this environment; no example database ID is assumed."
                                         }
                                     ]
                                 },
@@ -1504,28 +1352,14 @@
                                     "raw": "{{baseUrl}}\/api\/v1\/business\/organizations\/:organization_id\/surveys\/:survey_id\/archive",
                                     "variable": [
                                         {
-                                            "id": "organization_id",
                                             "key": "organization_id",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
+                                            "value": "{{organizationId}}",
+                                            "description": "Use organizationId from this environment; no example database ID is assumed."
                                         },
                                         {
-                                            "id": "survey_id",
                                             "key": "survey_id",
-                                            "value": 1,
-                                            "description": "The ID of the survey."
-                                        },
-                                        {
-                                            "id": "organization",
-                                            "key": "organization",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
-                                        },
-                                        {
-                                            "id": "survey",
-                                            "key": "survey",
-                                            "value": 1,
-                                            "description": "The ID of the survey."
+                                            "value": "{{surveyId}}",
+                                            "description": "Use surveyId from this environment; no example database ID is assumed."
                                         }
                                     ]
                                 },
@@ -1575,28 +1409,14 @@
                                     "raw": "{{baseUrl}}\/api\/v1\/business\/organizations\/:organization_id\/surveys\/:survey_id\/preview?locale=uz",
                                     "variable": [
                                         {
-                                            "id": "organization_id",
                                             "key": "organization_id",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
+                                            "value": "{{organizationId}}",
+                                            "description": "Use organizationId from this environment; no example database ID is assumed."
                                         },
                                         {
-                                            "id": "survey_id",
                                             "key": "survey_id",
-                                            "value": 1,
-                                            "description": "The ID of the survey."
-                                        },
-                                        {
-                                            "id": "organization",
-                                            "key": "organization",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
-                                        },
-                                        {
-                                            "id": "survey",
-                                            "key": "survey",
-                                            "value": 1,
-                                            "description": "The ID of the survey."
+                                            "value": "{{surveyId}}",
+                                            "description": "Use surveyId from this environment; no example database ID is assumed."
                                         }
                                     ]
                                 },
@@ -1612,13 +1432,13 @@
                                     }
                                 ],
                                 "body": null,
-                                "description": "Previews the survey flow and initial page in the requested locale. Makes zero database writes."
+                                "description": "Previews the survey flow and initial page in the requested locale. Shares current_step, next, next_step and can_complete with participation. Makes zero database writes. Render current_step on this read; navigation is provisional until validation."
                             },
                             "response": [
                                 {
                                     "header": [],
                                     "code": 200,
-                                    "body": "{\n  \"survey\": {\n    \"id\": 1,\n    \"status\": \"draft\",\n    \"locale\": \"uz\",\n    \"title\": \"Mijozlar qoniqishi so\u2018rovi\",\n    \"description\": \"Xizmatlarimiz sifatini oshirish bo\u2018yicha fikringiz muhim\",\n    \"welcome_message\": \"Assalomu alaykum!\",\n    \"thank_you_message\": \"Tashakkur!\"\n  },\n  \"current_step\": {\n    \"page\": {\n      \"id\": 1,\n      \"title\": \"Xizmatlardan foydalanish\",\n      \"description\": null,\n      \"position\": 1,\n      \"questions\": [\n        {\n          \"id\": 1,\n          \"type\": \"single_choice\",\n          \"title\": \"Xizmatimizdan qanchalik tez-tez foydalanasiz?\",\n          \"description\": null,\n          \"is_required\": true,\n          \"position\": 1,\n          \"options\": [\n            {\"id\": 1, \"label\": \"Har kuni\", \"position\": 1}\n          ]\n        }\n      ]\n    },\n    \"progress\": {\"current_step\": 1, \"total_steps\": 2, \"percent\": 50, \"is_first_page\": true, \"is_last_page\": false},\n    \"next\": {\n      \"type\": \"page\",\n      \"id\": 2\n    }\n  }\n}",
+                                    "body": "{\n  \"survey\": {\n    \"id\": 1,\n    \"status\": \"draft\",\n    \"locale\": \"uz\",\n    \"title\": \"Mijozlar qoniqishi so‘rovi\",\n    \"description\": \"Xizmatlarimiz sifatini oshirish bo‘yicha fikringiz muhim\",\n    \"welcome_message\": \"Assalomu alaykum!\",\n    \"thank_you_message\": \"Tashakkur!\"\n  },\n  \"next\": {\"type\":\"page\",\"id\":2},\n  \"can_complete\": false,\n  \"next_step\": {\n    \"page\": {\"id\":2,\"position\":2,\"title\":null,\"description\":null,\"questions\":[]},\n    \"progress\": {\"current_step\":2,\"total_steps\":2,\"percent\":100,\"is_first_page\":false,\"is_last_page\":true},\n    \"next\": {\"type\":\"completed\"}\n  },\n  \"current_step\": {\n    \"page\": {\n      \"id\": 1,\n      \"title\": \"Xizmatlardan foydalanish\",\n      \"description\": null,\n      \"position\": 1,\n      \"questions\": [\n        {\n          \"id\": 1,\n          \"type\": \"single_choice\",\n          \"title\": \"Xizmatimizdan qanchalik tez-tez foydalanasiz?\",\n          \"description\": null,\n          \"is_required\": true,\n          \"position\": 1,\n          \"options\": [\n            {\"id\": 1, \"label\": \"Har kuni\", \"position\": 1}\n          ]\n        }\n      ]\n    },\n    \"progress\": {\"current_step\": 1, \"total_steps\": 2, \"percent\": 50, \"is_first_page\": true, \"is_last_page\": false},\n    \"next\": {\n      \"type\": \"page\",\n      \"id\": 2\n    }\n  }\n}",
                                     "name": ""
                                 }
                             ]
@@ -1633,40 +1453,19 @@
                                     "raw": "{{baseUrl}}\/api\/v1\/business\/organizations\/:organization_id\/surveys\/:survey_id\/preview\/pages\/:page_id\/validate",
                                     "variable": [
                                         {
-                                            "id": "organization_id",
                                             "key": "organization_id",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
+                                            "value": "{{organizationId}}",
+                                            "description": "Use organizationId from this environment; no example database ID is assumed."
                                         },
                                         {
-                                            "id": "survey_id",
                                             "key": "survey_id",
-                                            "value": 1,
-                                            "description": "The ID of the survey."
+                                            "value": "{{surveyId}}",
+                                            "description": "Use surveyId from this environment; no example database ID is assumed."
                                         },
                                         {
-                                            "id": "page_id",
                                             "key": "page_id",
-                                            "value": 1,
-                                            "description": "The ID of the page."
-                                        },
-                                        {
-                                            "id": "organization",
-                                            "key": "organization",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
-                                        },
-                                        {
-                                            "id": "survey",
-                                            "key": "survey",
-                                            "value": 1,
-                                            "description": "The ID of the survey."
-                                        },
-                                        {
-                                            "id": "page",
-                                            "key": "page",
-                                            "value": 1,
-                                            "description": "The ID of the page being validated."
+                                            "value": "{{pageId}}",
+                                            "description": "Use pageId from this environment; no example database ID is assumed."
                                         }
                                     ]
                                 },
@@ -1683,21 +1482,78 @@
                                 ],
                                 "body": {
                                     "mode": "raw",
-                                    "raw": "{\"locale\":\"uz\",\"answers\":{\"1\":1},\"previous_answers\":[]}"
+                                    "raw": "{\n    \"locale\": \"uz\",\n    \"answers\": {\n        \"303\": 5\n    },\n    \"previous_answers\": {\n        \"101\": 502\n    }\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
                                 },
-                                "description": "Test-validates answers for a specific page in preview mode without recording responses in the database."
+                                "description": "Test-validates answers using the participation navigation envelope without recording responses in the database. Render next_step after non-terminal validation. Terminal responses include next_step:null and can_complete:true. The next page's unanswered required questions do not block returning its localized, visibility-filtered payload."
                             },
                             "response": [
                                 {
                                     "header": [],
                                     "code": 200,
-                                    "body": "{\n  \"valid\": true,\n  \"current_step\": {\n    \"page\": {\n      \"id\": 1,\n      \"title\": \"Xizmatlardan foydalanish\",\n      \"position\": 1\n    },\n    \"progress\": {\"current_step\": 1, \"total_steps\": 2, \"percent\": 50, \"is_first_page\": true, \"is_last_page\": false},\n    \"next\": {\n      \"type\": \"page\",\n      \"id\": 2\n    }\n  }\n}",
+                                    "body": "{\n  \"valid\": true,\n  \"next\": {\"type\":\"page\",\"id\":2},\n  \"can_complete\": false,\n  \"next_step\": {\n    \"page\": {\"id\":2,\"position\":2,\"title\":null,\"description\":null,\"questions\":[]},\n    \"progress\": {\"current_step\":2,\"total_steps\":2,\"percent\":100,\"is_first_page\":false,\"is_last_page\":true},\n    \"next\": {\"type\":\"completed\"}\n  },\n  \"current_step\": {\n    \"page\": {\n      \"id\": 1,\n      \"title\": \"Xizmatlardan foydalanish\",\n      \"position\": 1\n    },\n    \"progress\": {\"current_step\": 1, \"total_steps\": 2, \"percent\": 50, \"is_first_page\": true, \"is_last_page\": false},\n    \"next\": {\n      \"type\": \"page\",\n      \"id\": 2\n    }\n  }\n}",
                                     "name": ""
                                 },
                                 {
                                     "header": [],
                                     "code": 422,
                                     "body": "{\n  \"error\": {\n    \"code\": \"INVALID_ANSWER\",\n    \"message\": \"One or more answers are invalid.\",\n    \"fields\": {\n      \"answers.1\": [\"This question is required.\"]\n    }\n  }\n}",
+                                    "name": ""
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Previous Preview Page",
+                            "request": {
+                                "url": {
+                                    "host": "{{baseUrl}}",
+                                    "path": "api\/v1\/business\/organizations\/:organization_id\/surveys\/:survey_id\/preview\/pages\/:page_id\/back",
+                                    "query": [],
+                                    "raw": "{{baseUrl}}\/api\/v1\/business\/organizations\/:organization_id\/surveys\/:survey_id\/preview\/pages\/:page_id\/back",
+                                    "variable": [
+                                        {
+                                            "key": "organization_id",
+                                            "value": "{{organizationId}}",
+                                            "description": "Use organizationId from this environment; no example database ID is assumed."
+                                        },
+                                        {
+                                            "key": "survey_id",
+                                            "value": "{{surveyId}}",
+                                            "description": "Use surveyId from this environment; no example database ID is assumed."
+                                        },
+                                        {
+                                            "key": "page_id",
+                                            "value": "{{pageId}}",
+                                            "description": "Use pageId from this environment; no example database ID is assumed."
+                                        }
+                                    ]
+                                },
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application\/json"
+                                    },
+                                    {
+                                        "key": "Accept",
+                                        "value": "application\/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"locale\": \"uz\",\n    \"previous_answers\": {}\n}"
+                                },
+                                "description": "Returns the previous page on the backend-calculated path without validating unfinished current-page answers or writing analytics records. First-page Back is a no-op."
+                            },
+                            "response": [
+                                {
+                                    "header": [],
+                                    "code": 200,
+                                    "body": "{\"current_step\":{\"page\":{\"id\":1},\"next\":{\"type\":\"page\",\"id\":2}},\"next\":{\"type\":\"page\",\"id\":2},\"next_step\":{\"page\":{\"id\":2}},\"can_complete\":false,\"answers\":{\"101\":502},\"previous_answers\":{}}",
                                     "name": ""
                                 }
                             ]
@@ -1718,28 +1574,14 @@
                                     "raw": "{{baseUrl}}\/api\/v1\/business\/organizations\/:organization_id\/surveys\/:survey_id\/pages",
                                     "variable": [
                                         {
-                                            "id": "organization_id",
                                             "key": "organization_id",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
+                                            "value": "{{organizationId}}",
+                                            "description": "Use organizationId from this environment; no example database ID is assumed."
                                         },
                                         {
-                                            "id": "survey_id",
                                             "key": "survey_id",
-                                            "value": 1,
-                                            "description": "The ID of the survey."
-                                        },
-                                        {
-                                            "id": "organization",
-                                            "key": "organization",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
-                                        },
-                                        {
-                                            "id": "survey",
-                                            "key": "survey",
-                                            "value": 1,
-                                            "description": "The ID of the survey."
+                                            "value": "{{surveyId}}",
+                                            "description": "Use surveyId from this environment; no example database ID is assumed."
                                         }
                                     ]
                                 },
@@ -1756,7 +1598,12 @@
                                 ],
                                 "body": {
                                     "mode": "raw",
-                                    "raw": "{\"title\":[\"architecto\"],\"description\":[\"architecto\"]}"
+                                    "raw": "{\n    \"title\": {\n        \"uz\": \"Xizmatlardan foydalanish\",\n        \"ru\": \"Использование сервисов\",\n        \"en\": \"Service Usage\"\n    },\n    \"description\": {\n        \"uz\": \"Iltimos, barcha savollarga xolis javob bering.\",\n        \"ru\": \"Пожалуйста, ответьте на все вопросы.\",\n        \"en\": \"Please answer all questions objectively.\"\n    }\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
                                 },
                                 "description": "Appends a new page to the draft survey. Automatically assigns the next sequential position."
                             },
@@ -1764,7 +1611,7 @@
                                 {
                                     "header": [],
                                     "code": 201,
-                                    "body": "{\n  \"page\": {\n    \"id\": 2,\n    \"survey_id\": 1,\n    \"position\": 2,\n    \"title\": {\"uz\": \"Baholash\", \"ru\": \"\u041e\u0446\u0435\u043d\u043a\u0430\", \"en\": \"Rating\"},\n    \"description\": null,\n    \"created_at\": \"2026-10-17T12:00:00.000000Z\"\n  }\n}",
+                                    "body": "{\n  \"page\": {\n    \"id\": 2,\n    \"survey_id\": 1,\n    \"position\": 2,\n    \"title\": {\"uz\": \"Baholash\", \"ru\": \"Оценка\", \"en\": \"Rating\"},\n    \"description\": null,\n    \"created_at\": \"2026-10-17T12:00:00.000000Z\"\n  }\n}",
                                     "name": ""
                                 }
                             ]
@@ -1779,28 +1626,14 @@
                                     "raw": "{{baseUrl}}\/api\/v1\/business\/organizations\/:organization_id\/pages\/:page_id",
                                     "variable": [
                                         {
-                                            "id": "organization_id",
                                             "key": "organization_id",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
+                                            "value": "{{organizationId}}",
+                                            "description": "Use organizationId from this environment; no example database ID is assumed."
                                         },
                                         {
-                                            "id": "page_id",
                                             "key": "page_id",
-                                            "value": 1,
-                                            "description": "The ID of the page."
-                                        },
-                                        {
-                                            "id": "organization",
-                                            "key": "organization",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
-                                        },
-                                        {
-                                            "id": "page",
-                                            "key": "page",
-                                            "value": 2,
-                                            "description": "The ID of the page."
+                                            "value": "{{pageId}}",
+                                            "description": "Use pageId from this environment; no example database ID is assumed."
                                         }
                                     ]
                                 },
@@ -1817,7 +1650,12 @@
                                 ],
                                 "body": {
                                     "mode": "raw",
-                                    "raw": "{\"title\":[\"architecto\"],\"description\":[\"architecto\"]}"
+                                    "raw": "{\n    \"title\": {\n        \"uz\": \"Baholash va takliflar\",\n        \"ru\": \"Оценка и предложения\",\n        \"en\": \"Rating & Feedback\"\n    },\n    \"description\": {\n        \"uz\": \"Yakuniy bahoni bering.\",\n        \"ru\": \"Поставьте итоговую оценку.\",\n        \"en\": \"Provide your final rating.\"\n    }\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
                                 },
                                 "description": "Update page title or description. Survey must be editable (draft or changes requested)."
                             },
@@ -1840,28 +1678,14 @@
                                     "raw": "{{baseUrl}}\/api\/v1\/business\/organizations\/:organization_id\/pages\/:page_id",
                                     "variable": [
                                         {
-                                            "id": "organization_id",
                                             "key": "organization_id",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
+                                            "value": "{{organizationId}}",
+                                            "description": "Use organizationId from this environment; no example database ID is assumed."
                                         },
                                         {
-                                            "id": "page_id",
                                             "key": "page_id",
-                                            "value": 1,
-                                            "description": "The ID of the page."
-                                        },
-                                        {
-                                            "id": "organization",
-                                            "key": "organization",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
-                                        },
-                                        {
-                                            "id": "page",
-                                            "key": "page",
-                                            "value": 2,
-                                            "description": "The ID of the page."
+                                            "value": "{{pageId}}",
+                                            "description": "Use pageId from this environment; no example database ID is assumed."
                                         }
                                     ]
                                 },
@@ -1904,28 +1728,14 @@
                                     "raw": "{{baseUrl}}\/api\/v1\/business\/organizations\/:organization_id\/surveys\/:survey_id\/pages\/reorder",
                                     "variable": [
                                         {
-                                            "id": "organization_id",
                                             "key": "organization_id",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
+                                            "value": "{{organizationId}}",
+                                            "description": "Use organizationId from this environment; no example database ID is assumed."
                                         },
                                         {
-                                            "id": "survey_id",
                                             "key": "survey_id",
-                                            "value": 1,
-                                            "description": "The ID of the survey."
-                                        },
-                                        {
-                                            "id": "organization",
-                                            "key": "organization",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
-                                        },
-                                        {
-                                            "id": "survey",
-                                            "key": "survey",
-                                            "value": 1,
-                                            "description": "The ID of the survey."
+                                            "value": "{{surveyId}}",
+                                            "description": "Use surveyId from this environment; no example database ID is assumed."
                                         }
                                     ]
                                 },
@@ -1942,9 +1752,14 @@
                                 ],
                                 "body": {
                                     "mode": "raw",
-                                    "raw": "{\"pages\":[16]}"
+                                    "raw": "{\n    \"pages\": [\n        1,\n        2\n    ]\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
                                 },
-                                "description": "Update sequential positions of pages for a survey. Expects an array containing all page IDs in desired sequence."
+                                "description": "Update sequential positions of pages for a survey. Expects an array containing all page IDs in desired sequence.\n\nReplace example IDs with the complete current resource ID list, each ID exactly once, in the desired order."
                             },
                             "response": [
                                 {
@@ -1971,28 +1786,14 @@
                                     "raw": "{{baseUrl}}\/api\/v1\/business\/organizations\/:organization_id\/pages\/:page_id\/questions",
                                     "variable": [
                                         {
-                                            "id": "organization_id",
                                             "key": "organization_id",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
+                                            "value": "{{organizationId}}",
+                                            "description": "Use organizationId from this environment; no example database ID is assumed."
                                         },
                                         {
-                                            "id": "page_id",
                                             "key": "page_id",
-                                            "value": 1,
-                                            "description": "The ID of the page."
-                                        },
-                                        {
-                                            "id": "organization",
-                                            "key": "organization",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
-                                        },
-                                        {
-                                            "id": "page",
-                                            "key": "page",
-                                            "value": 1,
-                                            "description": "The ID of the page."
+                                            "value": "{{pageId}}",
+                                            "description": "Use pageId from this environment; no example database ID is assumed."
                                         }
                                     ]
                                 },
@@ -2009,15 +1810,20 @@
                                 ],
                                 "body": {
                                     "mode": "raw",
-                                    "raw": "{\"type\":\"single_choice\",\"title\":[\"architecto\"],\"description\":[\"architecto\"],\"is_required\":true,\"settings\":{\"min\":1,\"max\":5}}"
+                                    "raw": "{\n    \"type\": \"single_choice\",\n    \"title\": {\n        \"uz\": \"Xizmatimizdan qanchalik tez-tez foydalanasiz?\",\n        \"ru\": \"Как часто вы пользуетесь нашим сервисом?\",\n        \"en\": \"How often do you use our service?\"\n    },\n    \"description\": {\n        \"uz\": \"Faqat bitta variantni tanlang\",\n        \"ru\": \"Выберите один вариант\",\n        \"en\": \"Select one option only\"\n    },\n    \"is_required\": true,\n    \"settings\": {}\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
                                 },
-                                "description": "Create a new question within a survey page. Supported types: single_choice, multiple_choice, rating, short_text, long_text."
+                                "description": "Create a new question within a survey page. Supported types: single_choice, multiple_choice, rating, short_text, long_text.\n\nSettings depend on type: single_choice {}, multiple_choice {\"min_selections\":1,\"max_selections\":3}, rating {\"min\":1,\"max\":5}, short_text\/long_text {\"max_length\":500}. Provide selected-locale translation maps."
                             },
                             "response": [
                                 {
                                     "header": [],
                                     "code": 201,
-                                    "body": "{\n  \"question\": {\n    \"id\": 1,\n    \"page_id\": 1,\n    \"type\": \"single_choice\",\n    \"title\": {\n      \"uz\": \"Xizmatimizdan qanchalik tez-tez foydalanasiz?\",\n      \"ru\": \"\u041a\u0430\u043a \u0447\u0430\u0441\u0442\u043e \u0432\u044b \u043f\u043e\u043b\u044c\u0437\u0443\u0435\u0442\u0435\u0441\u044c \u043d\u0430\u0448\u0438\u043c \u0441\u0435\u0440\u0432\u0438\u0441\u043e\u043c?\",\n      \"en\": \"How often do you use our service?\"\n    },\n    \"description\": null,\n    \"is_required\": true,\n    \"position\": 1,\n    \"settings\": null,\n    \"created_at\": \"2026-10-17T12:00:00.000000Z\"\n  }\n}",
+                                    "body": "{\n  \"question\": {\n    \"id\": 1,\n    \"page_id\": 1,\n    \"type\": \"single_choice\",\n    \"title\": {\n      \"uz\": \"Xizmatimizdan qanchalik tez-tez foydalanasiz?\",\n      \"ru\": \"Как часто вы пользуетесь нашим сервисом?\",\n      \"en\": \"How often do you use our service?\"\n    },\n    \"description\": null,\n    \"is_required\": true,\n    \"position\": 1,\n    \"settings\": null,\n    \"created_at\": \"2026-10-17T12:00:00.000000Z\"\n  }\n}",
                                     "name": ""
                                 }
                             ]
@@ -2032,28 +1838,14 @@
                                     "raw": "{{baseUrl}}\/api\/v1\/business\/organizations\/:organization_id\/questions\/:question_id",
                                     "variable": [
                                         {
-                                            "id": "organization_id",
                                             "key": "organization_id",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
+                                            "value": "{{organizationId}}",
+                                            "description": "Use organizationId from this environment; no example database ID is assumed."
                                         },
                                         {
-                                            "id": "question_id",
                                             "key": "question_id",
-                                            "value": 1,
-                                            "description": "The ID of the question."
-                                        },
-                                        {
-                                            "id": "organization",
-                                            "key": "organization",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
-                                        },
-                                        {
-                                            "id": "question",
-                                            "key": "question",
-                                            "value": 1,
-                                            "description": "The ID of the question."
+                                            "value": "{{questionId}}",
+                                            "description": "Use questionId from this environment; no example database ID is assumed."
                                         }
                                     ]
                                 },
@@ -2070,9 +1862,14 @@
                                 ],
                                 "body": {
                                     "mode": "raw",
-                                    "raw": "{\"type\":\"single_choice\",\"title\":[\"architecto\"],\"description\":[\"architecto\"],\"is_required\":true,\"settings\":{\"min\":1,\"max\":5}}"
+                                    "raw": "{\n    \"type\": \"single_choice\",\n    \"title\": {\n        \"uz\": \"Xizmatimizdan qanchalik tez-tez foydalanasiz? (Yangilangan)\",\n        \"ru\": \"Как часто вы пользуетесь нашим сервисом? (Обновлено)\",\n        \"en\": \"How often do you use our service? (Updated)\"\n    },\n    \"description\": {\n        \"uz\": \"Iltimos, aniq javob bering.\"\n    },\n    \"is_required\": true,\n    \"settings\": {}\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
                                 },
-                                "description": "Update question properties, localized titles, and type-specific settings. Survey must be editable."
+                                "description": "Update question properties, localized titles, and type-specific settings. Survey must be editable.\n\nSettings depend on type: single_choice {}, multiple_choice {\"min_selections\":1,\"max_selections\":3}, rating {\"min\":1,\"max\":5}, short_text\/long_text {\"max_length\":500}. Provide selected-locale translation maps."
                             },
                             "response": [
                                 {
@@ -2093,28 +1890,14 @@
                                     "raw": "{{baseUrl}}\/api\/v1\/business\/organizations\/:organization_id\/questions\/:question_id",
                                     "variable": [
                                         {
-                                            "id": "organization_id",
                                             "key": "organization_id",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
+                                            "value": "{{organizationId}}",
+                                            "description": "Use organizationId from this environment; no example database ID is assumed."
                                         },
                                         {
-                                            "id": "question_id",
                                             "key": "question_id",
-                                            "value": 1,
-                                            "description": "The ID of the question."
-                                        },
-                                        {
-                                            "id": "organization",
-                                            "key": "organization",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
-                                        },
-                                        {
-                                            "id": "question",
-                                            "key": "question",
-                                            "value": 1,
-                                            "description": "The ID of the question."
+                                            "value": "{{questionId}}",
+                                            "description": "Use questionId from this environment; no example database ID is assumed."
                                         }
                                     ]
                                 },
@@ -2151,28 +1934,14 @@
                                     "raw": "{{baseUrl}}\/api\/v1\/business\/organizations\/:organization_id\/questions\/:question_id\/duplicate",
                                     "variable": [
                                         {
-                                            "id": "organization_id",
                                             "key": "organization_id",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
+                                            "value": "{{organizationId}}",
+                                            "description": "Use organizationId from this environment; no example database ID is assumed."
                                         },
                                         {
-                                            "id": "question_id",
                                             "key": "question_id",
-                                            "value": 1,
-                                            "description": "The ID of the question."
-                                        },
-                                        {
-                                            "id": "organization",
-                                            "key": "organization",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
-                                        },
-                                        {
-                                            "id": "question",
-                                            "key": "question",
-                                            "value": 1,
-                                            "description": "The ID of the question to duplicate."
+                                            "value": "{{questionId}}",
+                                            "description": "Use questionId from this environment; no example database ID is assumed."
                                         }
                                     ]
                                 },
@@ -2194,7 +1963,7 @@
                                 {
                                     "header": [],
                                     "code": 201,
-                                    "body": "{\n  \"question\": {\n    \"id\": 2,\n    \"page_id\": 1,\n    \"type\": \"single_choice\",\n    \"title\": {\n      \"uz\": \"Xizmatimizdan qanchalik tez-tez foydalanasiz? (Copy)\",\n      \"ru\": \"\u041a\u0430\u043a \u0447\u0430\u0441\u0442\u043e \u0432\u044b \u043f\u043e\u043b\u044c\u0437\u0443\u0435\u0442\u0435\u0441\u044c \u043d\u0430\u0448\u0438\u043c \u0441\u0435\u0440\u0432\u0438\u0441\u043e\u043c? (Copy)\",\n      \"en\": \"How often do you use our service? (Copy)\"\n    },\n    \"position\": 2\n  }\n}",
+                                    "body": "{\n  \"question\": {\n    \"id\": 2,\n    \"page_id\": 1,\n    \"type\": \"single_choice\",\n    \"title\": {\n      \"uz\": \"Xizmatimizdan qanchalik tez-tez foydalanasiz? (Copy)\",\n      \"ru\": \"Как часто вы пользуетесь нашим сервисом? (Copy)\",\n      \"en\": \"How often do you use our service? (Copy)\"\n    },\n    \"position\": 2\n  }\n}",
                                     "name": ""
                                 }
                             ]
@@ -2209,28 +1978,14 @@
                                     "raw": "{{baseUrl}}\/api\/v1\/business\/organizations\/:organization_id\/pages\/:page_id\/questions\/reorder",
                                     "variable": [
                                         {
-                                            "id": "organization_id",
                                             "key": "organization_id",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
+                                            "value": "{{organizationId}}",
+                                            "description": "Use organizationId from this environment; no example database ID is assumed."
                                         },
                                         {
-                                            "id": "page_id",
                                             "key": "page_id",
-                                            "value": 1,
-                                            "description": "The ID of the page."
-                                        },
-                                        {
-                                            "id": "organization",
-                                            "key": "organization",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
-                                        },
-                                        {
-                                            "id": "page",
-                                            "key": "page",
-                                            "value": 1,
-                                            "description": "The ID of the page."
+                                            "value": "{{pageId}}",
+                                            "description": "Use pageId from this environment; no example database ID is assumed."
                                         }
                                     ]
                                 },
@@ -2247,9 +2002,14 @@
                                 ],
                                 "body": {
                                     "mode": "raw",
-                                    "raw": "{\"questions\":[16]}"
+                                    "raw": "{\n    \"questions\": [\n        1,\n        2\n    ]\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
                                 },
-                                "description": "Update sequential positions of questions on a given page."
+                                "description": "Update sequential positions of questions on a given page.\n\nReplace example IDs with the complete current resource ID list, each ID exactly once, in the desired order."
                             },
                             "response": [
                                 {
@@ -2276,28 +2036,14 @@
                                     "raw": "{{baseUrl}}\/api\/v1\/business\/organizations\/:organization_id\/questions\/:question_id\/options",
                                     "variable": [
                                         {
-                                            "id": "organization_id",
                                             "key": "organization_id",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
+                                            "value": "{{organizationId}}",
+                                            "description": "Use organizationId from this environment; no example database ID is assumed."
                                         },
                                         {
-                                            "id": "question_id",
                                             "key": "question_id",
-                                            "value": 1,
-                                            "description": "The ID of the question."
-                                        },
-                                        {
-                                            "id": "organization",
-                                            "key": "organization",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
-                                        },
-                                        {
-                                            "id": "question",
-                                            "key": "question",
-                                            "value": 1,
-                                            "description": "The ID of the question."
+                                            "value": "{{questionId}}",
+                                            "description": "Use questionId from this environment; no example database ID is assumed."
                                         }
                                     ]
                                 },
@@ -2314,7 +2060,12 @@
                                 ],
                                 "body": {
                                     "mode": "raw",
-                                    "raw": "{\"label\":[\"architecto\"]}"
+                                    "raw": "{\n    \"label\": {\n        \"uz\": \"Har kuni\",\n        \"ru\": \"Каждый день\",\n        \"en\": \"Daily\"\n    }\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
                                 },
                                 "description": "Add a choice option with localized labels to a choice question."
                             },
@@ -2322,7 +2073,7 @@
                                 {
                                     "header": [],
                                     "code": 201,
-                                    "body": "{\n  \"option\": {\n    \"id\": 1,\n    \"question_id\": 1,\n    \"position\": 1,\n    \"label\": {\n      \"uz\": \"Har kuni\",\n      \"ru\": \"\u041a\u0430\u0436\u0434\u044b\u0439 \u0434\u0435\u043d\u044c\",\n      \"en\": \"Daily\"\n    },\n    \"created_at\": \"2026-10-17T12:00:00.000000Z\"\n  }\n}",
+                                    "body": "{\n  \"option\": {\n    \"id\": 1,\n    \"question_id\": 1,\n    \"position\": 1,\n    \"label\": {\n      \"uz\": \"Har kuni\",\n      \"ru\": \"Каждый день\",\n      \"en\": \"Daily\"\n    },\n    \"created_at\": \"2026-10-17T12:00:00.000000Z\"\n  }\n}",
                                     "name": ""
                                 }
                             ]
@@ -2337,28 +2088,14 @@
                                     "raw": "{{baseUrl}}\/api\/v1\/business\/organizations\/:organization_id\/options\/:option_id",
                                     "variable": [
                                         {
-                                            "id": "organization_id",
                                             "key": "organization_id",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
+                                            "value": "{{organizationId}}",
+                                            "description": "Use organizationId from this environment; no example database ID is assumed."
                                         },
                                         {
-                                            "id": "option_id",
                                             "key": "option_id",
-                                            "value": 1,
-                                            "description": "The ID of the option."
-                                        },
-                                        {
-                                            "id": "organization",
-                                            "key": "organization",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
-                                        },
-                                        {
-                                            "id": "option",
-                                            "key": "option",
-                                            "value": 1,
-                                            "description": "The ID of the option."
+                                            "value": "{{optionId}}",
+                                            "description": "Use optionId from this environment; no example database ID is assumed."
                                         }
                                     ]
                                 },
@@ -2375,7 +2112,12 @@
                                 ],
                                 "body": {
                                     "mode": "raw",
-                                    "raw": "{\"label\":[\"architecto\"]}"
+                                    "raw": "{\n    \"label\": {\n        \"uz\": \"Haftada bir necha marta\",\n        \"ru\": \"Несколько раз в неделю\",\n        \"en\": \"Several times a week\"\n    }\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
                                 },
                                 "description": "Update localized labels of an existing choice option."
                             },
@@ -2398,28 +2140,14 @@
                                     "raw": "{{baseUrl}}\/api\/v1\/business\/organizations\/:organization_id\/options\/:option_id",
                                     "variable": [
                                         {
-                                            "id": "organization_id",
                                             "key": "organization_id",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
+                                            "value": "{{organizationId}}",
+                                            "description": "Use organizationId from this environment; no example database ID is assumed."
                                         },
                                         {
-                                            "id": "option_id",
                                             "key": "option_id",
-                                            "value": 1,
-                                            "description": "The ID of the option."
-                                        },
-                                        {
-                                            "id": "organization",
-                                            "key": "organization",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
-                                        },
-                                        {
-                                            "id": "option",
-                                            "key": "option",
-                                            "value": 1,
-                                            "description": "The ID of the option."
+                                            "value": "{{optionId}}",
+                                            "description": "Use optionId from this environment; no example database ID is assumed."
                                         }
                                     ]
                                 },
@@ -2456,28 +2184,14 @@
                                     "raw": "{{baseUrl}}\/api\/v1\/business\/organizations\/:organization_id\/questions\/:question_id\/options\/reorder",
                                     "variable": [
                                         {
-                                            "id": "organization_id",
                                             "key": "organization_id",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
+                                            "value": "{{organizationId}}",
+                                            "description": "Use organizationId from this environment; no example database ID is assumed."
                                         },
                                         {
-                                            "id": "question_id",
                                             "key": "question_id",
-                                            "value": 1,
-                                            "description": "The ID of the question."
-                                        },
-                                        {
-                                            "id": "organization",
-                                            "key": "organization",
-                                            "value": 1,
-                                            "description": "The ID of the organization."
-                                        },
-                                        {
-                                            "id": "question",
-                                            "key": "question",
-                                            "value": 1,
-                                            "description": "The ID of the question."
+                                            "value": "{{questionId}}",
+                                            "description": "Use questionId from this environment; no example database ID is assumed."
                                         }
                                     ]
                                 },
@@ -2494,9 +2208,14 @@
                                 ],
                                 "body": {
                                     "mode": "raw",
-                                    "raw": "{\"options\":[16]}"
+                                    "raw": "{\n    \"options\": [\n        1,\n        2\n    ]\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
                                 },
-                                "description": "Reorder choice options for a question."
+                                "description": "Reorder choice options for a question.\n\nReplace example IDs with the complete current resource ID list, each ID exactly once, in the desired order."
                             },
                             "response": [
                                 {
@@ -2525,16 +2244,9 @@
                             "raw": "{{baseUrl}}\/api\/v1\/respondent\/surveys\/:survey_id\/participate",
                             "variable": [
                                 {
-                                    "id": "survey_id",
                                     "key": "survey_id",
-                                    "value": 1,
-                                    "description": "The ID of the survey."
-                                },
-                                {
-                                    "id": "survey",
-                                    "key": "survey",
-                                    "value": 1,
-                                    "description": "The ID of the active survey."
+                                    "value": "{{surveyId}}",
+                                    "description": "Use surveyId from this environment; no example database ID is assumed."
                                 }
                             ]
                         },
@@ -2551,15 +2263,20 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"locale\":\"uz\"}"
+                            "raw": "{\n    \"locale\": \"uz\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
                         },
-                        "description": "Starts participation in an ACTIVE survey or resumes an in-progress session. Guarantees exactly one participation per user per survey (`UNIQUE(survey_id, user_id)`)."
+                        "description": "Starts participation in an ACTIVE survey or resumes an in-progress session. Guarantees exactly one participation per user per survey (`UNIQUE(survey_id, user_id)`). In-progress responses share current_step, next, next_step and can_complete with preview. Render current_step; read navigation is provisional until page submission."
                     },
                     "response": [
                         {
                             "header": [],
                             "code": 201,
-                            "body": "{\n  \"participation_id\": 1,\n  \"status\": \"in_progress\",\n  \"survey\": {\n    \"id\": 1,\n    \"title\": \"Mijozlar qoniqishi so\u2018rovi\",\n    \"welcome_message\": \"Assalomu alaykum! So\u2018rovnomaga xush kelibsiz.\"\n  },\n  \"current_step\": {\n    \"page\": {\n      \"id\": 1,\n      \"title\": \"Xizmatlardan foydalanish\",\n      \"description\": null,\n      \"position\": 1,\n      \"questions\": [\n        {\n          \"id\": 1,\n          \"type\": \"single_choice\",\n          \"title\": \"Xizmatimizdan qanchalik tez-tez foydalanasiz?\",\n          \"is_required\": true,\n          \"position\": 1,\n          \"options\": [\n            {\"id\": 1, \"label\": \"Har kuni\", \"position\": 1},\n            {\"id\": 2, \"label\": \"Haftada bir necha marta\", \"position\": 2}\n          ]\n        }\n      ]\n    },\n    \"progress\": {\"current_step\": 1, \"total_steps\": 2, \"percent\": 50, \"is_first_page\": true, \"is_last_page\": false},\n    \"next\": {\n      \"type\": \"page\",\n      \"id\": 2\n    }\n  }\n}",
+                            "body": "{\n  \"participation_id\": 1,\n  \"status\": \"in_progress\",\n  \"next\": {\"type\":\"page\",\"id\":2},\n  \"next_step\": {\"page\":{\"id\":2},\"next\":{\"type\":\"completed\"}},\n  \"can_complete\": false,\n  \"survey\": {\n    \"id\": 1,\n    \"title\": \"Mijozlar qoniqishi so‘rovi\",\n    \"welcome_message\": \"Assalomu alaykum! So‘rovnomaga xush kelibsiz.\"\n  },\n  \"current_step\": {\n    \"page\": {\n      \"id\": 1,\n      \"title\": \"Xizmatlardan foydalanish\",\n      \"description\": null,\n      \"position\": 1,\n      \"questions\": [\n        {\n          \"id\": 1,\n          \"type\": \"single_choice\",\n          \"title\": \"Xizmatimizdan qanchalik tez-tez foydalanasiz?\",\n          \"is_required\": true,\n          \"position\": 1,\n          \"options\": [\n            {\"id\": 1, \"label\": \"Har kuni\", \"position\": 1},\n            {\"id\": 2, \"label\": \"Haftada bir necha marta\", \"position\": 2}\n          ]\n        }\n      ]\n    },\n    \"progress\": {\"current_step\": 1, \"total_steps\": 2, \"percent\": 50, \"is_first_page\": true, \"is_last_page\": false},\n    \"next\": {\n      \"type\": \"page\",\n      \"id\": 2\n    }\n  }\n}",
                             "name": ""
                         },
                         {
@@ -2580,16 +2297,9 @@
                             "raw": "{{baseUrl}}\/api\/v1\/respondent\/participations\/:participation_id",
                             "variable": [
                                 {
-                                    "id": "participation_id",
                                     "key": "participation_id",
-                                    "value": 1,
-                                    "description": "The ID of the participation."
-                                },
-                                {
-                                    "id": "participation",
-                                    "key": "participation",
-                                    "value": 1,
-                                    "description": "The ID of the participation session."
+                                    "value": "{{participationId}}",
+                                    "description": "Use participationId from this environment; no example database ID is assumed."
                                 }
                             ]
                         },
@@ -2605,13 +2315,13 @@
                             }
                         ],
                         "body": null,
-                        "description": "Load the current survey page and answered state for an in-progress session."
+                        "description": "Load the current survey page and answered state for an in-progress session. Includes the same navigation envelope as preview; render current_step on reads and Back. Read navigation is provisional until page submission."
                     },
                     "response": [
                         {
                             "header": [],
                             "code": 200,
-                            "body": "{\n  \"participation_id\": 1,\n  \"status\": \"in_progress\",\n  \"current_step\": {\n    \"page\": {\n      \"id\": 1,\n      \"title\": \"Xizmatlardan foydalanish\",\n      \"position\": 1\n    },\n    \"progress\": {\"current_step\": 1, \"total_steps\": 2, \"percent\": 50, \"is_first_page\": true, \"is_last_page\": false},\n    \"next\": {\n      \"type\": \"page\",\n      \"id\": 2\n    }\n  }\n}",
+                            "body": "{\n  \"participation_id\": 1,\n  \"status\": \"in_progress\",\n  \"next\": {\"type\":\"page\",\"id\":2},\n  \"next_step\": {\"page\":{\"id\":2},\"next\":{\"type\":\"completed\"}},\n  \"can_complete\": false,\n  \"current_step\": {\n    \"page\": {\n      \"id\": 1,\n      \"title\": \"Xizmatlardan foydalanish\",\n      \"position\": 1\n    },\n    \"progress\": {\"current_step\": 1, \"total_steps\": 2, \"percent\": 50, \"is_first_page\": true, \"is_last_page\": false},\n    \"next\": {\n      \"type\": \"page\",\n      \"id\": 2\n    }\n  }\n}",
                             "name": ""
                         },
                         {
@@ -2632,28 +2342,14 @@
                             "raw": "{{baseUrl}}\/api\/v1\/respondent\/participations\/:participation_id\/pages\/:page_id",
                             "variable": [
                                 {
-                                    "id": "participation_id",
                                     "key": "participation_id",
-                                    "value": 1,
-                                    "description": "The ID of the participation."
+                                    "value": "{{participationId}}",
+                                    "description": "Use participationId from this environment; no example database ID is assumed."
                                 },
                                 {
-                                    "id": "page_id",
                                     "key": "page_id",
-                                    "value": 1,
-                                    "description": "The ID of the page."
-                                },
-                                {
-                                    "id": "participation",
-                                    "key": "participation",
-                                    "value": 1,
-                                    "description": "The ID of the participation session."
-                                },
-                                {
-                                    "id": "page",
-                                    "key": "page",
-                                    "value": 1,
-                                    "description": "The ID of the page being submitted."
+                                    "value": "{{pageId}}",
+                                    "description": "Use pageId from this environment; no example database ID is assumed."
                                 }
                             ]
                         },
@@ -2670,7 +2366,12 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"answers\":{\"1\":1}}"
+                            "raw": "{\n    \"answers\": {\n        \"1\": 1\n    }\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
                         },
                         "description": "Validates and saves answers for the given page. Advances participation to the next page determined by SurveyFlow.\n\nImportant: The frontend MUST NOT calculate the next page; the backend SurveyFlow response dictates navigation."
                     },
@@ -2678,7 +2379,7 @@
                         {
                             "header": [],
                             "code": 200,
-                            "body": "{\n  \"next\": {\"type\": \"completed\"},\n  \"can_complete\": true,\n  \"current_step\": {\n    \"page\": {\"id\": 2, \"position\": 2, \"title\": \"Baholash\", \"description\": null, \"questions\": []},\n    \"progress\": {\"current_step\": 2, \"total_steps\": 2, \"percent\": 100, \"is_first_page\": false, \"is_last_page\": true},\n    \"next\": {\"type\": \"completed\"}\n  }\n}",
+                            "body": "{\n  \"next\": {\"type\": \"completed\"},\n  \"can_complete\": true,\n  \"next_step\": null,\n  \"current_step\": {\n    \"page\": {\"id\": 2, \"position\": 2, \"title\": \"Baholash\", \"description\": null, \"questions\": []},\n    \"progress\": {\"current_step\": 2, \"total_steps\": 2, \"percent\": 100, \"is_first_page\": false, \"is_last_page\": true},\n    \"next\": {\"type\": \"completed\"}\n  }\n}",
                             "name": ""
                         },
                         {
@@ -2699,16 +2400,9 @@
                             "raw": "{{baseUrl}}\/api\/v1\/respondent\/participations\/:participation_id\/complete",
                             "variable": [
                                 {
-                                    "id": "participation_id",
                                     "key": "participation_id",
-                                    "value": 1,
-                                    "description": "The ID of the participation."
-                                },
-                                {
-                                    "id": "participation",
-                                    "key": "participation",
-                                    "value": 1,
-                                    "description": "The ID of the participation session."
+                                    "value": "{{participationId}}",
+                                    "description": "Use participationId from this environment; no example database ID is assumed."
                                 }
                             ]
                         },
@@ -2745,10 +2439,9 @@
                             "raw": "{{baseUrl}}\/api\/v1\/respondent\/participations\/:participation_id\/back",
                             "variable": [
                                 {
-                                    "id": "participation_id",
                                     "key": "participation_id",
-                                    "value": 1,
-                                    "description": "The ID of the participation."
+                                    "value": "{{participationId}}",
+                                    "description": "Use participationId from this environment; no example database ID is assumed."
                                 }
                             ]
                         },
@@ -2818,7 +2511,7 @@
                                 {
                                     "header": [],
                                     "code": 200,
-                                    "body": "{\n  \"data\": [\n    {\n      \"id\": 1,\n      \"organization_id\": 1,\n      \"status\": \"pending_review\",\n      \"title\": {\"uz\": \"Mijozlar qoniqishi so\u2018rovi\"},\n      \"created_at\": \"2026-10-17T12:00:00.000000Z\"\n    }\n  ]\n}",
+                                    "body": "{\n  \"data\": [\n    {\n      \"id\": 1,\n      \"organization_id\": 1,\n      \"status\": \"pending_review\",\n      \"title\": {\"uz\": \"Mijozlar qoniqishi so‘rovi\"},\n      \"created_at\": \"2026-10-17T12:00:00.000000Z\"\n    }\n  ]\n}",
                                     "name": ""
                                 },
                                 {
@@ -2839,16 +2532,9 @@
                                     "raw": "{{baseUrl}}\/api\/v1\/admin\/moderation\/surveys\/:survey_id",
                                     "variable": [
                                         {
-                                            "id": "survey_id",
                                             "key": "survey_id",
-                                            "value": 1,
-                                            "description": "The ID of the survey."
-                                        },
-                                        {
-                                            "id": "survey",
-                                            "key": "survey",
-                                            "value": 1,
-                                            "description": "The ID of the survey."
+                                            "value": "{{surveyId}}",
+                                            "description": "Use surveyId from this environment; no example database ID is assumed."
                                         }
                                     ]
                                 },
@@ -2870,7 +2556,7 @@
                                 {
                                     "header": [],
                                     "code": 200,
-                                    "body": "{\n  \"survey\": {\n    \"id\": 1,\n    \"status\": \"pending_review\",\n    \"title\": {\n      \"uz\": \"Mijozlar qoniqishi so\u2018rovi\",\n      \"ru\": \"\u041e\u043f\u0440\u043e\u0441 \u0443\u0434\u043e\u0432\u043b\u0435\u0442\u0432\u043e\u0440\u0435\u043d\u043d\u043e\u0441\u0442\u0438 \u043a\u043b\u0438\u0435\u043d\u0442\u043e\u0432\",\n      \"en\": \"Customer Satisfaction Survey\"\n    },\n    \"pages\": [\n      {\n        \"id\": 1,\n        \"title\": {\"uz\": \"Xizmatlardan foydalanish\"},\n        \"questions\": [\n          {\n            \"id\": 1,\n            \"type\": \"single_choice\",\n            \"title\": {\"uz\": \"Xizmatimizdan qanchalik tez-tez foydalanasiz?\"}\n          }\n        ]\n      }\n    ]\n  }\n}",
+                                    "body": "{\n  \"survey\": {\n    \"id\": 1,\n    \"status\": \"pending_review\",\n    \"title\": {\n      \"uz\": \"Mijozlar qoniqishi so‘rovi\",\n      \"ru\": \"Опрос удовлетворенности клиентов\",\n      \"en\": \"Customer Satisfaction Survey\"\n    },\n    \"pages\": [\n      {\n        \"id\": 1,\n        \"title\": {\"uz\": \"Xizmatlardan foydalanish\"},\n        \"questions\": [\n          {\n            \"id\": 1,\n            \"type\": \"single_choice\",\n            \"title\": {\"uz\": \"Xizmatimizdan qanchalik tez-tez foydalanasiz?\"}\n          }\n        ]\n      }\n    ]\n  }\n}",
                                     "name": ""
                                 }
                             ]
@@ -2885,16 +2571,9 @@
                                     "raw": "{{baseUrl}}\/api\/v1\/admin\/moderation\/surveys\/:survey_id\/approve",
                                     "variable": [
                                         {
-                                            "id": "survey_id",
                                             "key": "survey_id",
-                                            "value": 1,
-                                            "description": "The ID of the survey."
-                                        },
-                                        {
-                                            "id": "survey",
-                                            "key": "survey",
-                                            "value": 1,
-                                            "description": "The ID of the survey."
+                                            "value": "{{surveyId}}",
+                                            "description": "Use surveyId from this environment; no example database ID is assumed."
                                         }
                                     ]
                                 },
@@ -2937,16 +2616,9 @@
                                     "raw": "{{baseUrl}}\/api\/v1\/admin\/moderation\/surveys\/:survey_id\/request-changes",
                                     "variable": [
                                         {
-                                            "id": "survey_id",
                                             "key": "survey_id",
-                                            "value": 1,
-                                            "description": "The ID of the survey."
-                                        },
-                                        {
-                                            "id": "survey",
-                                            "key": "survey",
-                                            "value": 1,
-                                            "description": "The ID of the survey."
+                                            "value": "{{surveyId}}",
+                                            "description": "Use surveyId from this environment; no example database ID is assumed."
                                         }
                                     ]
                                 },
@@ -2963,7 +2635,12 @@
                                 ],
                                 "body": {
                                     "mode": "raw",
-                                    "raw": "{\"comment\":\"Iltimos, ruscha tarjimalardagi orfografik xatolarni to'g'rilang.\"}"
+                                    "raw": "{\n    \"comment\": \"Iltimos, ruscha tarjimalardagi orfografik xatolarni to'g'rilang.\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
                                 },
                                 "description": "Reject or request adjustments for a survey in PENDING_REVIEW status. Requires explanatory feedback comment."
                             },
@@ -3028,12 +2705,12 @@
                                     "value": "application\/json"
                                 },
                                 {
-                                    "key": "vary",
-                                    "value": "Origin"
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
                                 }
                             ],
                             "code": 200,
-                            "body": "{\"status\":\"ok\",\"version\":\"v1\",\"timestamp\":\"2026-10-20T15:57:00+00:00\"}",
+                            "body": "{\"status\":\"ok\",\"version\":\"v1\",\"timestamp\":\"2026-10-19T05:13:33+00:00\"}",
                             "name": ""
                         }
                     ]
@@ -3045,7 +2722,8 @@
         "type": "bearer",
         "bearer": [
             {
-                "key": "Authorization",
+                "key": "token",
+                "value": "{{token}}",
                 "type": "string"
             }
         ]

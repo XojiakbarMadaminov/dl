@@ -1097,7 +1097,7 @@ paths:
                   type: array
                   description: ''
                   example:
-                    - ru
+                    - en
                   items:
                     type: string
                     enum:
@@ -2984,7 +2984,7 @@ paths:
     get:
       summary: 'Preview Survey'
       operationId: previewSurvey
-      description: 'Previews the survey flow and initial page in the requested locale. Makes zero database writes.'
+      description: 'Previews the survey flow and initial page in the requested locale. Shares current_step, next, next_step and can_complete with participation. Makes zero database writes. Render current_step on this read; navigation is provisional until validation.'
       parameters:
         -
           in: query
@@ -3012,6 +3012,25 @@ paths:
                     description: 'Xizmatlarimiz sifatini oshirish bo‘yicha fikringiz muhim'
                     welcome_message: 'Assalomu alaykum!'
                     thank_you_message: Tashakkur!
+                  next:
+                    type: page
+                    id: 2
+                  can_complete: false
+                  next_step:
+                    page:
+                      id: 2
+                      position: 2
+                      title: null
+                      description: null
+                      questions: []
+                    progress:
+                      current_step: 2
+                      total_steps: 2
+                      percent: 100
+                      is_first_page: false
+                      is_last_page: true
+                    next:
+                      type: completed
                   current_step:
                     page:
                       id: 1
@@ -3065,6 +3084,66 @@ paths:
                       thank_you_message:
                         type: string
                         example: Tashakkur!
+                  next:
+                    type: object
+                    properties:
+                      type:
+                        type: string
+                        example: page
+                      id:
+                        type: integer
+                        example: 2
+                  can_complete:
+                    type: boolean
+                    example: false
+                  next_step:
+                    type: object
+                    properties:
+                      page:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                            example: 2
+                          position:
+                            type: integer
+                            example: 2
+                          title:
+                            type: string
+                            example: null
+                            nullable: true
+                          description:
+                            type: string
+                            example: null
+                            nullable: true
+                          questions:
+                            type: array
+                            example: []
+                      progress:
+                        type: object
+                        properties:
+                          current_step:
+                            type: integer
+                            example: 2
+                          total_steps:
+                            type: integer
+                            example: 2
+                          percent:
+                            type: integer
+                            example: 100
+                          is_first_page:
+                            type: boolean
+                            example: false
+                          is_last_page:
+                            type: boolean
+                            example: true
+                      next:
+                        type: object
+                        properties:
+                          type:
+                            type: string
+                            example: completed
+                    nullable: true
                   current_step:
                     type: object
                     properties:
@@ -3161,6 +3240,11 @@ paths:
                           id:
                             type: integer
                             example: 2
+                required:
+                  - current_step
+                  - next
+                  - next_step
+                  - can_complete
       tags:
         - Business
     parameters:
@@ -3200,7 +3284,7 @@ paths:
     post:
       summary: 'Validate Step in Preview'
       operationId: validateStepInPreview
-      description: 'Test-validates answers for a specific page in preview mode without recording responses in the database.'
+      description: "Test-validates answers using the participation navigation envelope without recording responses in the database. Render next_step after non-terminal validation. Terminal responses include next_step:null and can_complete:true. The next page's unanswered required questions do not block returning its localized, visibility-filtered payload."
       parameters: []
       responses:
         200:
@@ -3211,6 +3295,25 @@ paths:
                 type: object
                 example:
                   valid: true
+                  next:
+                    type: page
+                    id: 2
+                  can_complete: false
+                  next_step:
+                    page:
+                      id: 2
+                      position: 2
+                      title: null
+                      description: null
+                      questions: []
+                    progress:
+                      current_step: 2
+                      total_steps: 2
+                      percent: 100
+                      is_first_page: false
+                      is_last_page: true
+                    next:
+                      type: completed
                   current_step:
                     page:
                       id: 1
@@ -3229,6 +3332,66 @@ paths:
                   valid:
                     type: boolean
                     example: true
+                  next:
+                    type: object
+                    properties:
+                      type:
+                        type: string
+                        example: page
+                      id:
+                        type: integer
+                        example: 2
+                  can_complete:
+                    type: boolean
+                    example: false
+                  next_step:
+                    type: object
+                    properties:
+                      page:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                            example: 2
+                          position:
+                            type: integer
+                            example: 2
+                          title:
+                            type: string
+                            example: null
+                            nullable: true
+                          description:
+                            type: string
+                            example: null
+                            nullable: true
+                          questions:
+                            type: array
+                            example: []
+                      progress:
+                        type: object
+                        properties:
+                          current_step:
+                            type: integer
+                            example: 2
+                          total_steps:
+                            type: integer
+                            example: 2
+                          percent:
+                            type: integer
+                            example: 100
+                          is_first_page:
+                            type: boolean
+                            example: false
+                          is_last_page:
+                            type: boolean
+                            example: true
+                      next:
+                        type: object
+                        properties:
+                          type:
+                            type: string
+                            example: completed
+                    nullable: true
                   current_step:
                     type: object
                     properties:
@@ -3271,6 +3434,11 @@ paths:
                           id:
                             type: integer
                             example: 2
+                required:
+                  - current_step
+                  - next
+                  - next_step
+                  - can_complete
         422:
           description: ''
           content:
@@ -3375,6 +3543,159 @@ paths:
         name: page
         description: 'The ID of the page being validated.'
         example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/business/organizations/{organization_id}/surveys/{survey_id}/preview/pages/{page_id}/back':
+    post:
+      summary: 'Previous Preview Page'
+      operationId: previousPreviewPage
+      description: 'Returns the previous page on the backend-calculated path without validating unfinished current-page answers or writing analytics records. First-page Back is a no-op.'
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  current_step:
+                    page:
+                      id: 1
+                    next:
+                      type: page
+                      id: 2
+                  next:
+                    type: page
+                    id: 2
+                  next_step:
+                    page:
+                      id: 2
+                  can_complete: false
+                  answers:
+                    '101': 502
+                  previous_answers: {}
+                properties:
+                  current_step:
+                    type: object
+                    properties:
+                      page:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                            example: 1
+                      next:
+                        type: object
+                        properties:
+                          type:
+                            type: string
+                            example: page
+                          id:
+                            type: integer
+                            example: 2
+                  next:
+                    type: object
+                    properties:
+                      type:
+                        type: string
+                        example: page
+                      id:
+                        type: integer
+                        example: 2
+                  next_step:
+                    type: object
+                    properties:
+                      page:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                            example: 2
+                    nullable: true
+                  can_complete:
+                    type: boolean
+                    example: false
+                  answers:
+                    type: object
+                    properties:
+                      101:
+                        type: integer
+                        example: 502
+                  previous_answers:
+                    type: object
+                    properties: {}
+                required:
+                  - current_step
+                  - next
+                  - next_step
+                  - can_complete
+      tags:
+        - Business
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                locale:
+                  type: string
+                  description: 'The preview locale.'
+                  example: uz
+                previous_answers:
+                  type: object
+                  description: 'Answers from earlier applicable preview pages.'
+                  example:
+                    101: 502
+                  properties: {}
+    parameters:
+      -
+        in: path
+        name: organization_id
+        description: 'The ID of the organization.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: survey_id
+        description: 'The ID of the survey.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: page_id
+        description: 'The ID of the page.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: organization
+        description: 'The ID of the organization.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: survey
+        description: 'The ID of the survey.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: page
+        description: 'The ID of the current preview page.'
+        example: 2
         required: true
         schema:
           type: integer
@@ -4448,7 +4769,7 @@ paths:
     post:
       summary: 'Start or Resume Participation'
       operationId: startOrResumeParticipation
-      description: 'Starts participation in an ACTIVE survey or resumes an in-progress session. Guarantees exactly one participation per user per survey (`UNIQUE(survey_id, user_id)`).'
+      description: 'Starts participation in an ACTIVE survey or resumes an in-progress session. Guarantees exactly one participation per user per survey (`UNIQUE(survey_id, user_id)`). In-progress responses share current_step, next, next_step and can_complete with preview. Render current_step; read navigation is provisional until page submission.'
       parameters: []
       responses:
         201:
@@ -4460,6 +4781,15 @@ paths:
                 example:
                   participation_id: 1
                   status: in_progress
+                  next:
+                    type: page
+                    id: 2
+                  next_step:
+                    page:
+                      id: 2
+                    next:
+                      type: completed
+                  can_complete: false
                   survey:
                     id: 1
                     title: 'Mijozlar qoniqishi so‘rovi'
@@ -4502,6 +4832,34 @@ paths:
                   status:
                     type: string
                     example: in_progress
+                  next:
+                    type: object
+                    properties:
+                      type:
+                        type: string
+                        example: page
+                      id:
+                        type: integer
+                        example: 2
+                  next_step:
+                    type: object
+                    properties:
+                      page:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                            example: 2
+                      next:
+                        type: object
+                        properties:
+                          type:
+                            type: string
+                            example: completed
+                    nullable: true
+                  can_complete:
+                    type: boolean
+                    example: false
                   survey:
                     type: object
                     properties:
@@ -4613,6 +4971,11 @@ paths:
                           id:
                             type: integer
                             example: 2
+                required:
+                  - current_step
+                  - next
+                  - next_step
+                  - can_complete
         422:
           description: ''
           content:
@@ -4672,7 +5035,7 @@ paths:
     get:
       summary: 'Get Current Participation Step'
       operationId: getCurrentParticipationStep
-      description: 'Load the current survey page and answered state for an in-progress session.'
+      description: 'Load the current survey page and answered state for an in-progress session. Includes the same navigation envelope as preview; render current_step on reads and Back. Read navigation is provisional until page submission.'
       parameters: []
       responses:
         200:
@@ -4687,6 +5050,15 @@ paths:
                     example:
                       participation_id: 1
                       status: in_progress
+                      next:
+                        type: page
+                        id: 2
+                      next_step:
+                        page:
+                          id: 2
+                        next:
+                          type: completed
+                      can_complete: false
                       current_step:
                         page:
                           id: 1
@@ -4708,6 +5080,33 @@ paths:
                       status:
                         type: string
                         example: in_progress
+                      next:
+                        type: object
+                        properties:
+                          type:
+                            type: string
+                            example: page
+                          id:
+                            type: integer
+                            example: 2
+                      next_step:
+                        type: object
+                        properties:
+                          page:
+                            type: object
+                            properties:
+                              id:
+                                type: integer
+                                example: 2
+                          next:
+                            type: object
+                            properties:
+                              type:
+                                type: string
+                                example: completed
+                      can_complete:
+                        type: boolean
+                        example: false
                       current_step:
                         type: object
                         properties:
@@ -4803,6 +5202,7 @@ paths:
                   next:
                     type: completed
                   can_complete: true
+                  next_step: null
                   current_step:
                     page:
                       id: 2
@@ -4828,6 +5228,10 @@ paths:
                   can_complete:
                     type: boolean
                     example: true
+                  next_step:
+                    type: object
+                    example: null
+                    nullable: true
                   current_step:
                     type: object
                     properties:
@@ -4874,6 +5278,11 @@ paths:
                           type:
                             type: string
                             example: completed
+                required:
+                  - current_step
+                  - next
+                  - next_step
+                  - can_complete
         422:
           description: ''
           content:
@@ -5420,7 +5829,7 @@ paths:
                 example:
                   status: ok
                   version: v1
-                  timestamp: '2026-10-20T15:57:00+00:00'
+                  timestamp: '2026-11-01T14:15:29+00:00'
                 properties:
                   status:
                     type: string
@@ -5430,7 +5839,7 @@ paths:
                     example: v1
                   timestamp:
                     type: string
-                    example: '2026-10-20T15:57:00+00:00'
+                    example: '2026-11-01T14:15:29+00:00'
       tags:
         - General
       security: []

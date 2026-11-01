@@ -93,28 +93,17 @@ class SavePageAnswersAction
             $updatedPath = $this->surveyFlow->path($participation->survey, $this->surveyFlow->answers($participation));
             $participation->answers()->whereNotIn('question_id', $updatedPath['question_ids'])->delete();
             $participation->update(['current_page_id' => $page->id, 'page_history' => $history]);
-            $step = $this->surveyFlow->getStep($participation->survey, $page, $participation->locale, $updatedPath['answers']);
+            $navigation = $this->surveyFlow->navigation($participation->survey, $page, $participation->locale, $updatedPath['answers']);
 
-            if ($step['next']['type'] === 'completed') {
-                return [
-                    'next' => $step['next'],
-                    'can_complete' => true,
-                    'current_step' => $step,
-                ];
+            if ($navigation['can_complete']) {
+                return $navigation;
             }
 
-            $nextPageId = $step['next']['id'];
+            $nextPageId = $navigation['next']['id'];
             $history[] = $nextPageId;
             $participation->update(['current_page_id' => $nextPageId, 'page_history' => $history]);
 
-            $nextPage = SurveyPage::findOrFail($nextPageId);
-            $nextStep = $this->surveyFlow->getStep($participation->survey, $nextPage, $participation->locale, $updatedPath['answers']);
-
-            return [
-                'next' => $step['next'],
-                'can_complete' => false,
-                'next_step' => $nextStep,
-            ];
+            return $navigation;
         });
     }
 }
