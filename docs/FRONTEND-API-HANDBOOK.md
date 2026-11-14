@@ -135,7 +135,7 @@ Survey statuslari 5-bo‘limda, question type’lari 6.6-bo‘limda. `editor`, `
 
 ### 2.3. CORS va rate limit
 
-Local/testing’da `localhost`, `127.0.0.1`, `[::1]` HTTP/HTTPS originlari istalgan portda ruxsat etiladi. Boshqa originlar backend `CORS_ALLOWED_ORIGINS`ida bo‘lishi kerak. OPTIONS preflight login talab qilmaydi. CORS ruxsati auth ruxsati o‘rnini bosmaydi.
+2026-11-14 dagi vaqtinchalik qarorga ko‘ra barcha originlarga ruxsat beriladi: `CORS_ALLOWED_ORIGINS=*` (qiymat bo‘sh yoki berilmagan bo‘lsa ham shu holat ishlaydi). Credentialed javoblarda so‘rov origini qaytariladi. Cheklovni qaytarish uchun originlarni vergul bilan yozing va faqat shu originlarga ruxsat kerak bo‘lsa `CORS_ALLOW_LOCALHOST=false` qo‘ying. OPTIONS preflight login talab qilmaydi. CORS ruxsati auth ruxsati o‘rnini bosmaydi.
 
 | Operatsiya | Limit | Oshganda |
 | --- | --- | --- |

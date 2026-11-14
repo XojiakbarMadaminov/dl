@@ -8,6 +8,11 @@ use function Knuckles\Scribe\Config\configureStrategy;
 use Knuckles\Scribe\Config\Defaults;
 use Knuckles\Scribe\Extracting\Strategies;
 
+// Documentation tooling is optional in deployments installed with --no-dev.
+if (! class_exists(Defaults::class)) {
+    return [];
+}
+
 return [
     // The HTML <title> for the generated documentation.
     'title' => 'Dialog Platform API Documentation',

@@ -55,11 +55,51 @@ class CorsTest extends TestCase
     #[DataProvider('untrustedOrigins')]
     public function test_untrusted_origins_do_not_receive_cors_permission(string $origin): void
     {
+        config()->set('cors.allowed_origins', []);
+
         $this->withHeaders([
             'Origin' => $origin,
             'Access-Control-Request-Method' => 'POST',
             'Access-Control-Request-Headers' => 'authorization,content-type',
         ])->options('/api/v1/auth/login')->assertHeaderMissing('Access-Control-Allow-Origin');
+    }
+
+    public static function arbitraryOrigins(): array
+    {
+        return [
+            ['https://frontend.example.com'],
+            ['http://192.168.1.20:5173'],
+            ['http://workstation:3000'],
+            ['https://preview.example.net:8443'],
+            ['null'],
+        ];
+    }
+
+    #[DataProvider('arbitraryOrigins')]
+    public function test_any_origin_can_make_credentialed_api_requests(string $origin): void
+    {
+        $this->assertSame(['*'], config('cors.allowed_origins'));
+
+        $response = $this->withHeaders([
+            'Origin' => $origin,
+            'Access-Control-Request-Method' => 'PATCH',
+            'Access-Control-Request-Headers' => 'authorization,content-type',
+        ])->options('/api/v1/business/organizations/1');
+
+        $response->assertNoContent()
+            ->assertHeader('Access-Control-Allow-Origin', $origin)
+            ->assertHeader('Access-Control-Allow-Credentials', 'true');
+        $this->assertStringContainsString('PATCH', $response->headers->get('Access-Control-Allow-Methods'));
+        $this->assertStringContainsString('authorization', strtolower($response->headers->get('Access-Control-Allow-Headers')));
+        $this->assertStringContainsString('content-type', strtolower($response->headers->get('Access-Control-Allow-Headers')));
+
+        $this->withHeader('Origin', $origin);
+        $this->getJson('/api/v1/health')->assertOk()
+            ->assertHeader('Access-Control-Allow-Origin', $origin)
+            ->assertHeader('Access-Control-Allow-Credentials', 'true');
+        $this->getJson('/api/v1/auth/me')->assertUnauthorized()->assertHeader('Access-Control-Allow-Origin', $origin);
+        $this->postJson('/api/v1/auth/login', [])->assertUnprocessable()->assertHeader('Access-Control-Allow-Origin', $origin);
+        $this->getJson('/api/v1/non-existent-endpoint')->assertNotFound()->assertHeader('Access-Control-Allow-Origin', $origin);
     }
 
     public function test_success_and_error_responses_remain_readable_from_localhost(): void

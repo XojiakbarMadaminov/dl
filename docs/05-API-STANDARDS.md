@@ -30,7 +30,7 @@ Do not create separate mobile business logic or separate mobile services.
 
 ## Browser CORS
 
-Laravel's existing global `HandleCors` middleware uses `config/cors.php` for `api/*` and `sanctum/csrf-cookie`; do not add duplicate middleware or per-controller CORS headers. Local/testing loopback origins are allowed on any port. Other origins use `CORS_ALLOWED_ORIGINS`; `CORS_ALLOW_LOCALHOST` explicitly controls loopback access outside development. Responses grant browser access only to allowed origins, including credentialed requests and API error responses. CORS never replaces backend auth. See `API-FRONTEND-GUIDE.md` for environment examples.
+Laravel's existing global `HandleCors` middleware uses `config/cors.php` for `api/*` and `sanctum/csrf-cookie`; do not add duplicate middleware or per-controller CORS headers. Temporary product decision (2026-11-14): all origins are allowed by default, including when `CORS_ALLOWED_ORIGINS` is unset or empty. Set `CORS_ALLOWED_ORIGINS=*` explicitly for the same behavior. A comma-separated allowlist can restore origin restrictions; `CORS_ALLOW_LOCALHOST` then controls additional loopback access. Credentialed responses reflect the allowed request origin and vary by Origin, including API error responses. CORS never replaces backend auth. See `API-FRONTEND-GUIDE.md` for environment examples.
 
 ## Business examples
 

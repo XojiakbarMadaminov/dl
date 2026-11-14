@@ -106,6 +106,8 @@ Agents should mark `[x]` only after the implementation and relevant tests are co
 
 ## Phase 7 — Hardening
 
+- [x] Temporarily allow all CORS origins by default (2026-11-14 product request), preserve credentialed responses and API authorization, and verify arbitrary-origin preflight and error responses.
+- [x] Keep application configuration loadable without the development-only Scribe package; cover missing-package and installed-package configuration behavior.
 - [x] Configure localhost/loopback frontend CORS, explicit production origins, credentialed preflight and API error-response regression tests.
 - [x] Review indexes using real query patterns.
 - [x] Add rate limiting where appropriate.

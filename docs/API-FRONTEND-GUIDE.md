@@ -50,20 +50,28 @@ Import `postman/Dialog_API_Collection.postman_collection.json`. The collection d
 
 Copy the `token` returned by register/login into the `token` variable in the selected environment (or collection variables if no environment is selected). Authenticated requests inherit `Bearer {{token}}`. Replace the token when switching business/respondent/admin users. Fill the ID variables from actual API responses in that environment; IDs in request/response examples are illustrative. `public/docs/collection.json` is the same importable collection served with the HTML documentation.
 
-### Local frontend CORS
+### Frontend CORS
+
+Temporary product decision (2026-11-14): all origins are allowed by default. An unset or empty `CORS_ALLOWED_ORIGINS` also defaults to `*`:
+
+```env
+CORS_ALLOWED_ORIGINS=*
+```
+
+Credentialed responses reflect the requesting origin and include `Vary: Origin`; the response does not combine a literal wildcard origin with credentials.
 
 In `local`/`testing`, HTTP and HTTPS origins on `localhost`, `127.0.0.1` and `[::1]` are allowed on any port (for example 3000, 5173 or 4200). Preflight OPTIONS allows the API methods and Authorization/JSON headers without requiring login. The actual request still requires a valid Bearer token where applicable. CORS headers also accompany API validation/authentication errors, so the frontend can read their error envelopes.
 
 Credentialed browser requests are permitted for allowed origins, but this does not implement cookie-only SPA authentication. Continue sending `Authorization: Bearer <token>`. CSV downloads expose `Content-Disposition` for reading the filename.
 
-Other origins require an explicit comma-separated allowlist:
+To restore a restricted comma-separated allowlist:
 
 ```env
 CORS_ALLOWED_ORIGINS=https://frontend.example.com,https://admin.example.com
 CORS_ALLOW_LOCALHOST=false
 ```
 
-Loopback origins default to disabled outside `local`/`testing`. If copying `.env.example` to production, explicitly set `CORS_ALLOW_LOCALHOST=false`; opt in with true only if local frontend access is intended. Wildcard `*` entries are ignored. After changing these values, run `php8.4 artisan config:clear` locally, or rebuild the configuration cache during deployment. CORS grants browser access to responses, not API authorization; never disable auth to fix CORS.
+When using a restricted allowlist, loopback origins default to disabled outside `local`/`testing`. Set `CORS_ALLOW_LOCALHOST=false` to restrict access to the listed origins only. With `CORS_ALLOWED_ORIGINS=*`, the localhost setting does not restrict any origins. After changing these values, run `php8.4 artisan config:clear` locally, or rebuild the configuration cache during deployment. CORS grants browser access to responses, not API authorization; never disable auth to fix CORS.
 
 ---
 
