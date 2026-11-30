@@ -17,6 +17,8 @@ Welcome to the Dialog API documentation for frontend engineers. This guide is yo
 
 ## 2. API Companion Guides
 
+For the Results module, start with [the complete Uzbek frontend integration guide](FRONTEND-RESULTS-INTEGRATION.md): every endpoint, request/response example, the common data/meta/links convention, filters, errors and ready-to-use fetch helpers are in one file.
+
 1. [**API Authentication (`API-AUTH.md`)**](API-AUTH.md)
    Implemented Sanctum Bearer token auth, headers, and the current limitation of cookie-only SPA authentication.
 2. [**API Errors Envelope (`API-ERRORS.md`)**](API-ERRORS.md)

@@ -1,5 +1,7 @@
 # Dialog — Moderation and basic results
 
+The Results-only expansion selected on 2026-11-30 is specified in `API-RESULTS.md` and tracked in `RESULTS-IMPLEMENTATION-PLAN.md`. Its privacy-focused response identifiers, nullable metrics, expanded filters and organization-wide reports supersede the basic result examples below; moderation and survey immutability rules remain applicable.
+
 ## Survey lifecycle
 
 Application survey statuses:

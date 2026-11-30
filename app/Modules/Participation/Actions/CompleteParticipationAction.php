@@ -7,12 +7,13 @@ use App\Modules\Participation\Enums\ParticipationStatus;
 use App\Modules\Participation\Models\Participation;
 use App\Modules\Participation\Services\SurveyFlow;
 use App\Modules\Participation\Validators\AnswerValidator;
+use App\Modules\Results\Services\ParticipationAnalytics;
 use App\Modules\Survey\Enums\QuestionType;
 use Illuminate\Support\Facades\DB;
 
 class CompleteParticipationAction
 {
-    public function __construct(protected AnswerValidator $answerValidator, private SurveyFlow $flow) {}
+    public function __construct(protected AnswerValidator $answerValidator, private SurveyFlow $flow, private ParticipationAnalytics $analytics) {}
 
     /**
      * @return array<string, mixed>
@@ -68,6 +69,7 @@ class CompleteParticipationAction
             throw new ApiException('Reach the end of the applicable survey path first.', 'INVALID_PAGE_FLOW', 422);
         }
         $participation->answers()->whereNotIn('question_id', $path['question_ids'])->delete();
+        $this->analytics->reconcile($participation, terminal: true);
 
         $participation->update([
             'status' => ParticipationStatus::COMPLETED,

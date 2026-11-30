@@ -166,6 +166,31 @@ Details and explicit architecture conflicts: `docs/AUDIT-DOCS-CODE.md`.
 - [x] Add stateless backend-calculated preview Back with earlier-answer context and form restoration.
 - [x] Verify response parity for linear flow, hidden required questions, branching, priority, early completion and Back without preview analytics writes; update frontend and generated API documentation.
 
+## Results module expansion — scoped 2026-11-30
+
+Only the Results specification is selected for this work. Detailed stages, source acceptance mapping and explicit dependencies are in `docs/RESULTS-IMPLEMENTATION-PLAN.md`. Other source-document modules remain outside this task. These checkboxes track implementation, not completion of the planning document.
+
+- [x] Stage 1: define Results contracts, organization/all-survey scope, explicit policy abilities and compatibility changes.
+- [x] Stage 2: add Results metadata snapshots and reliable display-state evidence; document unknown legacy data and unavailable upstream capabilities.
+- [x] Stage 3: implement common validated filters, authorized catalogues, stable pagination and isolated response search.
+- [x] Stage 4: implement overview metrics, daily/weekly trends, audience composition and conditional target/quota/drop-off output.
+- [x] Stage 5: implement supported question analysis, text pagination, segment comparison and privacy-focused response list/detail.
+- [x] Stage 6: implement geographic catalogue integration, drill-down aggregates, map metrics and missing-area reconciliation.
+- [x] Stage 7: implement export preview, filtered response CSV and aggregate CSV with shared selection and permission checks.
+- [x] Stage 8: complete Results acceptance fixtures, regression tests, quality checks, API documentation and frontend handoff.
+
+Frontend visual acceptance and unavailable upstream features must be reported separately; do not mark this expansion complete merely because backend endpoints exist.
+
+Backend validation on PHP 8.4.13 / PostgreSQL: 161 tests, 1451 assertions passed; Pint passed; PHPStan reported zero errors. Generated OpenAPI query/auth contracts and the importable Postman collection were checked. Frontend visual acceptance and the explicit upstream dependencies remain open in the detailed plan. Live database migration/catalogue import were not performed.
+
+### Results frontend handoff and response normalization — 2026-11-30
+
+- [x] Standardize Results JSON objects under `data`, paginated collections under `data`/`meta`/`links`, geographic rows under `data.areas`, and display acknowledgements under `data`; preserve project error envelopes and native CSV/GeoJSON media types.
+- [x] Preserve common filters in pagination links and cover object/list/detail/text/legacy response contracts with regression tests.
+- [x] Provide the complete Uzbek frontend handoff in `docs/FRONTEND-RESULTS-INTEGRATION.md`, including every Results endpoint, requests, responses, filters, permissions, errors, file downloads, display acknowledgements and portable fetch examples.
+
+Response normalization validation: 162 tests / 1489 assertions passed on PHP 8.4.13 and PostgreSQL; Pint and PHPStan passed. The guide's JSON/JavaScript examples and HTTP routes were checked. This does not mark frontend visual acceptance or upstream dependencies complete.
+
 ## Future phases — do not implement until explicitly approved
 
 - [ ] Same-page reactive visibility, nested groups and additional advanced operators.

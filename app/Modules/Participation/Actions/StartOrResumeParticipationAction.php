@@ -7,19 +7,26 @@ use App\Models\User;
 use App\Modules\Participation\Enums\ParticipationStatus;
 use App\Modules\Participation\Models\Participation;
 use App\Modules\Participation\Services\SurveyFlow;
+use App\Modules\Results\Services\ParticipationAnalytics;
 use App\Modules\Survey\Models\Survey;
 use Illuminate\Support\Facades\DB;
 
 class StartOrResumeParticipationAction
 {
-    public function __construct(protected SurveyFlow $surveyFlow) {}
+    public function __construct(protected SurveyFlow $surveyFlow, private ParticipationAnalytics $analytics) {}
 
-    public function execute(Survey $survey, User $user, ?string $requestedLocale = null): Participation
+    public function execute(Survey $survey, User $user, ?string $requestedLocale = null, ?string $userAgent = null): Participation
     {
-        return DB::transaction(function () use ($survey, $user, $requestedLocale) {
+        return DB::transaction(function () use ($survey, $user, $requestedLocale, $userAgent) {
             $survey = Survey::query()->lockForUpdate()->findOrFail($survey->id);
 
-            return $this->startOrResume($survey, $user, $requestedLocale);
+            $participation = $this->startOrResume($survey, $user, $requestedLocale);
+            if ($participation->wasRecentlyCreated) {
+                $participation->update(['device_type' => $this->analytics->device($userAgent), 'analytics_tracking' => true]);
+                $this->analytics->reconcile($participation);
+            }
+
+            return $participation;
         });
     }
 

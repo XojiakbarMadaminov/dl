@@ -5,10 +5,12 @@ namespace App\Modules\Participation\Http\Controllers;
 use App\Exceptions\ApiException;
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Modules\Participation\Actions\AcknowledgePageDisplayAction;
 use App\Modules\Participation\Actions\BackParticipationAction;
 use App\Modules\Participation\Actions\CompleteParticipationAction;
 use App\Modules\Participation\Actions\SavePageAnswersAction;
 use App\Modules\Participation\Actions\StartOrResumeParticipationAction;
+use App\Modules\Participation\Http\Requests\AcknowledgePageDisplayRequest;
 use App\Modules\Participation\Http\Requests\BackParticipationRequest;
 use App\Modules\Participation\Http\Requests\SavePageAnswersRequest;
 use App\Modules\Participation\Http\Requests\StartParticipationRequest;
@@ -26,6 +28,26 @@ use Illuminate\Http\Request;
  */
 class RespondentParticipationController extends Controller
 {
+    /**
+     * Acknowledge Displayed Questions
+     *
+     * Record current-page questions actually rendered by the owner. Prefetched API pages do not count as shown. Retries preserve the first timestamp.
+     *
+     * @authenticated
+     *
+     * @response 200 {"data":{"recorded":true}}
+     */
+    public function acknowledgeDisplay(
+        AcknowledgePageDisplayRequest $request,
+        Participation $participation,
+        SurveyPage $page,
+        AcknowledgePageDisplayAction $action,
+    ): JsonResponse {
+        $action->execute($participation, $page->id, $request->validated('question_ids'));
+
+        return response()->json(['data' => ['recorded' => true]]);
+    }
+
     /**
      * Start or Resume Participation
      *
@@ -97,6 +119,7 @@ class RespondentParticipationController extends Controller
             survey: $survey,
             user: $user,
             requestedLocale: is_string($locale) ? $locale : null,
+            userAgent: $request->userAgent(),
         );
 
         if ($participation->status->isCompleted()) {

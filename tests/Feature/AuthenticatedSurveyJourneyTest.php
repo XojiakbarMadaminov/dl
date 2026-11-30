@@ -172,9 +172,9 @@ class AuthenticatedSurveyJourneyTest extends TestCase
         }
 
         $this->assertDatabaseCount('participations', 3);
-        $this->api('GET', "{$builder}/results/summary", token: $businessToken)->assertOk()->assertJsonPath('completed_count', 3);
-        $this->api('GET', "{$builder}/results/questions/{$questions[2]}", token: $businessToken)->assertOk()->assertJsonPath('total_responses', 1);
-        $this->api('GET', "{$builder}/results/questions/{$questions[4]}", token: $businessToken)->assertOk()->assertJsonPath('average', 5);
+        $this->api('GET', "{$builder}/results/summary", token: $businessToken)->assertOk()->assertJsonPath('data.completed_count', 3);
+        $this->api('GET', "{$builder}/results/questions/{$questions[2]}", token: $businessToken)->assertOk()->assertJsonPath('data.total_responses', 1);
+        $this->api('GET', "{$builder}/results/questions/{$questions[4]}", token: $businessToken)->assertOk()->assertJsonPath('data.average', 5);
         $this->api('GET', "{$builder}/results/export?status=completed", token: $businessToken)->assertOk()->assertSee('Detailed feedback');
     }
 }

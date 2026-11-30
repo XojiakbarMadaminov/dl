@@ -118,11 +118,11 @@ class SurveyResultsAndExportTest extends TestCase
         );
 
         $response->assertStatus(200)
-            ->assertJsonPath('started_count', 2)
-            ->assertJsonPath('completed_count', 1)
-            ->assertJsonPath('in_progress_count', 1);
+            ->assertJsonPath('data.started_count', 2)
+            ->assertJsonPath('data.completed_count', 1)
+            ->assertJsonPath('data.in_progress_count', 1);
 
-        $this->assertEquals(50.0, (float) $response->json('completion_rate'));
+        $this->assertEquals(50.0, (float) $response->json('data.completion_rate'));
     }
 
     public function test_question_aggregates_for_choice_and_rating(): void
@@ -133,9 +133,9 @@ class SurveyResultsAndExportTest extends TestCase
         );
 
         $choiceResp->assertStatus(200)
-            ->assertJsonPath('total_responses', 2)
-            ->assertJsonPath('distribution.0.count', 1)
-            ->assertJsonPath('distribution.1.count', 1);
+            ->assertJsonPath('data.total_responses', 2)
+            ->assertJsonPath('data.distribution.0.count', 1)
+            ->assertJsonPath('data.distribution.1.count', 1);
 
         // Rating aggregate
         $ratingResp = $this->actingAs($this->businessUser)->getJson(
@@ -143,8 +143,8 @@ class SurveyResultsAndExportTest extends TestCase
         );
 
         $ratingResp->assertStatus(200)
-            ->assertJsonPath('total_responses', 2)
-            ->assertJsonPath('average', 4.5);
+            ->assertJsonPath('data.total_responses', 2)
+            ->assertJsonPath('data.average', 4.5);
     }
 
     public function test_participations_list_and_detail(): void
@@ -154,7 +154,7 @@ class SurveyResultsAndExportTest extends TestCase
         );
 
         $listResp->assertStatus(200)
-            ->assertJsonPath('total', 2);
+            ->assertJsonPath('meta.total', 2);
 
         $p1 = Participation::where('user_id', User::where('email', 'ali@example.com')->value('id'))->firstOrFail();
 
@@ -163,9 +163,9 @@ class SurveyResultsAndExportTest extends TestCase
         );
 
         $detailResp->assertStatus(200)
-            ->assertJsonPath('participation.user.name', 'Ali')
-            ->assertJsonPath('participation.status', 'completed')
-            ->assertJsonPath('participation.answers.0.selected_options.0.label', 'Osh');
+            ->assertJsonMissingPath('data.user')
+            ->assertJsonPath('data.status', 'completed')
+            ->assertJsonPath('data.answers.0.selected_options.0.label', 'Osh');
     }
 
     public function test_csv_export_returns_valid_content(): void
@@ -179,8 +179,8 @@ class SurveyResultsAndExportTest extends TestCase
 
         $content = $response->getContent();
         $this->assertIsString($content);
-        $this->assertStringContainsString('Participation ID', $content);
-        $this->assertStringContainsString('User ID', $content);
+        $this->assertStringContainsString('Response ID', $content);
+        $this->assertStringNotContainsString('User ID', $content);
         $this->assertStringContainsString('Osh', $content);
     }
 
@@ -191,12 +191,12 @@ class SurveyResultsAndExportTest extends TestCase
         $inProgress->update(['locale' => 'ru']);
         $filter = '?status=in_progress&participation_locale=ru';
         $this->actingAs($this->businessUser)->getJson("{$base}/participations{$filter}")
-            ->assertOk()->assertJsonPath('total', 1)->assertJsonPath('data.0.id', $inProgress->id)
+            ->assertOk()->assertJsonPath('meta.total', 1)->assertJsonPath('data.0.id', $inProgress->id)
             ->assertJsonMissingPath('data.0.user.platform_role')->assertJsonMissingPath('data.0.user.status');
         $this->getJson("{$base}/results/summary{$filter}")->assertOk()
-            ->assertJsonPath('started_count', 1)->assertJsonPath('completed_count', 0);
+            ->assertJsonPath('data.started_count', 1)->assertJsonPath('data.completed_count', 0);
         $this->getJson("{$base}/results/questions/{$this->ratingQ->id}{$filter}")->assertOk()
-            ->assertJsonPath('total_responses', 1)->assertJsonPath('average', 4);
+            ->assertJsonPath('data.total_responses', 1)->assertJsonPath('data.average', 4);
         $response = $this->get("{$base}/results/export{$filter}")->assertOk();
         $this->assertStringStartsWith("\xEF\xBB\xBF", $response->getContent());
         $this->assertStringContainsString('Somsa', $response->getContent());

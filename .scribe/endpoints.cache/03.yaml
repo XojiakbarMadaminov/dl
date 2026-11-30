@@ -9,6 +9,87 @@ endpoints:
     custom: []
     httpMethods:
       - POST
+    uri: 'api/v1/respondent/participations/{participation_id}/pages/{page_id}/display'
+    metadata:
+      custom: []
+      groupName: Respondent
+      groupDescription: |-
+
+        Core respondent participation flow: starting or resuming surveys, saving page answers, and completing surveys.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Acknowledge Displayed Questions'
+      description: 'Record current-page questions actually rendered by the owner. Prefetched API pages do not count as shown. Retries preserve the first timestamp.'
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      participation_id:
+        custom: []
+        name: participation_id
+        description: 'The ID of the participation.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      page_id:
+        custom: []
+        name: page_id
+        description: 'The ID of the page.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      participation_id: 16
+      page_id: 16
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      question_ids:
+        custom: []
+        name: question_ids
+        description: 'Must be at least 1.'
+        required: false
+        example:
+          - 16
+        type: 'integer[]'
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      question_ids:
+        - 16
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{"data":{"recorded":true}}'
+        headers: []
+        description: ''
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
     uri: 'api/v1/respondent/surveys/{survey_id}/participate'
     metadata:
       custom: []
@@ -19,7 +100,7 @@ endpoints:
       subgroup: ''
       subgroupDescription: ''
       title: 'Start or Resume Participation'
-      description: 'Starts participation in an ACTIVE survey or resumes an in-progress session. Guarantees exactly one participation per user per survey (`UNIQUE(survey_id, user_id)`).'
+      description: 'Starts participation in an ACTIVE survey or resumes an in-progress session. Guarantees exactly one participation per user per survey (`UNIQUE(survey_id, user_id)`). In-progress responses share current_step, next, next_step and can_complete with preview. Render current_step; read navigation is provisional until page submission.'
       authenticated: true
       deprecated: false
     headers:
@@ -32,7 +113,7 @@ endpoints:
         name: survey_id
         description: 'The ID of the survey.'
         required: true
-        example: 1
+        example: 16
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -50,7 +131,7 @@ endpoints:
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      survey_id: 1
+      survey_id: 16
       survey: 1
     queryParameters: []
     cleanQueryParameters: []
@@ -77,6 +158,9 @@ endpoints:
           {
             "participation_id": 1,
             "status": "in_progress",
+            "next": {"type":"page","id":2},
+            "next_step": {"page":{"id":2},"next":{"type":"completed"}},
+            "can_complete": false,
             "survey": {
               "id": 1,
               "title": "Mijozlar qoniqishi so‘rovi",
@@ -146,7 +230,7 @@ endpoints:
       subgroup: ''
       subgroupDescription: ''
       title: 'Get Current Participation Step'
-      description: 'Load the current survey page and answered state for an in-progress session.'
+      description: 'Load the current survey page and answered state for an in-progress session. Includes the same navigation envelope as preview; render current_step on reads and Back. Read navigation is provisional until page submission.'
       authenticated: true
       deprecated: false
     headers:
@@ -159,7 +243,7 @@ endpoints:
         name: participation_id
         description: 'The ID of the participation.'
         required: true
-        example: 1
+        example: 16
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -177,7 +261,7 @@ endpoints:
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      participation_id: 1
+      participation_id: 16
       participation: 1
     queryParameters: []
     cleanQueryParameters: []
@@ -192,6 +276,9 @@ endpoints:
           {
             "participation_id": 1,
             "status": "in_progress",
+            "next": {"type":"page","id":2},
+            "next_step": {"page":{"id":2},"next":{"type":"completed"}},
+            "can_complete": false,
             "current_step": {
               "page": {
                 "id": 1,
@@ -256,7 +343,7 @@ endpoints:
         name: participation_id
         description: 'The ID of the participation.'
         required: true
-        example: 1
+        example: 16
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -267,7 +354,7 @@ endpoints:
         name: page_id
         description: 'The ID of the page.'
         required: true
-        example: 1
+        example: 16
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -296,8 +383,8 @@ endpoints:
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      participation_id: 1
-      page_id: 1
+      participation_id: 16
+      page_id: 16
       participation: 1
       page: 1
     queryParameters: []
@@ -327,6 +414,7 @@ endpoints:
           {
             "next": {"type": "completed"},
             "can_complete": true,
+            "next_step": null,
             "current_step": {
               "page": {"id": 2, "position": 2, "title": "Baholash", "description": null, "questions": []},
               "progress": {"current_step": 2, "total_steps": 2, "percent": 100, "is_first_page": false, "is_last_page": true},
@@ -385,7 +473,7 @@ endpoints:
         name: participation_id
         description: 'The ID of the participation.'
         required: true
-        example: 1
+        example: 16
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -403,7 +491,7 @@ endpoints:
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      participation_id: 1
+      participation_id: 16
       participation: 1
     queryParameters: []
     cleanQueryParameters: []
@@ -456,14 +544,14 @@ endpoints:
         name: participation_id
         description: 'The ID of the participation.'
         required: true
-        example: 1
+        example: 16
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      participation_id: 1
+      participation_id: 16
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []

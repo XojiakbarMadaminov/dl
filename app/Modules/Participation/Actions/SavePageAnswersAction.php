@@ -7,6 +7,7 @@ use App\Modules\Participation\Models\Answer;
 use App\Modules\Participation\Models\Participation;
 use App\Modules\Participation\Services\SurveyFlow;
 use App\Modules\Participation\Validators\AnswerValidator;
+use App\Modules\Results\Services\ParticipationAnalytics;
 use App\Modules\Survey\Enums\QuestionType;
 use App\Modules\Survey\Models\SurveyPage;
 use Illuminate\Support\Facades\DB;
@@ -16,6 +17,7 @@ class SavePageAnswersAction
     public function __construct(
         protected AnswerValidator $answerValidator,
         protected SurveyFlow $surveyFlow,
+        private ParticipationAnalytics $analytics,
     ) {}
 
     /**
@@ -96,12 +98,16 @@ class SavePageAnswersAction
             $navigation = $this->surveyFlow->navigation($participation->survey, $page, $participation->locale, $updatedPath['answers']);
 
             if ($navigation['can_complete']) {
+                // The submitted answers establish a terminal path even before final completion.
+                $this->analytics->reconcile($participation, terminal: true);
+
                 return $navigation;
             }
 
             $nextPageId = $navigation['next']['id'];
             $history[] = $nextPageId;
             $participation->update(['current_page_id' => $nextPageId, 'page_history' => $history]);
+            $this->analytics->reconcile($participation);
 
             return $navigation;
         });

@@ -1,6 +1,7 @@
 <?php
 
 use App\Modules\Organization\Http\Controllers\Business\OrganizationController;
+use App\Modules\Results\Http\Controllers\Business\ResultsController;
 use App\Modules\Results\Http\Controllers\Business\SurveyResultsController;
 use App\Modules\Survey\Http\Controllers\Business\BusinessSurveyLifecycleController;
 use App\Modules\Survey\Http\Controllers\Business\SurveyController;
@@ -31,6 +32,18 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
     Route::patch('organizations/{organization}', [OrganizationController::class, 'update']);
 
     Route::prefix('organizations/{organization}')->group(function () {
+        Route::prefix('results')->group(function () {
+            Route::get('catalogue', [ResultsController::class, 'catalogue']);
+            Route::get('summary', [ResultsController::class, 'summary']);
+            Route::get('geography', [ResultsController::class, 'geography']);
+            Route::get('geometry', [ResultsController::class, 'geometry']);
+            Route::get('responses', [ResultsController::class, 'participations']);
+            Route::get('responses/{participation}', [ResultsController::class, 'participationDetail']);
+            Route::get('questions/{question}', [ResultsController::class, 'questionAggregate']);
+            Route::get('questions/{question}/answers', [ResultsController::class, 'textAnswers']);
+            Route::get('export-preview', [ResultsController::class, 'exportPreview']);
+            Route::get('export', [ResultsController::class, 'export']);
+        });
         // Surveys
         Route::get('surveys', [SurveyController::class, 'index']);
         Route::post('surveys', [SurveyController::class, 'store']);

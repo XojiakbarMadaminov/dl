@@ -182,26 +182,26 @@ class EndToEndPlatformAcceptanceTest extends TestCase
 
         $summaryResp = $this->getJson("/api/v1/business/organizations/{$orgId}/surveys/{$surveyId}/results/summary");
         $summaryResp->assertStatus(200)
-            ->assertJsonPath('started_count', 2)
-            ->assertJsonPath('completed_count', 2)
-            ->assertJsonPath('in_progress_count', 0);
+            ->assertJsonPath('data.started_count', 2)
+            ->assertJsonPath('data.completed_count', 2)
+            ->assertJsonPath('data.in_progress_count', 0);
 
         // Aggregate for Q1 (Transport)
         $q1Aggregate = $this->getJson("/api/v1/business/organizations/{$orgId}/surveys/{$surveyId}/results/questions/{$q1Id}");
         $q1Aggregate->assertStatus(200)
-            ->assertJsonPath('total_responses', 2);
+            ->assertJsonPath('data.total_responses', 2);
 
         // Aggregate for Q2 (Rating: avg should be 4.5)
         $q2Aggregate = $this->getJson("/api/v1/business/organizations/{$orgId}/surveys/{$surveyId}/results/questions/{$q2Id}");
         $q2Aggregate->assertStatus(200)
-            ->assertJsonPath('average', 4.5);
+            ->assertJsonPath('data.average', 4.5);
 
         // Export CSV
         $exportResp = $this->get("/api/v1/business/organizations/{$orgId}/surveys/{$surveyId}/results/export");
         $exportResp->assertStatus(200);
         $csvText = $exportResp->getContent();
         $this->assertIsString($csvText);
-        $this->assertStringContainsString('Participation ID', $csvText);
+        $this->assertStringContainsString('Response ID', $csvText);
         $this->assertStringContainsString('Metro', $csvText);
 
         // ---------------------------------------------------------

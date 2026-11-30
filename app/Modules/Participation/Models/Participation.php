@@ -5,6 +5,8 @@ namespace App\Modules\Participation\Models;
 use App\Exceptions\ApiException;
 use App\Models\User;
 use App\Modules\Participation\Enums\ParticipationStatus;
+use App\Modules\Results\Models\ParticipationQuestionState;
+use App\Modules\Results\Models\ResultArea;
 use App\Modules\Survey\Models\Survey;
 use App\Modules\Survey\Models\SurveyPage;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -26,6 +28,16 @@ use Illuminate\Support\Carbon;
  * @property Carbon $last_activity_at
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
+ * @property int|null $region_id
+ * @property int|null $local_area_id
+ * @property string|null $gender
+ * @property string|null $age_group
+ * @property string|null $employment
+ * @property string|null $income_band
+ * @property string|null $device_type
+ * @property string|null $channel
+ * @property bool $is_test
+ * @property bool $analytics_tracking
  */
 class Participation extends Model
 {
@@ -41,6 +53,8 @@ class Participation extends Model
         'started_at',
         'completed_at',
         'last_activity_at',
+        'region_id', 'local_area_id', 'gender', 'age_group', 'employment', 'income_band',
+        'device_type', 'channel', 'is_test', 'analytics_tracking',
     ];
 
     /**
@@ -54,6 +68,8 @@ class Participation extends Model
             'started_at' => 'datetime',
             'completed_at' => 'datetime',
             'last_activity_at' => 'datetime',
+            'is_test' => 'boolean',
+            'analytics_tracking' => 'boolean',
         ];
     }
 
@@ -87,6 +103,24 @@ class Participation extends Model
     public function answers(): HasMany
     {
         return $this->hasMany(Answer::class);
+    }
+
+    /** @return BelongsTo<ResultArea, $this> */
+    public function region(): BelongsTo
+    {
+        return $this->belongsTo(ResultArea::class, 'region_id');
+    }
+
+    /** @return BelongsTo<ResultArea, $this> */
+    public function localArea(): BelongsTo
+    {
+        return $this->belongsTo(ResultArea::class, 'local_area_id');
+    }
+
+    /** @return HasMany<ParticipationQuestionState, $this> */
+    public function questionStates(): HasMany
+    {
+        return $this->hasMany(ParticipationQuestionState::class);
     }
 
     public function assertCanAcceptAnswers(): void

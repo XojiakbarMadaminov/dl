@@ -1,0 +1,1934 @@
+{
+  "source": {
+    "name": "OCHA COD-AB / HDX: Uzbekistan administrative boundaries",
+    "url": "https://data.humdata.org/dataset/cod-ab-uzb",
+    "version": "uzb_admbnda_2018b; reviewed January 2024",
+    "license": "CC BY 3.0 IGO",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/igo/legalcode",
+    "retrieved_at": "2026-11-30",
+    "attribution": "OCHA; vetted by ITOS with funding from USAID; via Humanitarian Data Exchange",
+    "shapefile_sha256": {
+      "ADM1": "4ea09f2e6a10b9e84d1a67def29487c5f7ee11c35bda086cd32dc847beef2793",
+      "ADM2": "bae1935e506da3265da3d49b9d05f07659ecd6b5ff48d3a975cc5082e281e474"
+    }
+  },
+  "areas": [
+    {
+      "code": "UZ03",
+      "parent_code": null,
+      "name": "Andijon viloyati",
+      "source_name": "Andijon",
+      "source_type": "viloyati",
+      "level": "region",
+      "geometry_id": "UZ03"
+    },
+    {
+      "code": "UZ06",
+      "parent_code": null,
+      "name": "Buxoro viloyati",
+      "source_name": "Buxoro",
+      "source_type": "viloyati",
+      "level": "region",
+      "geometry_id": "UZ06"
+    },
+    {
+      "code": "UZ08",
+      "parent_code": null,
+      "name": "Jizzax viloyati",
+      "source_name": "Jizzax",
+      "source_type": "viloyati",
+      "level": "region",
+      "geometry_id": "UZ08"
+    },
+    {
+      "code": "UZ30",
+      "parent_code": null,
+      "name": "Farg'ona viloyati",
+      "source_name": "Farg'ona",
+      "source_type": "viloyati",
+      "level": "region",
+      "geometry_id": "UZ30"
+    },
+    {
+      "code": "UZ10",
+      "parent_code": null,
+      "name": "Qashqadaryo viloyati",
+      "source_name": "Qashqadaryo",
+      "source_type": "viloyati",
+      "level": "region",
+      "geometry_id": "UZ10"
+    },
+    {
+      "code": "UZ33",
+      "parent_code": null,
+      "name": "Xorazm viloyati",
+      "source_name": "Xorazm",
+      "source_type": "viloyati",
+      "level": "region",
+      "geometry_id": "UZ33"
+    },
+    {
+      "code": "UZ14",
+      "parent_code": null,
+      "name": "Namangan viloyati",
+      "source_name": "Namangan",
+      "source_type": "viloyati",
+      "level": "region",
+      "geometry_id": "UZ14"
+    },
+    {
+      "code": "UZ12",
+      "parent_code": null,
+      "name": "Navoiy viloyati",
+      "source_name": "Navoiy",
+      "source_type": "viloyati",
+      "level": "region",
+      "geometry_id": "UZ12"
+    },
+    {
+      "code": "UZ35",
+      "parent_code": null,
+      "name": "Qoraqalpog‘iston Respublikasi",
+      "source_name": "Qoraqalpog'iston Respublikasi",
+      "source_type": "muxtor respublikasi",
+      "level": "region",
+      "geometry_id": "UZ35"
+    },
+    {
+      "code": "UZ18",
+      "parent_code": null,
+      "name": "Samarqand viloyati",
+      "source_name": "Samarqand",
+      "source_type": "viloyati",
+      "level": "region",
+      "geometry_id": "UZ18"
+    },
+    {
+      "code": "UZ22",
+      "parent_code": null,
+      "name": "Surxandaryo viloyati",
+      "source_name": "Surxandaryo",
+      "source_type": "viloyati",
+      "level": "region",
+      "geometry_id": "UZ22"
+    },
+    {
+      "code": "UZ24",
+      "parent_code": null,
+      "name": "Sirdaryo viloyati",
+      "source_name": "Sirdaryo",
+      "source_type": "viloyati",
+      "level": "region",
+      "geometry_id": "UZ24"
+    },
+    {
+      "code": "UZ27",
+      "parent_code": null,
+      "name": "Toshkent viloyati",
+      "source_name": "Toshkent",
+      "source_type": "viloyati",
+      "level": "region",
+      "geometry_id": "UZ27"
+    },
+    {
+      "code": "UZ26",
+      "parent_code": null,
+      "name": "Toshkent shahri",
+      "source_name": "Toshkent ш.",
+      "source_type": "shahri",
+      "level": "region",
+      "geometry_id": "UZ26"
+    },
+    {
+      "code": "UZ22220",
+      "parent_code": "UZ22",
+      "name": "Termiz tumani",
+      "source_name": "Termiz",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ22220"
+    },
+    {
+      "code": "UZ12238",
+      "parent_code": "UZ12",
+      "name": "Nurota tumani",
+      "source_name": "Nurota",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ12238"
+    },
+    {
+      "code": "UZ12401",
+      "parent_code": "UZ12",
+      "name": "Navoiy shahri",
+      "source_name": "Navoiy sh.",
+      "source_type": "viloyat ahamiyatiga ega shahar",
+      "level": "local",
+      "geometry_id": "UZ12401"
+    },
+    {
+      "code": "UZ06246",
+      "parent_code": "UZ06",
+      "name": "Jondor tumani",
+      "source_name": "Jondor",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ06246"
+    },
+    {
+      "code": "UZ06207",
+      "parent_code": "UZ06",
+      "name": "Buxoro tumani",
+      "source_name": "Buxoro",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ06207"
+    },
+    {
+      "code": "UZ06204",
+      "parent_code": "UZ06",
+      "name": "Olot tumani",
+      "source_name": "Olot",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ06204"
+    },
+    {
+      "code": "UZ06230",
+      "parent_code": "UZ06",
+      "name": "Qorako'l tumani",
+      "source_name": "Qorako'l",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ06230"
+    },
+    {
+      "code": "UZ10237",
+      "parent_code": "UZ10",
+      "name": "Kasbi tumani",
+      "source_name": "Kasbi",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ10237"
+    },
+    {
+      "code": "UZ10233",
+      "parent_code": "UZ10",
+      "name": "Mirishkor tumani",
+      "source_name": "Mirishkor",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ10233"
+    },
+    {
+      "code": "UZ10235",
+      "parent_code": "UZ10",
+      "name": "Nishon tumani",
+      "source_name": "Nishon",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ10235"
+    },
+    {
+      "code": "UZ10234",
+      "parent_code": "UZ10",
+      "name": "Muborak tumani",
+      "source_name": "Muborak",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ10234"
+    },
+    {
+      "code": "UZ06232",
+      "parent_code": "UZ06",
+      "name": "Qorovulbozor tumani",
+      "source_name": "Qorovulbozor",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ06232"
+    },
+    {
+      "code": "UZ18235",
+      "parent_code": "UZ18",
+      "name": "Nurobod tumani",
+      "source_name": "Nurobod",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ18235"
+    },
+    {
+      "code": "UZ06258",
+      "parent_code": "UZ06",
+      "name": "Shofirkon tumani",
+      "source_name": "Shofirkon",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ06258"
+    },
+    {
+      "code": "UZ06242",
+      "parent_code": "UZ06",
+      "name": "Romitan tumani",
+      "source_name": "Romitan",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ06242"
+    },
+    {
+      "code": "UZ06240",
+      "parent_code": "UZ06",
+      "name": "Peshku tumani",
+      "source_name": "Peshku",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ06240"
+    },
+    {
+      "code": "UZ06219",
+      "parent_code": "UZ06",
+      "name": "Kogon tumani",
+      "source_name": "Kogon",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ06219"
+    },
+    {
+      "code": "UZ12216",
+      "parent_code": "UZ12",
+      "name": "Qiziltepa tumani",
+      "source_name": "Qiziltepa",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ12216"
+    },
+    {
+      "code": "UZ06403",
+      "parent_code": "UZ06",
+      "name": "Kogon shahri",
+      "source_name": "Kogon sh.",
+      "source_type": "viloyat ahamiyatiga ega shahar",
+      "level": "local",
+      "geometry_id": "UZ06403"
+    },
+    {
+      "code": "UZ06401",
+      "parent_code": "UZ06",
+      "name": "Buxoro shahri",
+      "source_name": "Buxoro sh.",
+      "source_type": "viloyat ahamiyatiga ega shahar",
+      "level": "local",
+      "geometry_id": "UZ06401"
+    },
+    {
+      "code": "UZ18230",
+      "parent_code": "UZ18",
+      "name": "Paxtachi tumani",
+      "source_name": "Paxtachi",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ18230"
+    },
+    {
+      "code": "UZ06215",
+      "parent_code": "UZ06",
+      "name": "G'ijduvon tumani",
+      "source_name": "G'ijduvon",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ06215"
+    },
+    {
+      "code": "UZ06212",
+      "parent_code": "UZ06",
+      "name": "Vobkent tumani",
+      "source_name": "Vobkent",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ06212"
+    },
+    {
+      "code": "UZ12234",
+      "parent_code": "UZ12",
+      "name": "Karmana tumani",
+      "source_name": "Karmana",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ12234"
+    },
+    {
+      "code": "UZ12230",
+      "parent_code": "UZ12",
+      "name": "Navbahor tumani",
+      "source_name": "Navbahor",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ12230"
+    },
+    {
+      "code": "UZ10232",
+      "parent_code": "UZ10",
+      "name": "Kitob tumani",
+      "source_name": "Kitob",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ10232"
+    },
+    {
+      "code": "UZ10220",
+      "parent_code": "UZ10",
+      "name": "Qamashi tumani",
+      "source_name": "Qamashi",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ10220"
+    },
+    {
+      "code": "UZ10224",
+      "parent_code": "UZ10",
+      "name": "Qarshi tumani",
+      "source_name": "Qarshi",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ10224"
+    },
+    {
+      "code": "UZ10207",
+      "parent_code": "UZ10",
+      "name": "G'uzor tumani",
+      "source_name": "G'uzor",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ10207"
+    },
+    {
+      "code": "UZ10212",
+      "parent_code": "UZ10",
+      "name": "Dehqonobod tumani",
+      "source_name": "Dehqonobod",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ10212"
+    },
+    {
+      "code": "UZ10229",
+      "parent_code": "UZ10",
+      "name": "Koson tumani",
+      "source_name": "Koson",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ10229"
+    },
+    {
+      "code": "UZ10401",
+      "parent_code": "UZ10",
+      "name": "Qarshi shahri",
+      "source_name": "Qarshi sh.",
+      "source_type": "viloyat ahamiyatiga ega shahar",
+      "level": "local",
+      "geometry_id": "UZ10401"
+    },
+    {
+      "code": "UZ10242",
+      "parent_code": "UZ10",
+      "name": "Chiroqchi tumani",
+      "source_name": "Chiroqchi",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ10242"
+    },
+    {
+      "code": "UZ22204",
+      "parent_code": "UZ22",
+      "name": "Boysun tumani",
+      "source_name": "Boysun",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ22204"
+    },
+    {
+      "code": "UZ22207",
+      "parent_code": "UZ22",
+      "name": "Muzrabot tumani",
+      "source_name": "Muzrabot",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ22207"
+    },
+    {
+      "code": "UZ22223",
+      "parent_code": "UZ22",
+      "name": "Sherobod tumani",
+      "source_name": "Sherobod",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ22223"
+    },
+    {
+      "code": "UZ22202",
+      "parent_code": "UZ22",
+      "name": "Angor tumani",
+      "source_name": "Angor",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ22202"
+    },
+    {
+      "code": "UZ10250",
+      "parent_code": "UZ10",
+      "name": "Yakkabog' tumani",
+      "source_name": "Yakkabog'",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ10250"
+    },
+    {
+      "code": "UZ10245",
+      "parent_code": "UZ10",
+      "name": "Shahrisabz tumani",
+      "source_name": "Shahrisabz",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ10245"
+    },
+    {
+      "code": "UZ18227",
+      "parent_code": "UZ18",
+      "name": "Pastdarg'om tumani",
+      "source_name": "Pastdarg'om",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ18227"
+    },
+    {
+      "code": "UZ18212",
+      "parent_code": "UZ18",
+      "name": "Ishtixon tumani",
+      "source_name": "Ishtixon",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ18212"
+    },
+    {
+      "code": "UZ18218",
+      "parent_code": "UZ18",
+      "name": "Narpay tumani",
+      "source_name": "Narpay",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ18218"
+    },
+    {
+      "code": "UZ18215",
+      "parent_code": "UZ18",
+      "name": "Kattaqo'rg'on tumani",
+      "source_name": "Kattaqo'rg'on",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ18215"
+    },
+    {
+      "code": "UZ12251",
+      "parent_code": "UZ12",
+      "name": "Xatirchi tumani",
+      "source_name": "Xatirchi",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ12251"
+    },
+    {
+      "code": "UZ18406",
+      "parent_code": "UZ18",
+      "name": "Kattaqo'rg'on shahri",
+      "source_name": "Kattaqo'rg'on sh.",
+      "source_type": "viloyat ahamiyatiga ega shahar",
+      "level": "local",
+      "geometry_id": "UZ18406"
+    },
+    {
+      "code": "UZ18216",
+      "parent_code": "UZ18",
+      "name": "Qo'shrabot tumani",
+      "source_name": "Qo'shrabot",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ18216"
+    },
+    {
+      "code": "UZ18401",
+      "parent_code": "UZ18",
+      "name": "Samarqand shahri",
+      "source_name": "Samarqand sh.",
+      "source_type": "viloyat ahamiyatiga ega shahar",
+      "level": "local",
+      "geometry_id": "UZ18401"
+    },
+    {
+      "code": "UZ18236",
+      "parent_code": "UZ18",
+      "name": "Urgut tumani",
+      "source_name": "Urgut",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ18236"
+    },
+    {
+      "code": "UZ18233",
+      "parent_code": "UZ18",
+      "name": "Samarqand tumani",
+      "source_name": "Samarqand",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ18233"
+    },
+    {
+      "code": "UZ18238",
+      "parent_code": "UZ18",
+      "name": "Tayloq tumani",
+      "source_name": "Tayloq",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ18238"
+    },
+    {
+      "code": "UZ18209",
+      "parent_code": "UZ18",
+      "name": "Jomboy tumani",
+      "source_name": "Jomboy",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ18209"
+    },
+    {
+      "code": "UZ18224",
+      "parent_code": "UZ18",
+      "name": "Payariq tumani",
+      "source_name": "Payariq",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ18224"
+    },
+    {
+      "code": "UZ18203",
+      "parent_code": "UZ18",
+      "name": "Oqdaryo tumani",
+      "source_name": "Oqdaryo",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ18203"
+    },
+    {
+      "code": "UZ08235",
+      "parent_code": "UZ08",
+      "name": "Forish tumani",
+      "source_name": "Forish",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ08235"
+    },
+    {
+      "code": "UZ08209",
+      "parent_code": "UZ08",
+      "name": "G'allaorol tumani",
+      "source_name": "G'allaorol",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ08209"
+    },
+    {
+      "code": "UZ33226",
+      "parent_code": "UZ33",
+      "name": "Xiva tumani",
+      "source_name": "Xiva",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ33226"
+    },
+    {
+      "code": "UZ35211",
+      "parent_code": "UZ35",
+      "name": "Qorao'zak tumani",
+      "source_name": "Qorao'zak",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ35211"
+    },
+    {
+      "code": "UZ35215",
+      "parent_code": "UZ35",
+      "name": "Qo'ng'irot tumani",
+      "source_name": "Qo'ng'irot",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ35215"
+    },
+    {
+      "code": "UZ33230",
+      "parent_code": "UZ33",
+      "name": "Shovot tumani",
+      "source_name": "Shovot",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ33230"
+    },
+    {
+      "code": "UZ33212",
+      "parent_code": "UZ33",
+      "name": "Qo'shko'pir tumani",
+      "source_name": "Qo'shko'pir",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ33212"
+    },
+    {
+      "code": "UZ35204",
+      "parent_code": "UZ35",
+      "name": "Amudaryo tumani",
+      "source_name": "Amudaryo",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ35204"
+    },
+    {
+      "code": "UZ33208",
+      "parent_code": "UZ33",
+      "name": "Gurlan tumani",
+      "source_name": "Gurlan",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ33208"
+    },
+    {
+      "code": "UZ35240",
+      "parent_code": "UZ35",
+      "name": "Chimboy tumani",
+      "source_name": "Chimboy",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ35240"
+    },
+    {
+      "code": "UZ35218",
+      "parent_code": "UZ35",
+      "name": "Qanliko'l tumani",
+      "source_name": "Qanliko'l",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ35218"
+    },
+    {
+      "code": "UZ35243",
+      "parent_code": "UZ35",
+      "name": "Shumanay tumani",
+      "source_name": "Shumanay",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ35243"
+    },
+    {
+      "code": "UZ35236",
+      "parent_code": "UZ35",
+      "name": "Xo'jayli tumani",
+      "source_name": "Xo'jayli",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ35236"
+    },
+    {
+      "code": "UZ35212",
+      "parent_code": "UZ35",
+      "name": "Kegeyli tumani",
+      "source_name": "Kegeyli",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ35212"
+    },
+    {
+      "code": "UZ35222",
+      "parent_code": "UZ35",
+      "name": "Mo'ynoq tumani",
+      "source_name": "Mo'ynoq",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ35222"
+    },
+    {
+      "code": "UZ35225",
+      "parent_code": "UZ35",
+      "name": "Nukus tumani",
+      "source_name": "Nukus",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ35225"
+    },
+    {
+      "code": "UZ35230",
+      "parent_code": "UZ35",
+      "name": "Taxtako'pir tumani",
+      "source_name": "Taxtako'pir",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ35230"
+    },
+    {
+      "code": "UZ35401",
+      "parent_code": "UZ35",
+      "name": "Nukus shahri",
+      "source_name": "Nukus sh.",
+      "source_type": "viloyat ahamiyatiga ega shahar",
+      "level": "local",
+      "geometry_id": "UZ35401"
+    },
+    {
+      "code": "UZ35233",
+      "parent_code": "UZ35",
+      "name": "To'rtko'l tumani",
+      "source_name": "To'rtko'l",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ35233"
+    },
+    {
+      "code": "UZ12248",
+      "parent_code": "UZ12",
+      "name": "Uchquduq tumani",
+      "source_name": "Uchquduq",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ12248"
+    },
+    {
+      "code": "UZ33220",
+      "parent_code": "UZ33",
+      "name": "Xazorasp tumani",
+      "source_name": "Xazorasp",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ33220"
+    },
+    {
+      "code": "UZ12211",
+      "parent_code": "UZ12",
+      "name": "Konimex tumani",
+      "source_name": "Konimex",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ12211"
+    },
+    {
+      "code": "UZ12244",
+      "parent_code": "UZ12",
+      "name": "Tomdi tumani",
+      "source_name": "Tomdi",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ12244"
+    },
+    {
+      "code": "UZ35250",
+      "parent_code": "UZ35",
+      "name": "Ellikkala tumani",
+      "source_name": "Ellikkala",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ35250"
+    },
+    {
+      "code": "UZ33223",
+      "parent_code": "UZ33",
+      "name": "Xonqa tumani",
+      "source_name": "Xonqa",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ33223"
+    },
+    {
+      "code": "UZ33233",
+      "parent_code": "UZ33",
+      "name": "Yangiariq tumani",
+      "source_name": "Yangiariq",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ33233"
+    },
+    {
+      "code": "UZ33204",
+      "parent_code": "UZ33",
+      "name": "Bog'ot tumani",
+      "source_name": "Bog'ot",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ33204"
+    },
+    {
+      "code": "UZ33217",
+      "parent_code": "UZ33",
+      "name": "Urganch tumani",
+      "source_name": "Urganch",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ33217"
+    },
+    {
+      "code": "UZ35207",
+      "parent_code": "UZ35",
+      "name": "Beruniy tumani",
+      "source_name": "Beruniy",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ35207"
+    },
+    {
+      "code": "UZ33236",
+      "parent_code": "UZ33",
+      "name": "Yangibozor tumani",
+      "source_name": "Yangibozor",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ33236"
+    },
+    {
+      "code": "UZ33401",
+      "parent_code": "UZ33",
+      "name": "Urganch shahri",
+      "source_name": "Urganch sh.",
+      "source_type": "viloyat ahamiyatiga ega shahar",
+      "level": "local",
+      "geometry_id": "UZ33401"
+    },
+    {
+      "code": "UZ12408",
+      "parent_code": "UZ12",
+      "name": "Zarafshon shahri",
+      "source_name": "Zarafshon sh.",
+      "source_type": "shahar xokimiyatiga qarashli shaharchalar",
+      "level": "local",
+      "geometry_id": "UZ12408"
+    },
+    {
+      "code": "UZ30209",
+      "parent_code": "UZ30",
+      "name": "Bog'dod tumani",
+      "source_name": "Bog'dod",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ30209"
+    },
+    {
+      "code": "UZ08237",
+      "parent_code": "UZ08",
+      "name": "Yangiobod tumani",
+      "source_name": "Yangiobod",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ08237"
+    },
+    {
+      "code": "UZ22217",
+      "parent_code": "UZ22",
+      "name": "Sariosiyo tumani",
+      "source_name": "Sariosiyo",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ22217"
+    },
+    {
+      "code": "UZ22212",
+      "parent_code": "UZ22",
+      "name": "Jarqo'rg'on tumani",
+      "source_name": "Jarqo'rg'on",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ22212"
+    },
+    {
+      "code": "UZ22401",
+      "parent_code": "UZ22",
+      "name": "Termiz shahri",
+      "source_name": "Termiz sh.",
+      "source_type": "viloyat ahamiyatiga ega shahar",
+      "level": "local",
+      "geometry_id": "UZ22401"
+    },
+    {
+      "code": "UZ22215",
+      "parent_code": "UZ22",
+      "name": "Qiziriq tumani",
+      "source_name": "Qiziriq",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ22215"
+    },
+    {
+      "code": "UZ22226",
+      "parent_code": "UZ22",
+      "name": "Sho'rchi tumani",
+      "source_name": "Sho'rchi",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ22226"
+    },
+    {
+      "code": "UZ22214",
+      "parent_code": "UZ22",
+      "name": "Qumqo'rg'on tumani",
+      "source_name": "Qumqo'rg'on",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ22214"
+    },
+    {
+      "code": "UZ22221",
+      "parent_code": "UZ22",
+      "name": "Uzun tumani",
+      "source_name": "Uzun",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ22221"
+    },
+    {
+      "code": "UZ22201",
+      "parent_code": "UZ22",
+      "name": "Oltinsoy tumani",
+      "source_name": "Oltinsoy",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ22201"
+    },
+    {
+      "code": "UZ22210",
+      "parent_code": "UZ22",
+      "name": "Denov tumani",
+      "source_name": "Denov",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ22210"
+    },
+    {
+      "code": "UZ08401",
+      "parent_code": "UZ08",
+      "name": "Jizzax shahri",
+      "source_name": "Jizzax sh.",
+      "source_type": "viloyat ahamiyatiga ega shahar",
+      "level": "local",
+      "geometry_id": "UZ08401"
+    },
+    {
+      "code": "UZ08204",
+      "parent_code": "UZ08",
+      "name": "Baxmal tumani",
+      "source_name": "Baxmal",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ08204"
+    },
+    {
+      "code": "UZ18206",
+      "parent_code": "UZ18",
+      "name": "Bulung'ur tumani",
+      "source_name": "Bulung'ur",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ18206"
+    },
+    {
+      "code": "UZ08212",
+      "parent_code": "UZ08",
+      "name": "Sharof Rashidov tumani",
+      "source_name": "Sharof Rashidov",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ08212"
+    },
+    {
+      "code": "UZ08225",
+      "parent_code": "UZ08",
+      "name": "Zafarobod tumani",
+      "source_name": "Zafarobod",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ08225"
+    },
+    {
+      "code": "UZ08220",
+      "parent_code": "UZ08",
+      "name": "Zarbdor tumani",
+      "source_name": "Zarbdor",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ08220"
+    },
+    {
+      "code": "UZ08218",
+      "parent_code": "UZ08",
+      "name": "Zomin tumani",
+      "source_name": "Zomin",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ08218"
+    },
+    {
+      "code": "UZ24226",
+      "parent_code": "UZ24",
+      "name": "Sardoba tumani",
+      "source_name": "Sardoba",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ24226"
+    },
+    {
+      "code": "UZ08228",
+      "parent_code": "UZ08",
+      "name": "Paxtakor tumani",
+      "source_name": "Paxtakor",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ08228"
+    },
+    {
+      "code": "UZ08215",
+      "parent_code": "UZ08",
+      "name": "Do'stlik tumani",
+      "source_name": "Do'stlik",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ08215"
+    },
+    {
+      "code": "UZ24235",
+      "parent_code": "UZ24",
+      "name": "Xovos tumani",
+      "source_name": "Xovos",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ24235"
+    },
+    {
+      "code": "UZ24228",
+      "parent_code": "UZ24",
+      "name": "Mirzaobod tumani",
+      "source_name": "Mirzaobod",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ24228"
+    },
+    {
+      "code": "UZ27220",
+      "parent_code": "UZ27",
+      "name": "Bekobod tumani",
+      "source_name": "Bekobod",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ27220"
+    },
+    {
+      "code": "UZ30230",
+      "parent_code": "UZ30",
+      "name": "O'zbekiston tumani",
+      "source_name": "O'zbekiston",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ30230"
+    },
+    {
+      "code": "UZ30215",
+      "parent_code": "UZ30",
+      "name": "Beshariq tumani",
+      "source_name": "Beshariq",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ30215"
+    },
+    {
+      "code": "UZ30226",
+      "parent_code": "UZ30",
+      "name": "So'x tumani",
+      "source_name": "So'x",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ30226"
+    },
+    {
+      "code": "UZ30233",
+      "parent_code": "UZ30",
+      "name": "Farg'ona tumani",
+      "source_name": "Farg'ona",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ30233"
+    },
+    {
+      "code": "UZ27413",
+      "parent_code": "UZ27",
+      "name": "Bekobod shahri",
+      "source_name": "Bekobod sh.",
+      "source_type": "shahar xokimiyatiga qarashli shaharchalar",
+      "level": "local",
+      "geometry_id": "UZ27413"
+    },
+    {
+      "code": "UZ24212",
+      "parent_code": "UZ24",
+      "name": "Boyovut tumani",
+      "source_name": "Boyovut",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ24212"
+    },
+    {
+      "code": "UZ24410",
+      "parent_code": "UZ24",
+      "name": "Shirin shahri",
+      "source_name": "Shirin sh.",
+      "source_type": "shahar xokimiyatiga qarashli shaharchalar",
+      "level": "local",
+      "geometry_id": "UZ24410"
+    },
+    {
+      "code": "UZ24413",
+      "parent_code": "UZ24",
+      "name": "Yangiyer shahri",
+      "source_name": "Yangiyer sh.",
+      "source_type": "shahar xokimiyatiga qarashli shaharchalar",
+      "level": "local",
+      "geometry_id": "UZ24413"
+    },
+    {
+      "code": "UZ30224",
+      "parent_code": "UZ30",
+      "name": "Rishton tumani",
+      "source_name": "Rishton",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ30224"
+    },
+    {
+      "code": "UZ30203",
+      "parent_code": "UZ30",
+      "name": "Oltiariq tumani",
+      "source_name": "Oltiariq",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ30203"
+    },
+    {
+      "code": "UZ30221",
+      "parent_code": "UZ30",
+      "name": "Uchko'prik tumani",
+      "source_name": "Uchko'prik",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ30221"
+    },
+    {
+      "code": "UZ30408",
+      "parent_code": "UZ30",
+      "name": "Quvasoy shahri",
+      "source_name": "Quvasoy sh.",
+      "source_type": "shahar xokimiyatiga qarashli shaharchalar",
+      "level": "local",
+      "geometry_id": "UZ30408"
+    },
+    {
+      "code": "UZ30401",
+      "parent_code": "UZ30",
+      "name": "Farg'ona shahri",
+      "source_name": "Farg'ona sh.",
+      "source_type": "viloyat ahamiyatiga ega shahar",
+      "level": "local",
+      "geometry_id": "UZ30401"
+    },
+    {
+      "code": "UZ14219",
+      "parent_code": "UZ14",
+      "name": "Pop tumani",
+      "source_name": "Pop",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ14219"
+    },
+    {
+      "code": "UZ27253",
+      "parent_code": "UZ27",
+      "name": "O'rtachirchiq tumani",
+      "source_name": "O'rtachirchiq",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ27253"
+    },
+    {
+      "code": "UZ24401",
+      "parent_code": "UZ24",
+      "name": "Guliston shahri",
+      "source_name": "Guliston sh.",
+      "source_type": "viloyat ahamiyatiga ega shahar",
+      "level": "local",
+      "geometry_id": "UZ24401"
+    },
+    {
+      "code": "UZ24216",
+      "parent_code": "UZ24",
+      "name": "Sayxunobod tumani",
+      "source_name": "Sayxunobod",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ24216"
+    },
+    {
+      "code": "UZ08223",
+      "parent_code": "UZ08",
+      "name": "Mirzacho'l tumani",
+      "source_name": "Mirzacho'l",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ08223"
+    },
+    {
+      "code": "UZ08201",
+      "parent_code": "UZ08",
+      "name": "Arnasoy tumani",
+      "source_name": "Arnasoy",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ08201"
+    },
+    {
+      "code": "UZ24220",
+      "parent_code": "UZ24",
+      "name": "Guliston tumani",
+      "source_name": "Guliston",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ24220"
+    },
+    {
+      "code": "UZ24206",
+      "parent_code": "UZ24",
+      "name": "Oqoltin tumani",
+      "source_name": "Oqoltin",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ24206"
+    },
+    {
+      "code": "UZ24231",
+      "parent_code": "UZ24",
+      "name": "Sirdaryo tumani",
+      "source_name": "Sirdaryo",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ24231"
+    },
+    {
+      "code": "UZ27233",
+      "parent_code": "UZ27",
+      "name": "Qiyichirchiq tumani",
+      "source_name": "Qiyichirchiq",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ27233"
+    },
+    {
+      "code": "UZ27256",
+      "parent_code": "UZ27",
+      "name": "Chinoz tumani",
+      "source_name": "Chinoz",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ27256"
+    },
+    {
+      "code": "UZ27212",
+      "parent_code": "UZ27",
+      "name": "Ohangaron tumani",
+      "source_name": "Ohangaron",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ27212"
+    },
+    {
+      "code": "UZ27228",
+      "parent_code": "UZ27",
+      "name": "Bo'ka tumani",
+      "source_name": "Bo'ka",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ27228"
+    },
+    {
+      "code": "UZ27206",
+      "parent_code": "UZ27",
+      "name": "Oqqo'rg'on tumani",
+      "source_name": "Oqqo'rg'on",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ27206"
+    },
+    {
+      "code": "UZ27250",
+      "parent_code": "UZ27",
+      "name": "Pskent tumani",
+      "source_name": "Pskent",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ27250"
+    },
+    {
+      "code": "UZ27404",
+      "parent_code": "UZ27",
+      "name": "Olmaliq shahri",
+      "source_name": "Olmaliq sh.",
+      "source_type": "viloyat ahamiyatiga ega shahar",
+      "level": "local",
+      "geometry_id": "UZ27404"
+    },
+    {
+      "code": "UZ27415",
+      "parent_code": "UZ27",
+      "name": "Ohangaron shahri",
+      "source_name": "Ohangaron sh.",
+      "source_type": "shahar xokimiyatiga qarashli shaharchalar",
+      "level": "local",
+      "geometry_id": "UZ27415"
+    },
+    {
+      "code": "UZ26264",
+      "parent_code": "UZ26",
+      "name": "Bektemir tumani",
+      "source_name": "Bektemir",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ26264"
+    },
+    {
+      "code": "UZ26283",
+      "parent_code": "UZ26",
+      "name": "Sirg'ali tumani",
+      "source_name": "Sirg'ali",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ26283"
+    },
+    {
+      "code": "UZ27259",
+      "parent_code": "UZ27",
+      "name": "Yangiyo'l tumani",
+      "source_name": "Yangiyo'l",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ27259"
+    },
+    {
+      "code": "UZ27424",
+      "parent_code": "UZ27",
+      "name": "Yangiyo'l shahri",
+      "source_name": "Yangiyo'l sh.",
+      "source_type": "shahar xokimiyatiga qarashli shaharchalar",
+      "level": "local",
+      "geometry_id": "UZ27424"
+    },
+    {
+      "code": "UZ27237",
+      "parent_code": "UZ27",
+      "name": "Zangiota tumani",
+      "source_name": "Zangiota",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ27237"
+    },
+    {
+      "code": "UZ26294",
+      "parent_code": "UZ26",
+      "name": "Chilonzor tumani",
+      "source_name": "Chilonzor",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ26294"
+    },
+    {
+      "code": "UZ26262",
+      "parent_code": "UZ26",
+      "name": "Uchtepa tumani",
+      "source_name": "Uchtepa",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ26262"
+    },
+    {
+      "code": "UZ27265",
+      "parent_code": "UZ27",
+      "name": "Toshkent tumani",
+      "source_name": "Toshkent",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ27265"
+    },
+    {
+      "code": "UZ26287",
+      "parent_code": "UZ26",
+      "name": "Yakkasaroy tumani",
+      "source_name": "Yakkasaroy",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ26287"
+    },
+    {
+      "code": "UZ26280",
+      "parent_code": "UZ26",
+      "name": "Olmazor tumani",
+      "source_name": "Olmazor",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ26280"
+    },
+    {
+      "code": "UZ26277",
+      "parent_code": "UZ26",
+      "name": "Shayxontoxur tumani",
+      "source_name": "Shayxontoxur",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ26277"
+    },
+    {
+      "code": "UZ26266",
+      "parent_code": "UZ26",
+      "name": "Yunusobod tumani",
+      "source_name": "Yunusobod",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ26266"
+    },
+    {
+      "code": "UZ27239",
+      "parent_code": "UZ27",
+      "name": "Yuqorichirchiq tumani",
+      "source_name": "Yuqorichirchiq",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ27239"
+    },
+    {
+      "code": "UZ27249",
+      "parent_code": "UZ27",
+      "name": "Parkent tumani",
+      "source_name": "Parkent",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ27249"
+    },
+    {
+      "code": "UZ27407",
+      "parent_code": "UZ27",
+      "name": "Angren shahri",
+      "source_name": "Angren sh.",
+      "source_type": "viloyat ahamiyatiga ega shahar",
+      "level": "local",
+      "geometry_id": "UZ27407"
+    },
+    {
+      "code": "UZ27248",
+      "parent_code": "UZ27",
+      "name": "Qibray tumani",
+      "source_name": "Qibray",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ27248"
+    },
+    {
+      "code": "UZ26290",
+      "parent_code": "UZ26",
+      "name": "Yashnobod tumani",
+      "source_name": "Yashnobod",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ26290"
+    },
+    {
+      "code": "UZ26273",
+      "parent_code": "UZ26",
+      "name": "Mirobod tumani",
+      "source_name": "Mirobod",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ26273"
+    },
+    {
+      "code": "UZ26269",
+      "parent_code": "UZ26",
+      "name": "Mirzo Ulug'bek tumani",
+      "source_name": "Mirzo Ulug'bek",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ26269"
+    },
+    {
+      "code": "UZ27224",
+      "parent_code": "UZ27",
+      "name": "Bo'stonliq tumani",
+      "source_name": "Bo'stonliq",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ27224"
+    },
+    {
+      "code": "UZ27419",
+      "parent_code": "UZ27",
+      "name": "Chirchiq shahri",
+      "source_name": "Chirchiq sh.",
+      "source_type": "shahar xokimiyatiga qarashli shaharchalar",
+      "level": "local",
+      "geometry_id": "UZ27419"
+    },
+    {
+      "code": "UZ03203",
+      "parent_code": "UZ03",
+      "name": "Andijon tumani",
+      "source_name": "Andijon",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ03203"
+    },
+    {
+      "code": "UZ03217",
+      "parent_code": "UZ03",
+      "name": "Ulug'nor tumani",
+      "source_name": "Ulug'nor",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ03217"
+    },
+    {
+      "code": "UZ30405",
+      "parent_code": "UZ30",
+      "name": "Qo'qon shahri",
+      "source_name": "Qo'qon sh.",
+      "source_type": "viloyat ahamiyatiga ega shahar",
+      "level": "local",
+      "geometry_id": "UZ30405"
+    },
+    {
+      "code": "UZ30238",
+      "parent_code": "UZ30",
+      "name": "Furqat tumani",
+      "source_name": "Furqat",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ30238"
+    },
+    {
+      "code": "UZ30206",
+      "parent_code": "UZ30",
+      "name": "Qo'shtepa tumani",
+      "source_name": "Qo'shtepa",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ30206"
+    },
+    {
+      "code": "UZ30212",
+      "parent_code": "UZ30",
+      "name": "Buvayda tumani",
+      "source_name": "Buvayda",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ30212"
+    },
+    {
+      "code": "UZ30236",
+      "parent_code": "UZ30",
+      "name": "Dang'ara tumani",
+      "source_name": "Dang'ara",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ30236"
+    },
+    {
+      "code": "UZ30242",
+      "parent_code": "UZ30",
+      "name": "Yozyovon tumani",
+      "source_name": "Yozyovon",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ30242"
+    },
+    {
+      "code": "UZ14204",
+      "parent_code": "UZ14",
+      "name": "Mingbuloq tumani",
+      "source_name": "Mingbuloq",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ14204"
+    },
+    {
+      "code": "UZ03236",
+      "parent_code": "UZ03",
+      "name": "Xo'jaobod tumani",
+      "source_name": "Xo'jaobod",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ03236"
+    },
+    {
+      "code": "UZ30218",
+      "parent_code": "UZ30",
+      "name": "Quva tumani",
+      "source_name": "Quva",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ30218"
+    },
+    {
+      "code": "UZ30227",
+      "parent_code": "UZ30",
+      "name": "Toshloq tumani",
+      "source_name": "Toshloq",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ30227"
+    },
+    {
+      "code": "UZ30412",
+      "parent_code": "UZ30",
+      "name": "Marg'ilon shahri",
+      "source_name": "Marg'ilon sh.",
+      "source_type": "viloyat ahamiyatiga ega shahar",
+      "level": "local",
+      "geometry_id": "UZ30412"
+    },
+    {
+      "code": "UZ03227",
+      "parent_code": "UZ03",
+      "name": "Marxamat tumani",
+      "source_name": "Marxamat",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ03227"
+    },
+    {
+      "code": "UZ03224",
+      "parent_code": "UZ03",
+      "name": "Asaka tumani",
+      "source_name": "Asaka",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ03224"
+    },
+    {
+      "code": "UZ03230",
+      "parent_code": "UZ03",
+      "name": "Shaxrixon tumani",
+      "source_name": "Shaxrixon",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ03230"
+    },
+    {
+      "code": "UZ03209",
+      "parent_code": "UZ03",
+      "name": "Bo'z tumani",
+      "source_name": "Bo'z",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ03209"
+    },
+    {
+      "code": "UZ03211",
+      "parent_code": "UZ03",
+      "name": "Jalaquduq tumani",
+      "source_name": "Jalaquduq",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ03211"
+    },
+    {
+      "code": "UZ03210",
+      "parent_code": "UZ03",
+      "name": "Buloqboshi tumani",
+      "source_name": "Buloqboshi",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ03210"
+    },
+    {
+      "code": "UZ03220",
+      "parent_code": "UZ03",
+      "name": "Qo'rg'ontepa tumani",
+      "source_name": "Qo'rg'ontepa",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ03220"
+    },
+    {
+      "code": "UZ14216",
+      "parent_code": "UZ14",
+      "name": "Norin tumani",
+      "source_name": "Norin",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ14216"
+    },
+    {
+      "code": "UZ14237",
+      "parent_code": "UZ14",
+      "name": "Chust tumani",
+      "source_name": "Chust",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ14237"
+    },
+    {
+      "code": "UZ14212",
+      "parent_code": "UZ14",
+      "name": "Namangan tumani",
+      "source_name": "Namangan",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ14212"
+    },
+    {
+      "code": "UZ14224",
+      "parent_code": "UZ14",
+      "name": "To'raqo'rg'on tumani",
+      "source_name": "To'raqo'rg'on",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ14224"
+    },
+    {
+      "code": "UZ03206",
+      "parent_code": "UZ03",
+      "name": "Baliqchi tumani",
+      "source_name": "Baliqchi",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ03206"
+    },
+    {
+      "code": "UZ14242",
+      "parent_code": "UZ14",
+      "name": "Yangiqo'rg'on tumani",
+      "source_name": "Yangiqo'rg'on",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ14242"
+    },
+    {
+      "code": "UZ14207",
+      "parent_code": "UZ14",
+      "name": "Kosonsoy tumani",
+      "source_name": "Kosonsoy",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ14207"
+    },
+    {
+      "code": "UZ14401",
+      "parent_code": "UZ14",
+      "name": "Namangan shahri",
+      "source_name": "Namangan sh.",
+      "source_type": "viloyat ahamiyatiga ega shahar",
+      "level": "local",
+      "geometry_id": "UZ14401"
+    },
+    {
+      "code": "UZ14229",
+      "parent_code": "UZ14",
+      "name": "Uychi tumani",
+      "source_name": "Uychi",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ14229"
+    },
+    {
+      "code": "UZ14236",
+      "parent_code": "UZ14",
+      "name": "Chortoq tumani",
+      "source_name": "Chortoq",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ14236"
+    },
+    {
+      "code": "UZ03408",
+      "parent_code": "UZ03",
+      "name": "Xonobod shahri",
+      "source_name": "Xonobod sh.",
+      "source_type": "viloyat ahamiyatiga ega shahar",
+      "level": "local",
+      "geometry_id": "UZ03408"
+    },
+    {
+      "code": "UZ03202",
+      "parent_code": "UZ03",
+      "name": "Oltinko'l tumani",
+      "source_name": "Oltinko'l",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ03202"
+    },
+    {
+      "code": "UZ03401",
+      "parent_code": "UZ03",
+      "name": "Andijon shahri",
+      "source_name": "Andijon sh.",
+      "source_type": "viloyat ahamiyatiga ega shahar",
+      "level": "local",
+      "geometry_id": "UZ03401"
+    },
+    {
+      "code": "UZ14234",
+      "parent_code": "UZ14",
+      "name": "Uchqo'rg'on tumani",
+      "source_name": "Uchqo'rg'on",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ14234"
+    },
+    {
+      "code": "UZ03214",
+      "parent_code": "UZ03",
+      "name": "Izboskan tumani",
+      "source_name": "Izboskan",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ03214"
+    },
+    {
+      "code": "UZ03232",
+      "parent_code": "UZ03",
+      "name": "Paxtaobod tumani",
+      "source_name": "Paxtaobod",
+      "source_type": "tumani",
+      "level": "local",
+      "geometry_id": "UZ03232"
+    },
+    {
+      "code": "UZ33406",
+      "parent_code": "UZ33",
+      "name": "Xiva shahri",
+      "source_name": "Xiva sh.",
+      "source_type": "viloyat ahamiyatiga ega shahar",
+      "level": "local",
+      "geometry_id": "UZ33406"
+    },
+    {
+      "code": "UZ27401",
+      "parent_code": "UZ27",
+      "name": "Nurafshon shahri",
+      "source_name": "Nurafshon sh.",
+      "source_type": "viloyat ahamiyatiga ega shahar",
+      "level": "local",
+      "geometry_id": "UZ27401"
+    },
+    {
+      "code": "UZ10405",
+      "parent_code": "UZ10",
+      "name": "Shahrisabz shahri",
+      "source_name": "Shahrisabz sh.",
+      "source_type": "shahar xokimiyatiga qarashli shaharchalar",
+      "level": "local",
+      "geometry_id": "UZ10405"
+    }
+  ]
+}

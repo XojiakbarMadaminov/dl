@@ -17,6 +17,7 @@ Route::get('ping', function () {
 });
 
 Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
+    Route::post('participations/{participation}/pages/{page}/display', [RespondentParticipationController::class, 'acknowledgeDisplay']);
     Route::post('surveys/{survey}/participate', [RespondentParticipationController::class, 'participate']);
     Route::get('participations/{participation}', [RespondentParticipationController::class, 'show']);
     Route::put('participations/{participation}/pages/{page}', [RespondentParticipationController::class, 'savePage']);
