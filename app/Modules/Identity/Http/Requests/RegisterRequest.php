@@ -2,6 +2,7 @@
 
 namespace App\Modules\Identity\Http\Requests;
 
+use App\Modules\Identity\Enums\AccountType;
 use App\Modules\Identity\Enums\PlatformLocale;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -30,6 +31,7 @@ class RegisterRequest extends FormRequest
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'string', 'min:8'],
             'password_confirmation' => ['sometimes', 'required', 'string', 'same:password'],
+            'account_type' => ['required', 'string', Rule::enum(AccountType::class)],
             'locale' => ['nullable', 'string', Rule::in(PlatformLocale::values())],
         ];
     }
@@ -55,6 +57,10 @@ class RegisterRequest extends FormRequest
             'password_confirmation' => [
                 'description' => 'Optional password confirmation; must match the password when supplied.',
                 'example' => 'Secret123!',
+            ],
+            'account_type' => [
+                'description' => 'Choose business for researchers or participant for survey respondents.',
+                'example' => 'business',
             ],
             'locale' => [
                 'description' => 'Preferred interface language (uz, ru, en). Default is uz.',

@@ -29,6 +29,7 @@ This documentation provides the complete API contract for frontend integration o
 - **Base URL**: `/api/v1`
 - **Error Envelope**: All error responses return HTTP 4xx/5xx with the standard envelope: `{"error": {"code": "ERROR_CODE", "message": "Human readable message", "fields": {...}}}`.
 - **Multilingual Fields**: Multi-locale fields (`title`, `description`, etc.) accept JSON objects keyed by ISO language codes (`uz`, `ru`, `en`).
+- **Account type**: Register with `account_type` set to `business` or `participant`. Register, login and profile return `user.account_type`. Business endpoints require `business` and respondent endpoints require `participant`. A mismatch returns HTTP 403 `ACCOUNT_TYPE_MISMATCH`.
 - **Respondent Flow**: Progression through survey pages is fully directed by the backend `SurveyFlow` response contract.
 INTRO,
 

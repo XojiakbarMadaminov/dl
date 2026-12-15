@@ -17,23 +17,23 @@ For the current codebase, **Survey is the root product/domain concept**. There i
 
 ### Business user
 
-A user who belongs to an organization and can create/manage surveys according to the organization role.
+A business account can create an organization after registration. Organization members manage surveys according to their membership roles.
 
 ### Respondent
 
-A logged-in user who can participate in surveys available to them.
+A logged-in participant who can participate in surveys available to them.
 
 ### Platform administrator / moderator
 
 A privileged platform actor who reviews surveys, approves them, or requests changes. Platform admin rights are not self-service.
 
-A single account can be both a respondent and an organization member. `business` and `respondent` are usage contexts, not mutually exclusive global user roles.
+As of 2026-12-15, each email has one account type, either `business` or `participant`. This replaces the previous dual-use account model. Platform privileges and organization roles remain separate.
 
 ## MVP end-to-end outcome
 
 The first complete product flow must support:
 
-1. Register/login using email and password.
+1. Choose an account type at registration. Log in with email and password.
 2. After registration, separate authenticated business onboarding creates an organization with a name and unique INN; the creator becomes owner. Registration itself creates only the user.
 3. Business creates a draft survey.
 4. Business chooses survey languages (`uz`, `ru`, `en`) and a default survey language.

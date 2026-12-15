@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\User;
+use App\Modules\Identity\Enums\AccountType;
 use App\Modules\Identity\Enums\PlatformLocale;
 use App\Modules\Identity\Enums\PlatformRole;
 use App\Modules\Identity\Enums\UserStatus;
@@ -34,6 +35,7 @@ class UserFactory extends Factory
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
             'locale' => PlatformLocale::UZ,
+            'account_type' => AccountType::BUSINESS,
             'platform_role' => PlatformRole::USER,
             'status' => UserStatus::ACTIVE,
         ];
@@ -47,6 +49,11 @@ class UserFactory extends Factory
         return $this->state(fn (array $attributes) => [
             'email_verified_at' => null,
         ]);
+    }
+
+    public function participant(): static
+    {
+        return $this->state(['account_type' => AccountType::PARTICIPANT]);
     }
 
     public function admin(): static

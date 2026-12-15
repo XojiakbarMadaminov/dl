@@ -1,5 +1,7 @@
 <?php
 
+use App\Modules\Identity\Enums\AccountType;
+use App\Modules\Identity\Http\Middleware\EnsureAccountType;
 use App\Modules\Organization\Http\Controllers\Business\OrganizationController;
 use App\Modules\Results\Http\Controllers\Business\ResultsController;
 use App\Modules\Results\Http\Controllers\Business\SurveyResultsController;
@@ -25,7 +27,7 @@ Route::get('ping', function () {
     return response()->json(['status' => 'ok', 'context' => 'business']);
 });
 
-Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
+Route::middleware(['auth:sanctum', 'throttle:api', EnsureAccountType::class.':'.AccountType::BUSINESS->value])->group(function () {
     Route::get('organizations', [OrganizationController::class, 'index']);
     Route::post('organizations', [OrganizationController::class, 'store']);
     Route::get('organizations/{organization}', [OrganizationController::class, 'show']);

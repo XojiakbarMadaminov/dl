@@ -36,7 +36,7 @@ paths:
     post:
       summary: 'Register User'
       operationId: registerUser
-      description: 'Create only a user account with email and password. To create an organization, use the authenticated POST /api/v1/business/organizations endpoint with name and inn after registration.'
+      description: 'Choose account_type (business or participant) when registering. Only business accounts can create an organization, using POST /api/v1/business/organizations with name and inn after registration.'
       parameters: []
       responses:
         201:
@@ -51,6 +51,7 @@ paths:
                     name: 'Dilshod Karimov'
                     email: owner@dialog.uz
                     locale: uz
+                    account_type: business
                     platform_role: user
                     status: active
                     created_at: '2026-10-17T12:00:00.000000Z'
@@ -71,6 +72,9 @@ paths:
                       locale:
                         type: string
                         example: uz
+                      account_type:
+                        type: string
+                        example: business
                       platform_role:
                         type: string
                         example: user
@@ -140,6 +144,13 @@ paths:
                   type: string
                   description: 'Optional password confirmation; must match the password when supplied. The value and <code>password</code> must match.'
                   example: Secret123!
+                account_type:
+                  type: string
+                  description: 'Choose business for researchers or participant for survey respondents.'
+                  example: business
+                  enum:
+                    - business
+                    - participant
                 locale:
                   type: string
                   description: 'Preferred interface language (uz, ru, en). Default is uz.'
@@ -153,6 +164,7 @@ paths:
                 - name
                 - email
                 - password
+                - account_type
       security: []
   /api/v1/auth/login:
     post:
@@ -173,6 +185,7 @@ paths:
                     name: 'Dilshod Karimov'
                     email: owner@dialog.uz
                     locale: uz
+                    account_type: business
                     platform_role: user
                     status: active
                     created_at: '2026-10-17T12:00:00.000000Z'
@@ -193,6 +206,9 @@ paths:
                       locale:
                         type: string
                         example: uz
+                      account_type:
+                        type: string
+                        example: business
                       platform_role:
                         type: string
                         example: user
@@ -283,7 +299,7 @@ paths:
     get:
       summary: 'Current User Profile'
       operationId: currentUserProfile
-      description: "Retrieve the currently authenticated user's profile, platform role, and organizations with their membership roles. Organizations are ordered by most recent membership first; users without memberships receive an empty array."
+      description: "Retrieve the currently authenticated user's profile, account type, platform role, and organizations with their membership roles. Organizations are ordered by most recent membership first; users without memberships receive an empty array."
       parameters: []
       responses:
         200:
@@ -298,6 +314,7 @@ paths:
                     name: 'Dilshod Karimov'
                     email: owner@dialog.uz
                     locale: uz
+                    account_type: business
                     platform_role: user
                     status: active
                     created_at: '2026-10-17T12:00:00.000000Z'
@@ -323,6 +340,9 @@ paths:
                       locale:
                         type: string
                         example: uz
+                      account_type:
+                        type: string
+                        example: business
                       platform_role:
                         type: string
                         example: user

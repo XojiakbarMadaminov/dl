@@ -46,8 +46,8 @@ class RespondentParticipationTest extends TestCase
         parent::setUp();
 
         $this->businessUser = User::factory()->create();
-        $this->respondentA = User::factory()->create();
-        $this->respondentB = User::factory()->create();
+        $this->respondentA = User::factory()->participant()->create();
+        $this->respondentB = User::factory()->participant()->create();
 
         $orgAction = new CreateOrganizationAction;
         $org = $orgAction->execute('Participation Org', $this->businessUser, '123456789');

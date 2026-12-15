@@ -20,6 +20,7 @@ class IdentityAndOrganizationTest extends TestCase
     public function test_user_can_register_with_email_and_password(): void
     {
         $response = $this->postJson('/api/v1/auth/register', [
+            'account_type' => 'participant',
             'name' => 'John Doe',
             'email' => 'john@example.com',
             'password' => 'SecurePass123!',
@@ -33,6 +34,7 @@ class IdentityAndOrganizationTest extends TestCase
 
         $this->assertDatabaseHas('users', [
             'email' => 'john@example.com',
+            'account_type' => 'participant',
             'platform_role' => 'user',
             'status' => 'active',
         ]);
@@ -41,6 +43,7 @@ class IdentityAndOrganizationTest extends TestCase
     public function test_registration_does_not_create_an_organization_from_a_legacy_organization_name(): void
     {
         $response = $this->postJson('/api/v1/auth/register', [
+            'account_type' => 'business',
             'name' => 'Biznes Egasi',
             'email' => 'owner@biznes.uz',
             'password' => 'SecurePass123!',
@@ -63,6 +66,7 @@ class IdentityAndOrganizationTest extends TestCase
     public function test_admin_privilege_cannot_be_self_assigned(): void
     {
         $response = $this->postJson('/api/v1/auth/register', [
+            'account_type' => 'participant',
             'name' => 'Hacker',
             'email' => 'hacker@example.com',
             'password' => 'SecurePass123!',
@@ -83,7 +87,57 @@ class IdentityAndOrganizationTest extends TestCase
 
         $response->assertStatus(422)
             ->assertJsonPath('error.code', 'VALIDATION_ERROR')
-            ->assertJsonStructure(['error' => ['fields' => ['name', 'email', 'password']]]);
+            ->assertJsonStructure(['error' => ['fields' => ['name', 'email', 'password', 'account_type']]]);
+    }
+
+    public function test_registration_requires_a_valid_account_type(): void
+    {
+        $input = ['name' => 'Ali', 'email' => 'ali@example.com', 'password' => 'SecurePass123!'];
+
+        foreach ([[], ['account_type' => null], ['account_type' => 'researcher'], ['account_type' => 'admin'], ['account_type' => 'respondent']] as $extra) {
+            $this->postJson('/api/v1/auth/register', $input + $extra)
+                ->assertUnprocessable()->assertJsonPath('error.code', 'VALIDATION_ERROR')
+                ->assertJsonStructure(['error' => ['fields' => ['account_type']]]);
+        }
+
+        $this->assertDatabaseCount('users', 0);
+    }
+
+    public function test_participant_cannot_access_business_routes_or_change_type_at_login(): void
+    {
+        $participant = User::factory()->participant()->create();
+        $login = $this->postJson('/api/v1/auth/login', [
+            'email' => $participant->email, 'password' => 'password', 'account_type' => 'business',
+        ])->assertOk()->assertJsonPath('user.account_type', 'participant');
+
+        $this->withToken($login->json('token'));
+        $this->getJson('/api/v1/business/organizations')->assertForbidden()->assertJsonPath('error.code', 'ACCOUNT_TYPE_MISMATCH');
+        $this->postJson('/api/v1/business/organizations', ['name' => 'Test', 'inn' => '123456789'])
+            ->assertForbidden()->assertJsonPath('error.code', 'ACCOUNT_TYPE_MISMATCH');
+        $this->getJson('/api/v1/business/organizations/99999')->assertForbidden()->assertJsonPath('error.code', 'ACCOUNT_TYPE_MISMATCH');
+        $this->assertDatabaseCount('organizations', 0);
+    }
+
+    public function test_account_type_migration_preserves_members_and_admins_as_business_accounts(): void
+    {
+        $owner = User::factory()->create();
+        $member = User::factory()->create();
+        $admin = User::factory()->admin()->create();
+        $other = User::factory()->create();
+        $organization = app(CreateOrganizationAction::class)->execute('Legacy', $owner, '123456789');
+        OrganizationMember::create([
+            'organization_id' => $organization->id, 'user_id' => $member->id, 'role' => OrganizationRole::VIEWER,
+        ]);
+
+        $migration = require database_path('migrations/2026_12_15_000001_add_account_type_to_users_table.php');
+        $migration->down();
+        $migration->up();
+
+        foreach ([$owner, $member, $admin] as $business) {
+            $this->assertDatabaseHas('users', ['id' => $business->id, 'account_type' => 'business']);
+        }
+        $this->assertDatabaseHas('users', ['id' => $other->id, 'account_type' => 'participant']);
+        $this->assertDatabaseCount('organization_members', 2);
     }
 
     public function test_user_can_login_with_valid_credentials(): void
@@ -109,6 +163,7 @@ class IdentityAndOrganizationTest extends TestCase
         User::factory()->create(['email' => 'owner@example.com']);
 
         $this->postJson('/api/v1/auth/register', [
+            'account_type' => 'participant',
             'name' => 'Duplicate Owner',
             'email' => ' OWNER@EXAMPLE.COM ',
             'password' => 'SecurePass123!',
@@ -123,6 +178,7 @@ class IdentityAndOrganizationTest extends TestCase
     public function test_password_confirmation_is_checked_when_supplied(): void
     {
         $this->postJson('/api/v1/auth/register', [
+            'account_type' => 'participant',
             'name' => 'New User', 'email' => 'new@example.com',
             'password' => 'SecurePass123!', 'password_confirmation' => 'Different123!',
         ])->assertUnprocessable()->assertJsonPath('error.code', 'VALIDATION_ERROR');
@@ -185,6 +241,7 @@ class IdentityAndOrganizationTest extends TestCase
         ])->assertStatus(429)->assertJsonPath('error.code', 'TOO_MANY_REQUESTS')
             ->assertHeader('Retry-After')->assertHeader('X-RateLimit-Limit', '20');
         $this->postJson('/api/v1/auth/register', [
+            'account_type' => 'participant',
             'name' => 'New User', 'email' => 'new@example.com', 'password' => 'SecurePass123!',
         ])->assertStatus(429)->assertJsonPath('error.code', 'TOO_MANY_REQUESTS');
         $this->assertDatabaseCount('users', 0);

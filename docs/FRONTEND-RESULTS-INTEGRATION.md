@@ -132,6 +132,7 @@ HTTP 200:
     "name": "Misol foydalanuvchi",
     "email": "owner@example.test",
     "locale": "uz",
+    "account_type": "business",
     "platform_role": "user",
     "status": "active",
     "created_at": "2026-11-01T09:00:00+00:00"
@@ -159,6 +160,7 @@ HTTP 200:
     "name": "Misol foydalanuvchi",
     "email": "owner@example.test",
     "locale": "uz",
+    "account_type": "business",
     "platform_role": "user",
     "status": "active",
     "created_at": "2026-11-01T09:00:00+00:00"

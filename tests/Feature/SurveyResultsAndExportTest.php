@@ -94,7 +94,7 @@ class SurveyResultsAndExportTest extends TestCase
         $completeAction = app(CompleteParticipationAction::class);
 
         // Respondent 1 (Completed: Osh, rating 5)
-        $r1 = User::factory()->create(['name' => 'Ali', 'email' => 'ali@example.com']);
+        $r1 = User::factory()->participant()->create(['name' => 'Ali', 'email' => 'ali@example.com']);
         $p1 = $startAction->execute($this->survey, $r1);
         $saveAction->execute($p1, $page, [
             $this->choiceQ->id => $this->optA->id,
@@ -103,7 +103,7 @@ class SurveyResultsAndExportTest extends TestCase
         $completeAction->execute($p1);
 
         // Respondent 2 (In progress: Somsa, rating 4)
-        $r2 = User::factory()->create(['name' => 'Vali', 'email' => 'vali@example.com']);
+        $r2 = User::factory()->participant()->create(['name' => 'Vali', 'email' => 'vali@example.com']);
         $p2 = $startAction->execute($this->survey, $r2);
         $saveAction->execute($p2, $page, [
             $this->choiceQ->id => $this->optB->id,

@@ -37,6 +37,7 @@ Every 4xx and 5xx response from Dialog APIs is formatted consistently:
 | **401** | `UNAUTHORIZED` | Unauthenticated request or expired token/session | Clear stored credentials; redirect to `/login` |
 | **401** | `INVALID_CREDENTIALS` | Invalid email or password during login | Highlight credentials input and display error |
 | **403** | `FORBIDDEN` | Authenticated user lacks required permissions | Display unauthorized banner or redirect to dashboard |
+| **403** | `ACCOUNT_TYPE_MISMATCH` | Business and participant routes require different account types | Refresh the profile and show the appropriate dashboard |
 | **403** | `ACCOUNT_INACTIVE` | User account is suspended or pending verification | Display account inactive modal |
 | **404** | `NOT_FOUND` | Resource not found or does not belong to organization | Display 404 screen or redirect to entity list |
 | **422** | `VALIDATION_ERROR` | Request payload failed schema or business validation rules | Map `error.fields` directly to form input errors |

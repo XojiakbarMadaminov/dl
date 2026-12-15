@@ -107,7 +107,7 @@ Run `php artisan migrate:fresh --seed` to initialize the database with predictab
 
 ## 6. User registration and organization onboarding
 
-The registration form contains `name`, `email`, `password`, optional `password_confirmation`, and optional `locale`. Registration creates only the user and returns a Bearer token. Organization fields must be collected in a separate onboarding form after registration; respondents can skip this step.
+Registration requires `name`, `email`, `password` and `account_type` (`business` or `participant`). Optional fields are `password_confirmation` and `locale`. Registration creates a user and returns a Bearer token. Register, login and profile responses include `user.account_type`. Only business accounts can create organizations. An empty membership list for a business user means onboarding is pending. See [the frontend account guide](FRONTEND-ACCOUNT-TYPES.md).
 
 Use `POST /api/v1/business/organizations` with the returned token and this JSON body:
 

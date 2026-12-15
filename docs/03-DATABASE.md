@@ -24,6 +24,7 @@ email               varchar unique
 email_verified_at   timestamp nullable
 password            varchar
 locale              varchar default 'uz'
+account_type        varchar required check (business, participant)
 platform_role       varchar default 'user'
 status              varchar default 'active'
 created_at
@@ -33,7 +34,8 @@ updated_at
 Notes:
 
 - `locale` is platform UI locale (`uz`, `ru`, `en`).
-- `platform_role` represents platform privilege (`user`, `admin`), not business/respondent context.
+- `account_type` is required on insert. The migration assigns `business` to existing organization members and platform admins, and `participant` to everyone else. It preserves prior participations and answers.
+- `platform_role` represents platform privilege (`user`, `admin`).
 
 ### organizations
 

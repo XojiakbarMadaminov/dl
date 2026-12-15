@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\User;
+use App\Modules\Identity\Enums\AccountType;
 use App\Modules\Identity\Enums\PlatformLocale;
 use App\Modules\Identity\Enums\PlatformRole;
 use App\Modules\Identity\Enums\UserStatus;
@@ -28,6 +29,7 @@ class ModerationAccountsSeeder extends Seeder
                     'name' => $name,
                     'password' => $password,
                     'locale' => PlatformLocale::UZ,
+                    'account_type' => AccountType::BUSINESS,
                     'platform_role' => PlatformRole::ADMIN,
                     'status' => UserStatus::ACTIVE,
                 ]);

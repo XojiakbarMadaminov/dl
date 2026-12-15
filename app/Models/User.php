@@ -3,6 +3,7 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Modules\Identity\Enums\AccountType;
 use App\Modules\Identity\Enums\PlatformLocale;
 use App\Modules\Identity\Enums\PlatformRole;
 use App\Modules\Identity\Enums\UserStatus;
@@ -24,6 +25,7 @@ use Laravel\Sanctum\HasApiTokens;
  * @property Carbon|null $email_verified_at
  * @property string $password
  * @property PlatformLocale $locale
+ * @property AccountType $account_type
  * @property PlatformRole $platform_role
  * @property UserStatus $status
  * @property string|null $remember_token
@@ -40,6 +42,7 @@ class User extends Authenticatable
         'email',
         'password',
         'locale',
+        'account_type',
         'platform_role',
         'status',
     ];
@@ -58,6 +61,7 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'locale' => PlatformLocale::class,
+            'account_type' => AccountType::class,
             'platform_role' => PlatformRole::class,
             'status' => UserStatus::class,
         ];

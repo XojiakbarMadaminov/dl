@@ -1,6 +1,6 @@
 # Dialog respondent participation API
 
-All endpoints require Sanctum Bearer authentication. Navigation is owned by the backend, not calculated by the client.
+All participation endpoints require a Sanctum Bearer token for a `participant` account. Navigation is owned by the backend, not calculated by the client.
 
 ## Start or resume
 

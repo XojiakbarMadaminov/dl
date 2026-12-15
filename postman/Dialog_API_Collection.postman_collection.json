@@ -83,14 +83,14 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\n    \"name\": \"Dilshod Karimov\",\n    \"email\": \"owner@dialog.uz\",\n    \"password\": \"Secret123!\",\n    \"password_confirmation\": \"Secret123!\",\n    \"locale\": \"uz\"\n}",
+                            "raw": "{\n    \"name\": \"Dilshod Karimov\",\n    \"email\": \"owner@dialog.uz\",\n    \"password\": \"Secret123!\",\n    \"password_confirmation\": \"Secret123!\",\n    \"account_type\": \"business\",\n    \"locale\": \"uz\"\n}",
                             "options": {
                                 "raw": {
                                     "language": "json"
                                 }
                             }
                         },
-                        "description": "Create only a user account with email and password. To create an organization, use the authenticated POST /api/v1/business/organizations endpoint with name and inn after registration.",
+                        "description": "Choose account_type (business or participant) when registering. Only business accounts can create an organization, using POST /api/v1/business/organizations with name and inn after registration.",
                         "auth": {
                             "type": "noauth"
                         }
@@ -99,7 +99,7 @@
                         {
                             "header": [],
                             "code": 201,
-                            "body": "{\n  \"user\": {\n    \"id\": 2,\n    \"name\": \"Dilshod Karimov\",\n    \"email\": \"owner@dialog.uz\",\n    \"locale\": \"uz\",\n    \"platform_role\": \"user\",\n    \"status\": \"active\",\n    \"created_at\": \"2026-10-17T12:00:00.000000Z\"\n  },\n  \"token\": \"1|qXyZ...plainTextToken\"\n}",
+                            "body": "{\n  \"user\": {\n    \"id\": 2,\n    \"name\": \"Dilshod Karimov\",\n    \"email\": \"owner@dialog.uz\",\n    \"locale\": \"uz\",\n    \"account_type\": \"business\",\n    \"platform_role\": \"user\",\n    \"status\": \"active\",\n    \"created_at\": \"2026-10-17T12:00:00.000000Z\"\n  },\n  \"token\": \"1|qXyZ...plainTextToken\"\n}",
                             "name": ""
                         },
                         {
@@ -148,7 +148,7 @@
                         {
                             "header": [],
                             "code": 200,
-                            "body": "{\n  \"user\": {\n    \"id\": 2,\n    \"name\": \"Dilshod Karimov\",\n    \"email\": \"owner@dialog.uz\",\n    \"locale\": \"uz\",\n    \"platform_role\": \"user\",\n    \"status\": \"active\",\n    \"created_at\": \"2026-10-17T12:00:00.000000Z\"\n  },\n  \"token\": \"2|AbCd...plainTextToken\"\n}",
+                            "body": "{\n  \"user\": {\n    \"id\": 2,\n    \"name\": \"Dilshod Karimov\",\n    \"email\": \"owner@dialog.uz\",\n    \"locale\": \"uz\",\n    \"account_type\": \"business\",\n    \"platform_role\": \"user\",\n    \"status\": \"active\",\n    \"created_at\": \"2026-10-17T12:00:00.000000Z\"\n  },\n  \"token\": \"2|AbCd...plainTextToken\"\n}",
                             "name": ""
                         },
                         {
@@ -186,13 +186,13 @@
                             }
                         ],
                         "body": null,
-                        "description": "Retrieve the currently authenticated user's profile, platform role, and organizations with their membership roles. Organizations are ordered by most recent membership first; users without memberships receive an empty array."
+                        "description": "Retrieve the currently authenticated user's profile, account type, platform role, and organizations with their membership roles. Organizations are ordered by most recent membership first; users without memberships receive an empty array."
                     },
                     "response": [
                         {
                             "header": [],
                             "code": 200,
-                            "body": "{\n  \"user\": {\n    \"id\": 2,\n    \"name\": \"Dilshod Karimov\",\n    \"email\": \"owner@dialog.uz\",\n    \"locale\": \"uz\",\n    \"platform_role\": \"user\",\n    \"status\": \"active\",\n    \"created_at\": \"2026-10-17T12:00:00.000000Z\"\n  },\n  \"organizations\": [\n    {\n      \"id\": 1,\n      \"name\": \"Dialog Analytics Group\",\n      \"inn\": \"123456789\",\n      \"current_user_role\": \"owner\"\n    }\n  ]\n}",
+                            "body": "{\n  \"user\": {\n    \"id\": 2,\n    \"name\": \"Dilshod Karimov\",\n    \"email\": \"owner@dialog.uz\",\n    \"locale\": \"uz\",\n    \"account_type\": \"business\",\n    \"platform_role\": \"user\",\n    \"status\": \"active\",\n    \"created_at\": \"2026-10-17T12:00:00.000000Z\"\n  },\n  \"organizations\": [\n    {\n      \"id\": 1,\n      \"name\": \"Dialog Analytics Group\",\n      \"inn\": \"123456789\",\n      \"current_user_role\": \"owner\"\n    }\n  ]\n}",
                             "name": ""
                         },
                         {

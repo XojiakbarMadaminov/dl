@@ -20,6 +20,12 @@ MyID is explicitly out of the MVP.
 
 Do not mix future MyID logic into survey/business code. When MyID is implemented later, it should be an identity/authentication provider concern.
 
+## Account types
+
+The 2026-12-15 decision replaces the previous dual-use account model. One normalized email has one account type. Registration requires `business` or `participant`. Login and profile reads return the stored type. Protected business routes require `business` and protected respondent routes require `participant`. The middleware rejects a mismatch with HTTP 403 `ACCOUNT_TYPE_MISMATCH` before model binding. Organization policies and admin checks still apply.
+
+Before rollout, review existing users without memberships who intended to create an organization and members with unfinished participations. Membership or platform admin status takes precedence during migration. Business accounts retain historical answers but cannot resume respondent sessions.
+
 ## Platform roles
 
 Current platform-level roles:
@@ -45,7 +51,7 @@ The exact permission matrix should be centralized in policies/authorization rule
 Current decision:
 
 ```text
-Register user (POST /api/v1/auth/register, user only)
+Register business account (POST /api/v1/auth/register, account_type=business)
   -> authenticated business onboarding (POST /api/v1/business/organizations, name + unique inn)
   -> creator becomes OWNER
 ```
@@ -60,7 +66,7 @@ Survey ownership belongs to the organization, not directly to the creator.
 
 Current MVP decisions:
 
-- respondent must be authenticated;
+- respondent must be authenticated with a participant account;
 - one respondent can have only one participation per survey;
 - in-progress participation is resumed;
 - completed participation cannot be edited in the MVP.

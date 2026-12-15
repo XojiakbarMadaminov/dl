@@ -24,7 +24,7 @@ class AuthController extends Controller
     /**
      * Register User
      *
-     * Create only a user account with email and password. To create an organization, use the authenticated POST /api/v1/business/organizations endpoint with name and inn after registration.
+     * Choose account_type (business or participant) when registering. Only business accounts can create an organization, using POST /api/v1/business/organizations with name and inn after registration.
      *
      * @unauthenticated
      *
@@ -34,6 +34,7 @@ class AuthController extends Controller
      *     "name": "Dilshod Karimov",
      *     "email": "owner@dialog.uz",
      *     "locale": "uz",
+     *     "account_type": "business",
      *     "platform_role": "user",
      *     "status": "active",
      *     "created_at": "2026-10-17T12:00:00.000000Z"
@@ -74,6 +75,7 @@ class AuthController extends Controller
      *     "name": "Dilshod Karimov",
      *     "email": "owner@dialog.uz",
      *     "locale": "uz",
+     *     "account_type": "business",
      *     "platform_role": "user",
      *     "status": "active",
      *     "created_at": "2026-10-17T12:00:00.000000Z"
@@ -108,7 +110,7 @@ class AuthController extends Controller
     /**
      * Current User Profile
      *
-     * Retrieve the currently authenticated user's profile, platform role, and organizations with their membership roles. Organizations are ordered by most recent membership first; users without memberships receive an empty array.
+     * Retrieve the currently authenticated user's profile, account type, platform role, and organizations with their membership roles. Organizations are ordered by most recent membership first; users without memberships receive an empty array.
      *
      * @authenticated
      *
@@ -118,6 +120,7 @@ class AuthController extends Controller
      *     "name": "Dilshod Karimov",
      *     "email": "owner@dialog.uz",
      *     "locale": "uz",
+     *     "account_type": "business",
      *     "platform_role": "user",
      *     "status": "active",
      *     "created_at": "2026-10-17T12:00:00.000000Z"

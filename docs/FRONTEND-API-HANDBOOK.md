@@ -1,15 +1,17 @@
 # Dialog: frontend uchun to‘liq API qo‘llanma
 
-**Auth/organization yangilangan sana: 2026-10-25; qolgan API kontraktlari tekshiruvi: 2026-10-20.** Ushbu hujjat hozirgi route, validation, action, response resource va testlarga asoslangan. Auth, tashkilot, survey builder, mantiq, moderatsiya, respondent va natijalar shu faylda jamlangan. Boshqa qo‘llanmani ochish shart emas.
+**Auth/organization yangilangan sana: 2026-12-15; qolgan API kontraktlari tekshiruvi: 2026-10-20.** Ushbu hujjat hozirgi route, validation, action, response resource va testlarga asoslangan. Auth, tashkilot, survey builder, mantiq, moderatsiya, respondent va natijalar shu faylda jamlangan. Boshqa qo‘llanmani ochish shart emas.
 
 Host, ID, sana, ism va tokenlar namunaviy. IDni haqiqiy create/start response’idan oling. JSON bloklari valid JSON. **Qisqartirilgan response** deb ko‘rsatilgan joyda qolgan fieldlar shu fayldagi umumiy kontraktga mos keladi.
 
-### 2026-10-25: frontendga kiritiladigan auth/organization o‘zgarishlari
+### 2026-12-15: frontendga kiritiladigan auth/organization o‘zgarishlari
 
 | Joy | Yangi kontrakt va frontend harakati |
 | --- | --- |
+| Akkaunt turi | Register uchun `account_type` majburiy. Researcher / Business uchun `business`, Participant uchun `participant` yuboring. [Misollar va yo‘naltirish](FRONTEND-ACCOUNT-TYPES.md). |
+| Kabinet | Register, login va profil javobidagi `user.account_type`ni o‘qing. Business akkauntda `organizations: []` bo‘lsa, tashkilot yaratish formasini ko‘rsating. |
 | Register formasi | `organization_name` va `inn` fieldlarini ko‘rsatmang/yubormang. `POST /api/v1/auth/register` faqat user va token yaratadi. |
-| Business onboarding | Alohida formadan `POST /api/v1/business/organizations`ga `name` va string `inn` yuboring. Register bergan Bearer token ishlatiladi; qayta login shart emas. Respondent bu bosqichni o‘tkazib ketishi mumkin. |
+| Business onboarding | Alohida formadan `POST /api/v1/business/organizations`ga `name` va string `inn` yuboring. Register bergan Bearer token ishlatiladi; qayta login shart emas. Participant tashkilot yarata olmaydi. |
 | Ilova ochilishi | `GET /api/v1/auth/me`dan `user` va top-level `organizations` massivini oling. Har bir element `{id, name, inn, current_user_role}`; bo‘sh massiv userning a’zoligi yo‘qligini bildiradi. |
 | INN maydoni | INNni numberga aylantirmang: yetakchi nollar saqlanishi kerak. Yangi tashkilot uchun majburiy va barcha organizationlar bo‘yicha unique. 422da `error.fields.inn`ni shu input yonida ko‘rsating. |
 | Create’dan keyingi state | 201 response’dagi `organization`ni organization state’ga qo‘shing va uning IDsi bilan business sahifalarini oching; yoki `/auth/me`ni qayta oling. `organization` object va `/auth/me`dagi `organizations` massivini aralashtirmang. |
@@ -43,7 +45,7 @@ To‘liq request/response misollari: [Auth](#auth) va [Organization](#organizati
 
 | Atama | Ma’nosi |
 | --- | --- |
-| User | Email/parol bilan kiradigan akkaunt. Bir akkaunt ham business, ham respondent bo‘lishi mumkin. |
+| User | Email/parol bilan kiradigan akkaunt. Har bir emailga bitta tur biriktiriladi. |
 | Organization | Survey egasi bo‘lgan tashkilot. Business ruxsatlari tashkilotdagi rolga bog‘liq. |
 | Survey | Tillar, matnlar, sahifalar, savollar va qoidalardan tuzilgan so‘rovnoma. |
 | Page | Savollarni birgalikda submit qilish sahifasi. |
@@ -58,7 +60,7 @@ Quyidagi qisqa yo‘llarning oldiga `/api/v1` qo‘shiladi.
 
 | Qadam | API | Frontend harakati |
 | --- | --- | --- |
-| 1 | `POST /auth/register` | Faqat user akkauntini ochish, tokenni olish; organization fieldlari yuborilmaydi. |
+| 1 | `POST /auth/register` | `account_type=business` bilan akkaunt ochish va token olish. |
 | 2 | `POST /business/organizations` | Token bilan alohida onboarding: `name` va unique string `inn`; user avtomatik owner bo‘ladi. |
 | 3 | `GET /auth/me` | User va `organizations` ro‘yxatini, har biridagi `id`, `name`, `inn`, `current_user_role`ni olish. |
 | 4 | `POST /business/organizations/{organization}/surveys` | Tillar va title’lar bilan draft yaratish. Birinchi page avtomatik yaratiladi. |
@@ -70,7 +72,7 @@ Quyidagi qisqa yo‘llarning oldiga `/api/v1` qo‘shiladi.
 | 10 | `POST .../surveys/{survey}/submit-review` | Tekshiruvga yuborish. |
 | 11 | `POST /admin/moderation/surveys/{survey}/approve` | Alohida admin tokeni bilan tasdiqlash. |
 | 12 | `POST .../surveys/{survey}/publish` | Business tokeni bilan `active` qilish. |
-| 13 | `POST /auth/register` yoki `/auth/login` | Respondent tokenini olish; organization onboarding shart emas. |
+| 13 | `POST /auth/register` yoki `/auth/login` | Alohida participant akkaunti bilan kirish. Registerda `account_type=participant` yuboriladi. |
 | 14 | `POST /respondent/surveys/{survey}/participate` | Participation yaratish/davom ettirish. |
 | 15 | `PUT /respondent/participations/{participation}/pages/{page}` | Sahifa javoblarini saqlash; backend qaytargan keyingi sahifani ochish. |
 | 16 | `POST /respondent/participations/{participation}/complete` | `can_complete=true`dan keyin yakunlash. |
@@ -124,6 +126,7 @@ Asosiy enumlar:
 
 | Field | Mumkin bo‘lgan qiymatlar |
 | --- | --- |
+| User `account_type` | `business`, `participant` |
 | User `platform_role` | `user`, `admin` |
 | User `status` | `active`, `inactive` |
 | Organization `status` | `active`, `suspended` |
@@ -156,10 +159,11 @@ Survey statuslari 5-bo‘limda, question type’lari 6.6-bo‘limda. `editor`, `
 | `name` | Required string, max 255. |
 | `email` | Required email string, max 255; trim/lowercase qilinadi; unique. |
 | `password` | Required string, min 8. |
+| `account_type` | Majburiy. `business` yoki `participant`. |
 | `password_confirmation` | Optional; yuborilsa required string va password bilan bir xil. |
 | `locale` | Optional `uz`/`ru`/`en`, default `uz`; platforma UI tili. |
 
-Business va respondent uchun bir xil register body:
+Business uchun misol. Ishtirokchi uchun `account_type` qiymati `participant` bo‘ladi.
 
 ```json
 {
@@ -167,6 +171,7 @@ Business va respondent uchun bir xil register body:
   "email":"owner@example.com",
   "password":"SecurePass123!",
   "password_confirmation":"SecurePass123!",
+  "account_type":"business",
   "locale":"uz"
 }
 ```
@@ -179,14 +184,14 @@ Response **201**:
 {
   "user":{
     "id":8,"name":"Ali Karimov","email":"owner@example.com",
-    "locale":"uz","platform_role":"user","status":"active",
+    "locale":"uz","account_type":"business","platform_role":"user","status":"active",
     "created_at":"2026-10-20T15:00:00+00:00"
   },
   "token":"12|example-plain-text-token"
 }
 ```
 
-Organization bu response’da yo‘q va registerda yaratilmaydi. Register token bergani uchun qayta login shart emas: shu token bilan `POST /business/organizations`ga `name` va `inn` yuboring. Yaratilgandan so‘ng response’dagi organization bilan state’ni yangilang yoki `GET /auth/me`ni qayta chaqiring.
+Organization bu response’da yo‘q va registerda yaratilmaydi. Business akkaunt uchun registerdan olingan token bilan `POST /business/organizations`ga `name` va `inn` yuboring. Yaratilgandan so‘ng response’dagi organization bilan state’ni yangilang yoki `GET /auth/me`ni qayta chaqiring.
 
 ### 3.2. Login
 
@@ -208,7 +213,7 @@ Xatolar: `401 INVALID_CREDENTIALS`, `403 ACCOUNT_INACTIVE`, `422 VALIDATION_ERRO
 {
   "user":{
     "id":8,"name":"Ali Karimov","email":"owner@example.com",
-    "locale":"uz","platform_role":"user","status":"active",
+    "locale":"uz","account_type":"business","platform_role":"user","status":"active",
     "created_at":"2026-10-20T15:00:00+00:00"
   },
   "organizations":[
@@ -293,7 +298,7 @@ Organization va owner membership bitta tranzaksiyada yaratiladi. Creator avtomat
 }
 ```
 
-Create’dan so‘ng organization switcher/state’ni shu response’dan yangilang yoki `/auth/me`ni qayta oling. Respondent uchun organization yaratish shart emas.
+Create’dan so‘ng organization switcher/state’ni shu response’dan yangilang yoki `/auth/me`ni qayta oling. Participant tashkilot yarata olmaydi.
 
 ### 4.4. Read/update
 
@@ -1349,6 +1354,7 @@ Fieldga bog‘liq xato bo‘lmasa `fields={}`. Proxy/network xatosi backendga ye
 | 401 `UNAUTHORIZED` | Token yo‘q/bekor qilingan; auth state’ni tozalash, login. |
 | 401 `INVALID_CREDENTIALS` | Login formida email/parol xatosi. |
 | 403 `ACCOUNT_INACTIVE` | Login bloklangan akkaunt ekrani. |
+| 403 `ACCOUNT_TYPE_MISMATCH` | `user.account_type`ga mos kabinetni oching. |
 | 403 `FORBIDDEN` | Ruxsat yo‘q; business rol/organization kontekstini tekshirish. |
 | 404 `NOT_FOUND` | ID mavjud emas yoki path resurslari mos emas. |
 | 405 `METHOD_NOT_ALLOWED` | URL to‘g‘ri, HTTP method noto‘g‘ri. |
@@ -1376,7 +1382,7 @@ Fieldga bog‘liq xato bo‘lmasa `fields={}`. Proxy/network xatosi backendga ye
 
 | Field path | Qaysi UI elementi |
 | --- | --- |
-| `email`, `password_confirmation` | Auth input |
+| `account_type`, `email`, `password_confirmation` | Auth input |
 | `title.ru` | Survey ruscha title |
 | `pages.11.questions` | Builder page 11 bo‘shligi |
 | `questions.201.title.ru` | Question 201 ruscha title |

@@ -5,6 +5,7 @@ Values below reflect the current PHP backed enums, not future capabilities.
 | Enum | Values |
 | --- | --- |
 | PlatformLocale | `uz`, `ru`, `en` |
+| AccountType | `business`, `participant` |
 | PlatformRole | `user`, `admin` |
 | UserStatus | `active`, `inactive` |
 | OrganizationStatus | `active`, `suspended` |
@@ -47,6 +48,7 @@ Only `draft` and `changes_requested` content is editable. Paused and closed surv
 ## TypeScript
 
 ```typescript
+export type AccountType = 'business' | 'participant';
 export type PlatformLocale = 'uz' | 'ru' | 'en';
 export type PlatformRole = 'user' | 'admin';
 export type UserStatus = 'active' | 'inactive';

@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\User;
+use App\Modules\Identity\Enums\AccountType;
 use App\Modules\Identity\Enums\PlatformLocale;
 use App\Modules\Identity\Enums\PlatformRole;
 use App\Modules\Identity\Enums\UserStatus;
@@ -39,6 +40,7 @@ class DatabaseSeeder extends Seeder
                 'name' => 'Platform Administrator',
                 'password' => Hash::make('Secret123!'),
                 'locale' => PlatformLocale::UZ,
+                'account_type' => AccountType::BUSINESS,
                 'platform_role' => PlatformRole::ADMIN,
                 'status' => UserStatus::ACTIVE,
             ]
@@ -51,6 +53,7 @@ class DatabaseSeeder extends Seeder
                 'name' => 'Dilshod Karimov',
                 'password' => Hash::make('Secret123!'),
                 'locale' => PlatformLocale::UZ,
+                'account_type' => AccountType::BUSINESS,
                 'platform_role' => PlatformRole::USER,
                 'status' => UserStatus::ACTIVE,
             ]
@@ -63,6 +66,7 @@ class DatabaseSeeder extends Seeder
                 'name' => 'Anvar Alimov',
                 'password' => Hash::make('Secret123!'),
                 'locale' => PlatformLocale::UZ,
+                'account_type' => AccountType::PARTICIPANT,
                 'platform_role' => PlatformRole::USER,
                 'status' => UserStatus::ACTIVE,
             ]

@@ -37,7 +37,7 @@ class SurveyLogicTest extends TestCase
     {
         parent::setUp();
         $this->owner = User::factory()->create();
-        $this->respondent = User::factory()->create();
+        $this->respondent = User::factory()->participant()->create();
         $organization = (new CreateOrganizationAction)->execute('Logic Org', $this->owner, '123456789');
         $this->survey = Survey::create([
             'organization_id' => $organization->id, 'created_by' => $this->owner->id,
@@ -427,7 +427,7 @@ class SurveyLogicTest extends TestCase
         $this->questions[0]->update(['type' => QuestionType::SHORT_TEXT]);
         $rule['conditions'] = [['question_id' => $this->questions[0]->id, 'operator' => 'contains', 'value' => 'skip']];
         $this->rules([$rule]);
-        $this->respondent = User::factory()->create();
+        $this->respondent = User::factory()->participant()->create();
         $participation = $this->start();
         $this->save($participation, 0, 'please skip')->assertOk()->assertJsonPath('next.id', $this->pages[2]->id);
     }

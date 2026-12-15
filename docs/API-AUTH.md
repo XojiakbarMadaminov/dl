@@ -6,9 +6,13 @@ The current API uses Laravel Sanctum **Bearer tokens**. Registration and login r
 
 Although first-party SPA cookie authentication is recommended by `04-AUTH-AUTHORIZATION-ORGANIZATION.md`, the current login action does not establish a session and the stateful API middleware is not enabled. Calling `/sanctum/csrf-cookie` alone does not log a client in. Do not integrate a cookie-only flow until it is implemented and tested.
 
+## Account types
+
+Each email has one account type. Register, login and profile responses include `user.account_type`. Protected business routes require `business`, and protected respondent routes require `participant`. A mismatch returns HTTP 403 `ACCOUNT_TYPE_MISMATCH`. Organization permissions and platform roles are checked separately. See [frontend examples in Uzbek](FRONTEND-ACCOUNT-TYPES.md).
+
 ## Endpoints
 
-- `POST /api/v1/auth/register`: `name`, `email`, `password`, optional `password_confirmation` (must match when supplied), and optional `locale` (uz/ru/en). Creates only the user; no organization fields belong in the registration form. Emails are trimmed/lowercased before uniqueness validation. Returns HTTP 201 with `user` and `token`.
+- `POST /api/v1/auth/register`: `name`, `email`, `password`, required `account_type` (`business` or `participant`), optional `password_confirmation` (must match when supplied), and optional `locale` (uz/ru/en). Creates only the user; no organization fields belong in the registration form. Emails are trimmed/lowercased before uniqueness validation. Returns HTTP 201 with `user` and `token`.
 - `POST /api/v1/auth/login`: `email`, `password`, optional `device_name` (string, maximum 255 characters; defaults to `web`). Returns HTTP 200.
 - `GET /api/v1/auth/me`: requires Bearer authentication; returns `user` and a top-level `organizations` array containing only the authenticated user's memberships, most recent first. Each entry contains the organization's `id`, `name`, `inn`, and `current_user_role` (`owner`, `manager`, `researcher`, or `viewer`). Users without memberships receive `organizations: []`; platform admins also receive only organizations they belong to. `user.platform_role` remains separate from organization roles.
 - `POST /api/v1/auth/logout`: revokes the current token; returns a success message.
@@ -22,7 +26,7 @@ Content-Type: application/json
 ```
 
 ```json
-{"user":{"id":2,"name":"Owner","email":"owner@example.com","locale":"uz","platform_role":"user","status":"active"},"token":"2|example-token"}
+{"user":{"id":2,"name":"Owner","email":"owner@example.com","locale":"uz","account_type":"business","platform_role":"user","status":"active"},"token":"2|example-token"}
 ```
 
 ```http
@@ -38,6 +42,7 @@ Authorization: Bearer 2|example-token
     "name": "Owner",
     "email": "owner@example.com",
     "locale": "uz",
+    "account_type": "business",
     "platform_role": "user",
     "status": "active",
     "created_at": "2026-10-17T12:00:00.000000Z"
@@ -68,7 +73,7 @@ Content-Type: application/json
 {"name":"Dialog Analytics Group","inn":"123456789"}
 ```
 
-Both fields are required strings, maximum 255 characters. INN is trimmed and must be unique across all organizations; send it as a JSON string to preserve leading zeros. A duplicate or invalid INN returns HTTP 422 `VALIDATION_ERROR` with `error.fields.inn`. Organization creation and owner membership are atomic, and the HTTP 201 response contains `organization` with `id`, `name`, `inn`, `status`, `created_by`, `current_user_role`, and `created_at`. Refresh `/auth/me` or add this organization to the frontend state after creation. Respondents can skip organization onboarding.
+Both fields are required strings, maximum 255 characters. INN is trimmed and must be unique across all organizations; send it as a JSON string to preserve leading zeros. A duplicate or invalid INN returns HTTP 422 `VALIDATION_ERROR` with `error.fields.inn`. Organization creation and owner membership are atomic, and the HTTP 201 response contains `organization` with `id`, `name`, `inn`, `status`, `created_by`, `current_user_role`, and `created_at`. Refresh `/auth/me` or add this organization to the frontend state after creation. Participants cannot create organizations.
 
 `PATCH /api/v1/business/organizations/{organization}` requires owner/manager permission, `name` (required string), and optionally `inn` (a non-empty unique string). Keeping the organization's own INN is allowed; sending null to clear it is rejected. Older organizations may have `inn: null` after the migration and can be completed through this endpoint.
 

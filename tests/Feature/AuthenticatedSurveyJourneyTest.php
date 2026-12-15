@@ -20,25 +20,27 @@ class AuthenticatedSurveyJourneyTest extends TestCase
         return $this->json($method, $url, $data, $token === null ? [] : ['Authorization' => "Bearer {$token}"]);
     }
 
-    private function registerAndLogin(string $email): string
+    private function registerAndLogin(string $email, string $accountType): string
     {
         $registration = $this->api('POST', '/api/v1/auth/register', [
+            'account_type' => $accountType,
             'name' => 'API User', 'email' => $email, 'password' => 'SecurePass123!',
             'password_confirmation' => 'SecurePass123!', 'locale' => 'en',
-        ])->assertCreated()->assertJsonMissingPath('user.password');
+        ])->assertCreated()->assertJsonPath('user.account_type', $accountType)->assertJsonMissingPath('user.password');
         $token = $registration->json('token');
-        $this->api('GET', '/api/v1/auth/me', token: $token)->assertOk()->assertJsonPath('user.email', $email);
+        $this->api('GET', '/api/v1/auth/me', token: $token)->assertOk()->assertJsonPath('user.email', $email)
+            ->assertJsonPath('user.account_type', $accountType);
         $this->api('POST', '/api/v1/auth/logout', token: $token)->assertOk();
         $this->api('GET', '/api/v1/auth/me', token: $token)->assertUnauthorized();
 
         return $this->api('POST', '/api/v1/auth/login', [
             'email' => strtoupper($email), 'password' => 'SecurePass123!', 'device_name' => 'Acceptance test',
-        ])->assertOk()->json('token');
+        ])->assertOk()->assertJsonPath('user.account_type', $accountType)->json('token');
     }
 
     public function test_real_tokens_cover_builder_logic_preview_moderation_and_respondent_paths(): void
     {
-        $businessToken = $this->registerAndLogin('owner@example.com');
+        $businessToken = $this->registerAndLogin('owner@example.com', 'business');
         $this->api('GET', '/api/v1/auth/me', token: $businessToken)
             ->assertOk()->assertJsonPath('organizations', []);
         $organizationId = $this->api('POST', '/api/v1/business/organizations', [
@@ -111,8 +113,12 @@ class AuthenticatedSurveyJourneyTest extends TestCase
             ->assertUnprocessable()->assertJsonPath('error.code', 'SURVEY_NOT_EDITABLE');
         $this->api('POST', "/api/v1/respondent/surveys/{$surveyId}/participate")->assertUnauthorized();
 
+        $this->api('POST', "/api/v1/respondent/surveys/{$surveyId}/participate", token: $businessToken)
+            ->assertForbidden()->assertJsonPath('error.code', 'ACCOUNT_TYPE_MISMATCH');
+        $this->assertDatabaseCount('participations', 0);
+
         foreach (['changed_branch', 'full', 'early'] as $scenario) {
-            $token = $this->registerAndLogin("{$scenario}@example.com");
+            $token = $this->registerAndLogin("{$scenario}@example.com", 'participant');
             $start = $this->api('POST', "/api/v1/respondent/surveys/{$surveyId}/participate", ['locale' => 'en'], $token)
                 ->assertCreated()->assertJsonPath('survey.title', 'EN Survey');
             $participationId = $start->json('participation_id');

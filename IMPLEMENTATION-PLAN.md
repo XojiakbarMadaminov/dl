@@ -18,6 +18,7 @@ Agents should mark `[x]` only after the implementation and relevant tests are co
 ## Phase 1 — Identity and organization
 
 - [x] Implement user registration with email/password.
+- [x] Require business or participant at registration, migrate existing accounts, return the stored type in auth responses, enforce API access by type and document the frontend changes with regression tests.
 - [x] Implement login/logout/me.
 - [x] Include the current user's organizations and membership roles in `/auth/me`, with an empty list for users without memberships and organization-isolation tests.
 - [ ] Implement password reset if included by current product task. No reset endpoints/actions exist yet.

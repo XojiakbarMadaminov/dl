@@ -61,7 +61,7 @@ class ResultsModuleTest extends TestCase
     private function participation(array $attributes = []): Participation
     {
         return Participation::create([
-            'survey_id' => $this->survey->id, 'user_id' => User::factory()->create()->id,
+            'survey_id' => $this->survey->id, 'user_id' => User::factory()->participant()->create()->id,
             'locale' => 'uz', 'status' => 'completed', 'started_at' => '2026-10-01 19:00:00',
             'completed_at' => '2026-10-01 19:04:26', 'last_activity_at' => '2026-10-01 19:04:26', ...$attributes,
         ]);
@@ -241,7 +241,7 @@ class ResultsModuleTest extends TestCase
 
     public function test_display_acknowledgement_is_owned_idempotent_and_not_assumed_from_delivery(): void
     {
-        $respondent = User::factory()->create();
+        $respondent = User::factory()->participant()->create();
         $participation = app(StartOrResumeParticipationAction::class)->execute($this->survey, $respondent, null, 'Mozilla/5.0 iPhone Mobile');
         $this->assertSame('mobile', $participation->device_type);
         $this->assertSame('unknown', $participation->questionStates()->first()->state->value);
@@ -364,7 +364,7 @@ class ResultsModuleTest extends TestCase
             'survey_id' => $this->survey->id, 'action' => 'complete', 'source_page_id' => $this->page->id,
             'priority' => 1, 'match' => 'all', 'conditions' => [['question_id' => $this->question->id, 'operator' => 'equals', 'value' => $this->no->id]],
         ]);
-        $user = User::factory()->create();
+        $user = User::factory()->participant()->create();
         $participation = app(StartOrResumeParticipationAction::class)->execute($this->survey, $user);
         app(SavePageAnswersAction::class)->execute($participation, $this->page, [$this->question->id => $this->yes->id]);
         $this->actingAs($user)->postJson('/api/v1/respondent/participations/'.$participation->id.'/pages/'.$secondPage->id.'/display', ['question_ids' => [$second->id]])->assertOk();
@@ -386,7 +386,7 @@ class ResultsModuleTest extends TestCase
         $conditional = SurveyQuestion::create(['page_id' => $thirdPage->id, 'position' => 1, 'type' => QuestionType::SHORT_TEXT, 'title' => ['uz' => 'Shartli']]);
         SurveyQuestion::create(['page_id' => $thirdPage->id, 'position' => 2, 'type' => QuestionType::SHORT_TEXT, 'title' => ['uz' => 'Doimiy']]);
         SurveyLogicRule::create(['survey_id' => $this->survey->id, 'action' => 'show_question', 'target_question_id' => $conditional->id, 'priority' => 1, 'match' => 'all', 'conditions' => [['question_id' => $this->question->id, 'operator' => 'equals', 'value' => $this->yes->id]]]);
-        $user = User::factory()->create();
+        $user = User::factory()->participant()->create();
         $participation = app(StartOrResumeParticipationAction::class)->execute($this->survey, $user);
         app(SavePageAnswersAction::class)->execute($participation, $this->page, [$this->question->id => $this->yes->id]);
         app(SavePageAnswersAction::class)->execute($participation, $secondPage, []);

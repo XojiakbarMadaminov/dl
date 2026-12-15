@@ -383,6 +383,7 @@ Platform moderation queue for reviewing submitted business surveys, approving or
 <li><strong>Base URL</strong>: <code>/api/v1</code></li>
 <li><strong>Error Envelope</strong>: All error responses return HTTP 4xx/5xx with the standard envelope: <code>{"error": {"code": "ERROR_CODE", "message": "Human readable message", "fields": {...}}}</code>.</li>
 <li><strong>Multilingual Fields</strong>: Multi-locale fields (<code>title</code>, <code>description</code>, etc.) accept JSON objects keyed by ISO language codes (<code>uz</code>, <code>ru</code>, <code>en</code>).</li>
+<li><strong>Account type</strong>: Register with <code>account_type</code> set to <code>business</code> or <code>participant</code>. Register, login and profile return <code>user.account_type</code>. Business endpoints require <code>business</code> and respondent endpoints require <code>participant</code>. A mismatch returns HTTP 403 <code>ACCOUNT_TYPE_MISMATCH</code>.</li>
 <li><strong>Respondent Flow</strong>: Progression through survey pages is fully directed by the backend <code>SurveyFlow</code> response contract.</li>
 </ul>
 
@@ -400,7 +401,7 @@ Platform moderation queue for reviewing submitted business surveys, approving or
 <p>
 </p>
 
-<p>Create only a user account with email and password. To create an organization, use the authenticated POST /api/v1/business/organizations endpoint with name and inn after registration.</p>
+<p>Choose account_type (business or participant) when registering. Only business accounts can create an organization, using POST /api/v1/business/organizations with name and inn after registration.</p>
 
 <span id="example-requests-POSTapi-v1-auth-register">
 <blockquote>Example request:</blockquote>
@@ -416,6 +417,7 @@ Platform moderation queue for reviewing submitted business surveys, approving or
     \"email\": \"owner@dialog.uz\",
     \"password\": \"Secret123!\",
     \"password_confirmation\": \"Secret123!\",
+    \"account_type\": \"business\",
     \"locale\": \"uz\"
 }"
 </code></pre></div>
@@ -436,6 +438,7 @@ let body = {
     "email": "owner@dialog.uz",
     "password": "Secret123!",
     "password_confirmation": "Secret123!",
+    "account_type": "business",
     "locale": "uz"
 };
 
@@ -459,6 +462,7 @@ fetch(url, {
         &quot;name&quot;: &quot;Dilshod Karimov&quot;,
         &quot;email&quot;: &quot;owner@dialog.uz&quot;,
         &quot;locale&quot;: &quot;uz&quot;,
+        &quot;account_type&quot;: &quot;business&quot;,
         &quot;platform_role&quot;: &quot;user&quot;,
         &quot;status&quot;: &quot;active&quot;,
         &quot;created_at&quot;: &quot;2026-10-17T12:00:00.000000Z&quot;
@@ -605,6 +609,20 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <p>Optional password confirmation; must match the password when supplied. The value and <code>password</code> must match. Example: <code>Secret123!</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>account_type</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="account_type"                data-endpoint="POSTapi-v1-auth-register"
+               value="business"
+               data-component="body">
+    <br>
+<p>Choose business for researchers or participant for survey respondents. Example: <code>business</code></p>
+Must be one of:
+<ul style="list-style-type: square;"><li><code>business</code></li> <li><code>participant</code></li></ul>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>locale</code></b>&nbsp;&nbsp;
 <small>string</small>&nbsp;
 <i>optional</i> &nbsp;
@@ -680,6 +698,7 @@ fetch(url, {
         &quot;name&quot;: &quot;Dilshod Karimov&quot;,
         &quot;email&quot;: &quot;owner@dialog.uz&quot;,
         &quot;locale&quot;: &quot;uz&quot;,
+        &quot;account_type&quot;: &quot;business&quot;,
         &quot;platform_role&quot;: &quot;user&quot;,
         &quot;status&quot;: &quot;active&quot;,
         &quot;created_at&quot;: &quot;2026-10-17T12:00:00.000000Z&quot;
@@ -830,7 +849,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <small class="badge badge-darkred">requires authentication</small>
 </p>
 
-<p>Retrieve the currently authenticated user's profile, platform role, and organizations with their membership roles. Organizations are ordered by most recent membership first; users without memberships receive an empty array.</p>
+<p>Retrieve the currently authenticated user's profile, account type, platform role, and organizations with their membership roles. Organizations are ordered by most recent membership first; users without memberships receive an empty array.</p>
 
 <span id="example-requests-GETapi-v1-auth-me">
 <blockquote>Example request:</blockquote>
@@ -875,6 +894,7 @@ fetch(url, {
         &quot;name&quot;: &quot;Dilshod Karimov&quot;,
         &quot;email&quot;: &quot;owner@dialog.uz&quot;,
         &quot;locale&quot;: &quot;uz&quot;,
+        &quot;account_type&quot;: &quot;business&quot;,
         &quot;platform_role&quot;: &quot;user&quot;,
         &quot;status&quot;: &quot;active&quot;,
         &quot;created_at&quot;: &quot;2026-10-17T12:00:00.000000Z&quot;

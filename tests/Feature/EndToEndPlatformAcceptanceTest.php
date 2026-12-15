@@ -18,6 +18,7 @@ class EndToEndPlatformAcceptanceTest extends TestCase
         // 1. Identity & Organization: Register business user & create org
         // ---------------------------------------------------------
         $businessRegister = $this->postJson('/api/v1/auth/register', [
+            'account_type' => 'business',
             'name' => 'Dilshod Biznes',
             'email' => 'dilshod@company.uz',
             'password' => 'SecurePass123!',
@@ -134,8 +135,8 @@ class EndToEndPlatformAcceptanceTest extends TestCase
         // ---------------------------------------------------------
         // 5. Respondent Participation: 2 respondents submit answers
         // ---------------------------------------------------------
-        $respondent1 = User::factory()->create();
-        $respondent2 = User::factory()->create();
+        $respondent1 = User::factory()->participant()->create();
+        $respondent2 = User::factory()->participant()->create();
 
         // Respondent 1 (Uzbek: Metro, rating 5)
         Sanctum::actingAs($respondent1);
