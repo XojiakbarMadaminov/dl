@@ -75,6 +75,9 @@ Agents should mark `[x]` only after the implementation and relevant tests are co
 
 ## Phase 5 — Respondent participation
 
+- [x] List active surveys, filter by the authenticated respondent's own participation status before pagination, and show localized survey details with read-only access tests.
+- [x] Search the displayed respondent survey title by case-insensitive substring and preserve search and status in pagination links.
+- [x] Support respondent cards and filters for difficulty, estimated minutes and advertised UZS amount, organization name, question type badge and available slots. Reserve a slot once per non-test start. The displayed amount does not trigger payment or wallet operations.
 - [x] Create `participations`.
 - [x] Add unique `(survey_id, user_id)` constraint.
 - [x] Store participation locale.

@@ -51,6 +51,8 @@ class RespondentParticipationController extends Controller
     /**
      * Start or Resume Participation
      *
+     * A new start reserves one slot. A full survey returns 422 SURVEY_FULL for new respondents. Existing sessions can still resume.
+     *
      * Starts participation in an ACTIVE survey or resumes an in-progress session. Guarantees exactly one participation per user per survey (`UNIQUE(survey_id, user_id)`). In-progress responses share current_step, next, next_step and can_complete with preview. Render current_step; read navigation is provisional until page submission.
      *
      * @authenticated

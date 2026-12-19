@@ -54,6 +54,10 @@ class SurveyController extends Controller
      *       "welcome_message": null,
      *       "thank_you_message": null,
      *       "internal_note": "Q4 Survey",
+     *       "difficulty": "easy",
+     *       "duration_minutes": 10,
+     *       "participant_limit": 100,
+     *       "reward_uzs": 45000,
      *       "published_at": null,
      *       "closed_at": null,
      *       "archived_at": null,
@@ -112,6 +116,10 @@ class SurveyController extends Controller
      *     "welcome_message": null,
      *     "thank_you_message": null,
      *     "internal_note": "Q4 Survey",
+     *     "difficulty": "easy",
+     *     "duration_minutes": 10,
+     *     "participant_limit": 100,
+     *     "reward_uzs": 45000,
      *     "published_at": null,
      *     "closed_at": null,
      *     "archived_at": null,
@@ -168,6 +176,10 @@ class SurveyController extends Controller
      *       "ru": "Опрос удовлетворенности клиентов",
      *       "en": "Customer Satisfaction Survey"
      *     },
+     *     "difficulty": "easy",
+     *     "duration_minutes": 10,
+     *     "participant_limit": 100,
+     *     "reward_uzs": 45000,
      *     "pages": [
      *       {
      *         "id": 1,
@@ -219,6 +231,10 @@ class SurveyController extends Controller
      *     "status": "draft",
      *     "default_locale": "uz",
      *     "locales": ["uz", "ru", "en"],
+     *     "difficulty": "easy",
+     *     "duration_minutes": 10,
+     *     "participant_limit": 100,
+     *     "reward_uzs": 45000,
      *     "title": {"uz": "Mijozlar qoniqishi so‘rovi (Yangilangan)"}
      *   }
      * }

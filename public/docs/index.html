@@ -300,7 +300,13 @@ Manage choice options for single_choice and multiple_choice questions.</a>
                     <a href="#respondent">Respondent</a>
                 </li>
                                     <ul id="tocify-subheader-respondent" class="tocify-subheader">
-                                                    <li class="tocify-item level-2" data-unique="respondent-POSTapi-v1-respondent-participations--participation_id--pages--page_id--display">
+                                                    <li class="tocify-item level-2" data-unique="respondent-GETapi-v1-respondent-surveys">
+                                <a href="#respondent-GETapi-v1-respondent-surveys">List Active Surveys</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="respondent-GETapi-v1-respondent-surveys--survey-">
+                                <a href="#respondent-GETapi-v1-respondent-surveys--survey-">Get Active Survey</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="respondent-POSTapi-v1-respondent-participations--participation_id--pages--page_id--display">
                                 <a href="#respondent-POSTapi-v1-respondent-participations--participation_id--pages--page_id--display">Acknowledge Displayed Questions</a>
                             </li>
                                                                                 <li class="tocify-item level-2" data-unique="respondent-POSTapi-v1-respondent-surveys--survey_id--participate">
@@ -365,7 +371,7 @@ Platform moderation queue for reviewing submitted business surveys, approving or
     </ul>
 
     <ul class="toc-footer" id="last-updated">
-        <li>Last updated: November 30, 2026</li>
+        <li>Last updated: December 19, 2026</li>
     </ul>
 </div>
 
@@ -12551,6 +12557,10 @@ fetch(url, {
             &quot;welcome_message&quot;: null,
             &quot;thank_you_message&quot;: null,
             &quot;internal_note&quot;: &quot;Q4 Survey&quot;,
+            &quot;difficulty&quot;: &quot;easy&quot;,
+            &quot;duration_minutes&quot;: 10,
+            &quot;participant_limit&quot;: 100,
+            &quot;reward_uzs&quot;: 45000,
             &quot;published_at&quot;: null,
             &quot;closed_at&quot;: null,
             &quot;archived_at&quot;: null,
@@ -12732,7 +12742,11 @@ You can check the Dev Tools console for debugging information.</code></pre>
     \"thank_you_message\": [
         \"architecto\"
     ],
-    \"internal_note\": \"Q4 2026 Customer Satisfaction Track\"
+    \"internal_note\": \"Q4 2026 Customer Satisfaction Track\",
+    \"difficulty\": \"easy\",
+    \"duration_minutes\": 10,
+    \"participant_limit\": 100,
+    \"reward_uzs\": 45000
 }"
 </code></pre></div>
 
@@ -12765,7 +12779,11 @@ let body = {
     "thank_you_message": [
         "architecto"
     ],
-    "internal_note": "Q4 2026 Customer Satisfaction Track"
+    "internal_note": "Q4 2026 Customer Satisfaction Track",
+    "difficulty": "easy",
+    "duration_minutes": 10,
+    "participant_limit": 100,
+    "reward_uzs": 45000
 };
 
 fetch(url, {
@@ -12802,6 +12820,10 @@ fetch(url, {
         &quot;welcome_message&quot;: null,
         &quot;thank_you_message&quot;: null,
         &quot;internal_note&quot;: &quot;Q4 Survey&quot;,
+        &quot;difficulty&quot;: &quot;easy&quot;,
+        &quot;duration_minutes&quot;: 10,
+        &quot;participant_limit&quot;: 100,
+        &quot;reward_uzs&quot;: 45000,
         &quot;published_at&quot;: null,
         &quot;closed_at&quot;: null,
         &quot;archived_at&quot;: null,
@@ -13034,6 +13056,56 @@ Must be one of:
     <br>
 <p>Internal note for researchers (not visible to respondents). Must not be greater than 5000 characters. Example: <code>Q4 2026 Customer Satisfaction Track</code></p>
         </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>difficulty</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="difficulty"                data-endpoint="POSTapi-v1-business-organizations--organization_id--surveys"
+               value="easy"
+               data-component="body">
+    <br>
+<p>Survey difficulty for respondents. Example: <code>easy</code></p>
+Must be one of:
+<ul style="list-style-type: square;"><li><code>easy</code></li> <li><code>medium</code></li> <li><code>hard</code></li></ul>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>duration_minutes</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="duration_minutes"                data-endpoint="POSTapi-v1-business-organizations--organization_id--surveys"
+               value="10"
+               data-component="body">
+    <br>
+<p>Estimated completion time in minutes. Must be at least 1. Must not be greater than 2147483647. Example: <code>10</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>participant_limit</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="participant_limit"                data-endpoint="POSTapi-v1-business-organizations--organization_id--surveys"
+               value="100"
+               data-component="body">
+    <br>
+<p>Maximum number of non-test participants. Null means unlimited. Must be at least 1. Must not be greater than 2147483647. Example: <code>100</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>reward_uzs</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="reward_uzs"                data-endpoint="POSTapi-v1-business-organizations--organization_id--surveys"
+               value="45000"
+               data-component="body">
+    <br>
+<p>Advertised amount in whole UZS for display only. No payout is issued. Must be at least 0. Example: <code>45000</code></p>
+        </div>
         </form>
 
                     <h2 id="business-GETapi-v1-business-organizations--organization_id--surveys--survey_id-">Get Survey Details</h2>
@@ -13097,6 +13169,10 @@ fetch(url, {
             &quot;ru&quot;: &quot;Опрос удовлетворенности клиентов&quot;,
             &quot;en&quot;: &quot;Customer Satisfaction Survey&quot;
         },
+        &quot;difficulty&quot;: &quot;easy&quot;,
+        &quot;duration_minutes&quot;: 10,
+        &quot;participant_limit&quot;: 100,
+        &quot;reward_uzs&quot;: 45000,
         &quot;pages&quot;: [
             {
                 &quot;id&quot;: 1,
@@ -13305,7 +13381,11 @@ You can check the Dev Tools console for debugging information.</code></pre>
     \"thank_you_message\": [
         \"architecto\"
     ],
-    \"internal_note\": \"Reviewed with stakeholders.\"
+    \"internal_note\": \"Reviewed with stakeholders.\",
+    \"difficulty\": \"easy\",
+    \"duration_minutes\": 10,
+    \"participant_limit\": 100,
+    \"reward_uzs\": 45000
 }"
 </code></pre></div>
 
@@ -13338,7 +13418,11 @@ let body = {
     "thank_you_message": [
         "architecto"
     ],
-    "internal_note": "Reviewed with stakeholders."
+    "internal_note": "Reviewed with stakeholders.",
+    "difficulty": "easy",
+    "duration_minutes": 10,
+    "participant_limit": 100,
+    "reward_uzs": 45000
 };
 
 fetch(url, {
@@ -13366,6 +13450,10 @@ fetch(url, {
             &quot;ru&quot;,
             &quot;en&quot;
         ],
+        &quot;difficulty&quot;: &quot;easy&quot;,
+        &quot;duration_minutes&quot;: 10,
+        &quot;participant_limit&quot;: 100,
+        &quot;reward_uzs&quot;: 45000,
         &quot;title&quot;: {
             &quot;uz&quot;: &quot;Mijozlar qoniqishi so&lsquo;rovi (Yangilangan)&quot;
         }
@@ -13616,6 +13704,56 @@ Must be one of:
                data-component="body">
     <br>
 <p>Internal note for researchers. Must not be greater than 5000 characters. Example: <code>Reviewed with stakeholders.</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>difficulty</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="difficulty"                data-endpoint="PATCHapi-v1-business-organizations--organization_id--surveys--survey_id-"
+               value="easy"
+               data-component="body">
+    <br>
+<p>Survey difficulty for respondents. Example: <code>easy</code></p>
+Must be one of:
+<ul style="list-style-type: square;"><li><code>easy</code></li> <li><code>medium</code></li> <li><code>hard</code></li></ul>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>duration_minutes</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="duration_minutes"                data-endpoint="PATCHapi-v1-business-organizations--organization_id--surveys--survey_id-"
+               value="10"
+               data-component="body">
+    <br>
+<p>Estimated completion time in minutes. Must be at least 1. Must not be greater than 2147483647. Example: <code>10</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>participant_limit</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="participant_limit"                data-endpoint="PATCHapi-v1-business-organizations--organization_id--surveys--survey_id-"
+               value="100"
+               data-component="body">
+    <br>
+<p>Maximum number of non-test participants. Null means unlimited. Must be at least 1. Must not be greater than 2147483647. Example: <code>100</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>reward_uzs</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="reward_uzs"                data-endpoint="PATCHapi-v1-business-organizations--organization_id--surveys--survey_id-"
+               value="45000"
+               data-component="body">
+    <br>
+<p>Advertised amount in whole UZS for display only. No payout is issued. Must be at least 0. Example: <code>45000</code></p>
         </div>
         </form>
 
@@ -19300,9 +19438,503 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
                 <h1 id="respondent">Respondent</h1>
 
-    <p>Core respondent participation flow: starting or resuming surveys, saving page answers, and completing surveys.</p>
+    <p>Browse active surveys, start or resume participation, save answers and complete surveys.</p>
 
-                                <h2 id="respondent-POSTapi-v1-respondent-participations--participation_id--pages--page_id--display">Acknowledge Displayed Questions</h2>
+                                <h2 id="respondent-GETapi-v1-respondent-surveys">List Active Surveys</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+<p>Newest publications first. Each item includes only the caller's participation state (not_started, in_progress or completed).
+Browsing never starts a participation.</p>
+
+<span id="example-requests-GETapi-v1-respondent-surveys">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "http://dl.test/api/v1/respondent/surveys?lang=ru&amp;search=%D0%9E%D1%82%D0%B7%D1%8B%D0%B2&amp;difficulty=easy&amp;duration=5_to_15&amp;min_reward=30000&amp;participation_status=not_started&amp;page=1&amp;per_page=20" \
+    --header "Authorization: Bearer {YOUR_AUTH_TOKEN}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://dl.test/api/v1/respondent/surveys"
+);
+
+const params = {
+    "lang": "ru",
+    "search": "Отзыв",
+    "difficulty": "easy",
+    "duration": "5_to_15",
+    "min_reward": "30000",
+    "participation_status": "not_started",
+    "page": "1",
+    "per_page": "20",
+};
+Object.keys(params)
+    .forEach(key =&gt; url.searchParams.append(key, params[key]));
+
+const headers = {
+    "Authorization": "Bearer {YOUR_AUTH_TOKEN}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-v1-respondent-surveys">
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;data&quot;: [
+        {
+            &quot;id&quot;: 1,
+            &quot;title&quot;: &quot;Отзывы&quot;,
+            &quot;description&quot;: &quot;Оцените сервис&quot;,
+            &quot;organization_name&quot;: &quot;Example Market&quot;,
+            &quot;survey_type&quot;: &quot;multiple_choice&quot;,
+            &quot;difficulty&quot;: &quot;easy&quot;,
+            &quot;duration_minutes&quot;: 10,
+            &quot;reward_uzs&quot;: 45000,
+            &quot;remaining_slots&quot;: 87,
+            &quot;can_start&quot;: true,
+            &quot;welcome_message&quot;: &quot;Добро пожаловать&quot;,
+            &quot;locales&quot;: [
+                &quot;uz&quot;,
+                &quot;ru&quot;
+            ],
+            &quot;default_locale&quot;: &quot;uz&quot;,
+            &quot;locale&quot;: &quot;ru&quot;,
+            &quot;published_at&quot;: &quot;2026-10-19T10:00:00+00:00&quot;,
+            &quot;participation_id&quot;: null,
+            &quot;participation_status&quot;: &quot;not_started&quot;
+        }
+    ],
+    &quot;links&quot;: {
+        &quot;first&quot;: &quot;?page=1&quot;,
+        &quot;last&quot;: &quot;?page=1&quot;,
+        &quot;prev&quot;: null,
+        &quot;next&quot;: null
+    },
+    &quot;meta&quot;: {
+        &quot;current_page&quot;: 1,
+        &quot;from&quot;: 1,
+        &quot;last_page&quot;: 1,
+        &quot;per_page&quot;: 20,
+        &quot;to&quot;: 1,
+        &quot;total&quot;: 1
+    }
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-v1-respondent-surveys" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-v1-respondent-surveys"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-v1-respondent-surveys"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-v1-respondent-surveys" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-v1-respondent-surveys">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-v1-respondent-surveys" data-method="GET"
+      data-path="api/v1/respondent/surveys"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-v1-respondent-surveys', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-v1-respondent-surveys"
+                    onclick="tryItOut('GETapi-v1-respondent-surveys');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-v1-respondent-surveys"
+                    onclick="cancelTryOut('GETapi-v1-respondent-surveys');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-v1-respondent-surveys"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/v1/respondent/surveys</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-v1-respondent-surveys"
+               value="Bearer {YOUR_AUTH_TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {YOUR_AUTH_TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-v1-respondent-surveys"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-v1-respondent-surveys"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                            <h4 class="fancy-heading-panel"><b>Query Parameters</b></h4>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>lang</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="lang"                data-endpoint="GETapi-v1-respondent-surveys"
+               value="ru"
+               data-component="query">
+    <br>
+<p>Preferred language. Existing participations keep their locale. Unavailable languages fall back to the survey default. Example: <code>ru</code></p>
+Must be one of:
+<ul style="list-style-type: square;"><li><code>uz</code></li> <li><code>ru</code></li> <li><code>en</code></li></ul>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>search</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="search"                data-endpoint="GETapi-v1-respondent-surveys"
+               value="Отзыв"
+               data-component="query">
+    <br>
+<p>Find a literal part of the displayed survey title, ignoring case. Must not be greater than 100 characters. Example: <code>Отзыв</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>difficulty</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="difficulty"                data-endpoint="GETapi-v1-respondent-surveys"
+               value="easy"
+               data-component="query">
+    <br>
+<p>Filter by difficulty. Example: <code>easy</code></p>
+Must be one of:
+<ul style="list-style-type: square;"><li><code>easy</code></li> <li><code>medium</code></li> <li><code>hard</code></li></ul>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>duration</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="duration"                data-endpoint="GETapi-v1-respondent-surveys"
+               value="5_to_15"
+               data-component="query">
+    <br>
+<p>Estimated minutes. The middle range includes both 5 and 15. Example: <code>5_to_15</code></p>
+Must be one of:
+<ul style="list-style-type: square;"><li><code>under_5</code></li> <li><code>5_to_15</code></li> <li><code>over_15</code></li></ul>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>min_reward</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="min_reward"                data-endpoint="GETapi-v1-respondent-surveys"
+               value="30000"
+               data-component="query">
+    <br>
+<p>Minimum advertised amount in whole UZS (inclusive). Zero disables the filter. Must be at least 0. Example: <code>30000</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>participation_status</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="participation_status"                data-endpoint="GETapi-v1-respondent-surveys"
+               value="not_started"
+               data-component="query">
+    <br>
+<p>Filter by your participation status. Omit to see all active surveys. Example: <code>not_started</code></p>
+Must be one of:
+<ul style="list-style-type: square;"><li><code>not_started</code></li> <li><code>in_progress</code></li> <li><code>completed</code></li></ul>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>page</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="page"                data-endpoint="GETapi-v1-respondent-surveys"
+               value="1"
+               data-component="query">
+    <br>
+<p>Page number. Must be at least 1. Example: <code>1</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>per_page</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="per_page"                data-endpoint="GETapi-v1-respondent-surveys"
+               value="20"
+               data-component="query">
+    <br>
+<p>Items per page. Defaults to 20. Must be between 1 and 100. Example: <code>20</code></p>
+            </div>
+                </form>
+
+                    <h2 id="respondent-GETapi-v1-respondent-surveys--survey-">Get Active Survey</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+<p>Read localized survey information and the caller's participation state without starting or resuming a session.</p>
+
+<span id="example-requests-GETapi-v1-respondent-surveys--survey-">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "http://dl.test/api/v1/respondent/surveys/1?lang=ru" \
+    --header "Authorization: Bearer {YOUR_AUTH_TOKEN}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://dl.test/api/v1/respondent/surveys/1"
+);
+
+const params = {
+    "lang": "ru",
+};
+Object.keys(params)
+    .forEach(key =&gt; url.searchParams.append(key, params[key]));
+
+const headers = {
+    "Authorization": "Bearer {YOUR_AUTH_TOKEN}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-v1-respondent-surveys--survey-">
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;data&quot;: {
+        &quot;id&quot;: 1,
+        &quot;title&quot;: &quot;Отзывы&quot;,
+        &quot;description&quot;: &quot;Оцените сервис&quot;,
+        &quot;organization_name&quot;: &quot;Example Market&quot;,
+        &quot;survey_type&quot;: &quot;multiple_choice&quot;,
+        &quot;difficulty&quot;: &quot;easy&quot;,
+        &quot;duration_minutes&quot;: 10,
+        &quot;reward_uzs&quot;: 45000,
+        &quot;remaining_slots&quot;: 86,
+        &quot;can_start&quot;: false,
+        &quot;welcome_message&quot;: &quot;Добро пожаловать&quot;,
+        &quot;locales&quot;: [
+            &quot;uz&quot;,
+            &quot;ru&quot;
+        ],
+        &quot;default_locale&quot;: &quot;uz&quot;,
+        &quot;locale&quot;: &quot;ru&quot;,
+        &quot;published_at&quot;: &quot;2026-10-19T10:00:00+00:00&quot;,
+        &quot;participation_id&quot;: 14,
+        &quot;participation_status&quot;: &quot;in_progress&quot;
+    }
+}</code>
+ </pre>
+            <blockquote>
+            <p>Example response (404):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;error&quot;: {
+        &quot;code&quot;: &quot;NOT_FOUND&quot;,
+        &quot;message&quot;: &quot;Resource not found.&quot;,
+        &quot;fields&quot;: {}
+    }
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-v1-respondent-surveys--survey-" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-v1-respondent-surveys--survey-"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-v1-respondent-surveys--survey-"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-v1-respondent-surveys--survey-" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-v1-respondent-surveys--survey-">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-v1-respondent-surveys--survey-" data-method="GET"
+      data-path="api/v1/respondent/surveys/{survey}"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-v1-respondent-surveys--survey-', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-v1-respondent-surveys--survey-"
+                    onclick="tryItOut('GETapi-v1-respondent-surveys--survey-');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-v1-respondent-surveys--survey-"
+                    onclick="cancelTryOut('GETapi-v1-respondent-surveys--survey-');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-v1-respondent-surveys--survey-"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/v1/respondent/surveys/{survey}</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-v1-respondent-surveys--survey-"
+               value="Bearer {YOUR_AUTH_TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {YOUR_AUTH_TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-v1-respondent-surveys--survey-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-v1-respondent-surveys--survey-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>survey</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="survey"                data-endpoint="GETapi-v1-respondent-surveys--survey-"
+               value="1"
+               data-component="url">
+    <br>
+<p>Active survey ID. Example: <code>1</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>Query Parameters</b></h4>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>lang</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="lang"                data-endpoint="GETapi-v1-respondent-surveys--survey-"
+               value="ru"
+               data-component="query">
+    <br>
+<p>Preferred language. Existing participations keep their locale. Unavailable languages fall back to the survey default. Example: <code>ru</code></p>
+Must be one of:
+<ul style="list-style-type: square;"><li><code>uz</code></li> <li><code>ru</code></li> <li><code>en</code></li></ul>
+            </div>
+                </form>
+
+                    <h2 id="respondent-POSTapi-v1-respondent-participations--participation_id--pages--page_id--display">Acknowledge Displayed Questions</h2>
 
 <p>
 <small class="badge badge-darkred">requires authentication</small>
@@ -19497,6 +20129,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <small class="badge badge-darkred">requires authentication</small>
 </p>
 
+<p>A new start reserves one slot. A full survey returns 422 SURVEY_FULL for new respondents. Existing sessions can still resume.</p>
 <p>Starts participation in an ACTIVE survey or resumes an in-progress session. Guarantees exactly one participation per user per survey (<code>UNIQUE(survey_id, user_id)</code>). In-progress responses share current_step, next, next_step and can_complete with preview. Render current_step; read navigation is provisional until page submission.</p>
 
 <span id="example-requests-POSTapi-v1-respondent-surveys--survey_id--participate">

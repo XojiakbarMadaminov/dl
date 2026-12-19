@@ -73,7 +73,8 @@ Quyidagi qisqa yo‘llarning oldiga `/api/v1` qo‘shiladi.
 | 11 | `POST /admin/moderation/surveys/{survey}/approve` | Alohida admin tokeni bilan tasdiqlash. |
 | 12 | `POST .../surveys/{survey}/publish` | Business tokeni bilan `active` qilish. |
 | 13 | `POST /auth/register` yoki `/auth/login` | Alohida participant akkaunti bilan kirish. Registerda `account_type=participant` yuboriladi. |
-| 14 | `POST /respondent/surveys/{survey}/participate` | Participation yaratish/davom ettirish. |
+| 14a | `GET /respondent/surveys` va `GET /respondent/surveys/{survey}` | Faol so‘rovnomani va uning tilini tanlash. |
+| 14b | `POST /respondent/surveys/{survey}/participate` | Participation yaratish/davom ettirish. |
 | 15 | `PUT /respondent/participations/{participation}/pages/{page}` | Sahifa javoblarini saqlash; backend qaytargan keyingi sahifani ochish. |
 | 16 | `POST /respondent/participations/{participation}/complete` | `can_complete=true`dan keyin yakunlash. |
 | 17 | `GET .../surveys/{survey}/results/summary` | Business natijalarni ko‘rishi. |
@@ -370,6 +371,10 @@ PATCHdagi map **to‘liq almashtiriladi**, locale’lar avtomatik merge qilinmay
 | `title` | Required map; har selected tilda bo‘sh bo‘lmagan string. |
 | `description`, `welcome_message`, `thank_you_message` | Optional translation map/null. |
 | `internal_note` | Optional oddiy string max 5000/null; respondentga berilmaydi. |
+| `difficulty` | Ixtiyoriy. `easy`, `medium`, `hard` yoki `null`. |
+| `duration_minutes` | Taxminiy davomiylik, butun daqiqalarda. Kamida 1 yoki `null`. |
+| `participant_limit` | Ishtirokchilar soni uchun musbat butun chegara. `null` bo‘lsa cheklanmagan. |
+| `reward_uzs` | Kartada ko‘rsatiladigan summa, butun so‘mda. 0 va undan yuqori yoki `null`. Avtomatik to‘lov yo‘q. |
 
 ```json
 {
@@ -921,7 +926,45 @@ Close closed_at, archive archived_atni yozadi. Noto‘g‘ri o‘tish — `422 I
 <a id="respondent"></a>
 ## 10. Respondent oqimi
 
-### 10.1. Asosiy qoida
+### 10.1. Faol so‘rovnomalar va til tanlash
+
+Ikkala so‘rovda ham respondentning Bearer tokenini yuboring. Ro‘yxat yoki tafsilotlarni ochish qatnashuvni boshlamaydi.
+
+- `GET /api/v1/respondent/surveys?lang=uz&page=1&per_page=20` faol so‘rovnomalarni eng yangi e’lon qilinganidan boshlab qaytaradi. `data` massiv, `links` va `meta` sahifalash uchun. `page` 1 dan boshlanadi, `per_page` 1–100 oralig‘ida, odatda 20.
+- `GET /api/v1/respondent/surveys/{survey}?lang=uz` bitta so‘rovnomani `data` ichida qaytaradi. Faol bo‘lmagan yoki topilmagan so‘rovnoma uchun `404 NOT_FOUND` keladi.
+
+#### So‘rovnoma kartasi va filtrlar
+
+`GET /api/v1/respondent/surveys?difficulty=easy&duration=5_to_15&min_reward=30000`
+
+| Figma elementi | API maydoni va qiymati |
+| --- | --- |
+| Tashkilot | `organization_name` |
+| Tur belgisi | `survey_type` yagona savol turi yoki `mixed`. Masalan, `multiple_choice` — Ko‘p tanlovli so‘rov, `rating` — Reyting shkalalari. |
+| Qiyinlik | `difficulty` maydoni va filtri. Oson — `easy`, O‘rta — `medium`, Qiyin — `hard`. |
+| Daqiqa | `duration_minutes`. `duration` filtri 5 dan kam uchun `under_5`, 5 dan 15 gacha, ikkala chegara ham kiradi, `5_to_15`, 15 dan ortiq uchun `over_15`. |
+| Mukofot | `reward_uzs`. `min_reward` filtriga butun so‘m yuboring. Chegara qiymati ham kiradi, 0 filtrni o‘chiradi. |
+| Joy | `remaining_slots`. `null` bo‘lsa limit yo‘q. 0 bo‘lsa yangi qatnashuv yopiq. |
+| Boshlash | Faqat `can_start=true` bo‘lganda yoqing. `in_progress` holatida joy qolmagan bo‘lsa ham davom ettirish mumkin. |
+| Topshiriqlar soni | `meta.total` barcha filtrlarga mos so‘rovnomalar soni. |
+
+“Barchasi” uchun tegishli parametrni yubormang. Ma’lumoti yo‘q belgilarni yashiring. Musbat minimal mukofot, qiyinlik yoki vaqt filtri tanlansa, tegishli maydoni bo‘sh so‘rovnomalar chiqmaydi.
+
+Ro‘yxatdagi har bir element va tafsilotlar bir xil maydonlarni qaytaradi. [To‘liq JSON misoli](API-RESPONDENT-FLOW.md#browse-active-surveys).
+
+Sarlavha bo‘yicha qidirish uchun `GET /api/v1/respondent/surveys?search=xizmat&lang=uz&participation_status=not_started` so‘rovini yuboring. `search` respondentga ko‘rinadigan `title` ichidan matnni katta-kichik harflarni farqlamasdan qidiradi. Masalan, `xizmat` so‘zi “Xizmat sifati”ga mos keladi. Bo‘sh qiymat qidiruvni o‘chiradi. 100 belgidan uzun matn uchun `422 VALIDATION_ERROR` qaytadi.
+
+Ro‘yxatni filtrlash uchun `participation_status` parametriga quyidagi jadvaldan bitta qiymat yuboring. Masalan, `GET /api/v1/respondent/surveys?participation_status=in_progress` faqat joriy respondent boshlagan va hali yakunlamagan faol so‘rovnomalarni qaytaradi. Parametr berilmasa, barcha faol so‘rovnomalar chiqadi. `meta.total` filtrga mos natijalar sonini bildiradi. Sahifalash havolalarida filtr saqlanadi.
+
+| `participation_status` | Frontend harakati |
+| --- | --- |
+| `not_started` | `participation_id` bo‘sh. `locales` ichidan til tanlab, boshlashda `locale` yuboring. |
+| `in_progress` | “Davom ettirish” tugmasi orqali `participation_id` bilan saqlangan javoblarni oling. |
+| `completed` | “Yakunlangan” deb ko‘rsating. Qayta javob berish yopiq. |
+
+`lang` ixtiyoriy (`uz`, `ru`, `en`). Oldin boshlangan so‘rovnomada saqlangan til ustun. Yangi so‘rovnomada tanlangan til mavjud bo‘lmasa yoki berilmasa, `default_locale` ishlatiladi. `locale` javob tilini bildiradi. `title`, `description` va `welcome_message` shu tilda keladi. Noto‘g‘ri parametrlar uchun `422 VALIDATION_ERROR` qaytadi.
+
+#### Sahifalar bo‘ylab o‘tish
 
 Frontend backend bergan **ko‘rinadigan savollarni** render qiladi. Keyingi sahifani backend hisoblaydi. `next` har doim quyidagilardan biri:
 
@@ -978,7 +1021,7 @@ To‘liq envelope, `current_step` 8.1dagi Step bilan bir xil:
 }
 ```
 
-Start response’da saved answers **yo‘q**. Resume holatida inputlarni tiklash uchun participation GET chaqiring. Title/welcome bu response’da string, barcha translation maplar emas. Survey locale’lar ro‘yxati ham bu response’da yo‘q; respondent katalog/detail endpointi hozir mavjud emas.
+Start javobida saqlangan javoblar kelmaydi. Davom ettirishda ularni tiklash uchun participation GET chaqiring. Mavjud tillarni 10.1-bo‘limdagi `locales` maydonidan oling.
 
 Oldin yakunlangan surveyga yana participate, survey active bo‘lsa **200**:
 
@@ -1368,6 +1411,7 @@ Fieldga bog‘liq xato bo‘lmasa `fields={}`. Proxy/network xatosi backendga ye
 | 422 `SURVEY_NOT_EDITABLE` | Builderni lock qilish; statusni yangilash. |
 | 422 `INVALID_STATUS_TRANSITION` | Statusni refetch qilish; tegishli tugmalarni ko‘rsatish. |
 | 422 `SURVEY_NOT_ACTIVE` | Respondent yozishni to‘xtatish, survey vaqtincha/yakuniy yopiq holati. |
+| 422 `SURVEY_FULL` | Oxirgi joy band bo‘lgan. Kartani yangilang va “Boshlash”ni o‘chiring. |
 | 422 `SURVEY_HAS_HISTORY` | Delete taklifini olib tashlash; tarix saqlanadi. |
 | 422 `CANNOT_DELETE_LAST_PAGE` | Oxirgi page’ni saqlab qolish. |
 | 422 `INVALID_REORDER_PAYLOAD` | To‘liq to‘g‘ri ID listini qayta yuborish. |
@@ -1543,6 +1587,8 @@ Placeholderlar: `{organization}`, `{survey}`, `{page}`, `{question}`, `{option}`
 
 | Method | To‘liq path | Bo‘lim |
 | --- | --- | --- |
+| GET | `/api/v1/respondent/surveys` | 10.1 |
+| GET | `/api/v1/respondent/surveys/{survey}` | 10.1 |
 | POST | `/api/v1/respondent/surveys/{survey}/participate` | 10.2 |
 | GET | `/api/v1/respondent/participations/{participation}` | 10.7 |
 | PUT | `/api/v1/respondent/participations/{participation}/pages/{page}` | 10.3–10.6 |
@@ -1574,7 +1620,7 @@ Ping muvaffaqiyati admin/business ruxsati borligini anglatmaydi; auth/ruxsatni h
 Bu ro‘yxat frontend APIlarni taxmin qilib qurmasligi uchun:
 
 - Password reset, email verification flow, refresh-token va cookie-only login APIlari yo‘q.
-- Respondent uchun survey katalogi, alohida public survey detail, available-languages API va participation list yo‘q. Ma’lum survey ID va platformadan berilgan kontekst bilan participate qilinadi. Numeric ID public maxfiy link tokeni emas.
+- So‘rovnomalar ro‘yxati va tafsilotlari uchun autentifikatsiya talab qilinadi. Ochiq havola orqali kirish va qatnashuvlar tarixini alohida ro‘yxat qilib olish hozircha mavjud emas.
 - Start yo‘li `/participate`; `/participation` emas. Admin yo‘li `/admin/moderation/surveys`; `/admin/surveys` emas. Til querysi preview/resultsda `locale`; `lang` emas.
 - Organization a’zolarini invite/manage qilish endpointlari yo‘q; rollar permission modelida mavjud.
 - Moderation history/reviewer comment’ni o‘qish APIsi yo‘q; request-changes POST commentni yozadi, lekin survey GET uni qaytarmaydi.

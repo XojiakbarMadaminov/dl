@@ -5,6 +5,8 @@ namespace App\Modules\Survey\Models;
 use App\Exceptions\ApiException;
 use App\Models\User;
 use App\Modules\Organization\Models\Organization;
+use App\Modules\Participation\Models\Participation;
+use App\Modules\Survey\Enums\SurveyDifficulty;
 use App\Modules\Survey\Enums\SurveyStatus;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -25,6 +27,10 @@ use Illuminate\Support\Carbon;
  * @property array<string, string>|null $welcome_message
  * @property array<string, string>|null $thank_you_message
  * @property string|null $internal_note
+ * @property SurveyDifficulty|null $difficulty
+ * @property int|null $duration_minutes
+ * @property int|null $reward_uzs
+ * @property int|null $participant_limit
  * @property Carbon|null $published_at
  * @property Carbon|null $closed_at
  * @property Carbon|null $archived_at
@@ -46,6 +52,10 @@ class Survey extends Model
         'welcome_message',
         'thank_you_message',
         'internal_note',
+        'difficulty',
+        'duration_minutes',
+        'reward_uzs',
+        'participant_limit',
         'published_at',
         'closed_at',
         'archived_at',
@@ -58,6 +68,10 @@ class Survey extends Model
     {
         return [
             'status' => SurveyStatus::class,
+            'difficulty' => SurveyDifficulty::class,
+            'duration_minutes' => 'integer',
+            'reward_uzs' => 'integer',
+            'participant_limit' => 'integer',
             'locales' => 'array',
             'title' => 'array',
             'description' => 'array',
@@ -99,6 +113,12 @@ class Survey extends Model
     public function questions(): HasManyThrough
     {
         return $this->hasManyThrough(SurveyQuestion::class, SurveyPage::class, 'survey_id', 'page_id');
+    }
+
+    /** @return HasMany<Participation, $this> */
+    public function realParticipations(): HasMany
+    {
+        return $this->hasMany(Participation::class)->where('is_test', false);
     }
 
     public function assertEditable(): void

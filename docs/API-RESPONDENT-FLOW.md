@@ -2,6 +2,59 @@
 
 All participation endpoints require a Sanctum Bearer token for a `participant` account. Navigation is owned by the backend, not calculated by the client.
 
+## Browse active surveys
+
+- `GET /api/v1/respondent/surveys?lang=ru&page=1&per_page=20` returns `data` (an array), `links` and `meta`. Newest publications come first, with descending survey ID breaking ties. Page numbers start at 1. The page size defaults to 20 and accepts 1–100.
+- `GET /api/v1/respondent/surveys/{survey}?lang=ru` returns one item under `data`. Missing and inactive surveys both return `404 NOT_FOUND`.
+
+Use `GET /api/v1/respondent/surveys?search=xizmat&lang=uz` to find a case-insensitive substring in the displayed title. Only the resolved locale is searched, including the saved language of an existing participation. The query treats `%` and `_` literally. A blank or omitted search leaves the list unfiltered by title. The maximum length is 100 characters.
+
+To filter the list, pass a single `participation_status` value (`not_started`, `in_progress` or `completed`). For example, `GET /api/v1/respondent/surveys?participation_status=in_progress` returns surveys the caller can resume. Omitting the filter returns all active surveys. The filter applies before pagination, so `meta.total` counts matches and page links preserve the selection.
+
+The survey cards support combined filters such as `GET /api/v1/respondent/surveys?difficulty=easy&duration=5_to_15&min_reward=30000`.
+
+| Query parameter | Accepted values |
+| --- | --- |
+| `difficulty` | `easy`, `medium`, `hard` |
+| `duration` | `under_5` for less than 5 minutes, `5_to_15` inclusive, `over_15` for more than 15 minutes |
+| `min_reward` | Nonnegative integer in UZS. Positive amounts are inclusive. Zero disables the filter. |
+
+Omit a filter to include all values, including unknowns. A positive minimum excludes surveys without an advertised amount. All filters apply together before pagination. Display the count from `meta.total`.
+
+Both reads require a Bearer token and leave participation and analytics unchanged. All query parameters are optional. Invalid values return `422 VALIDATION_ERROR`.
+
+```json
+{
+  "data": {
+    "id": 7,
+    "title": "Отзывы",
+    "description": "Оцените сервис",
+    "organization_name": "Example Market",
+    "survey_type": "multiple_choice",
+    "difficulty": "easy",
+    "duration_minutes": 10,
+    "reward_uzs": 45000,
+    "remaining_slots": 87,
+    "can_start": true,
+    "welcome_message": null,
+    "locales": ["uz", "ru"],
+    "default_locale": "uz",
+    "locale": "ru",
+    "published_at": "2026-10-19T10:00:00+00:00",
+    "participation_id": null,
+    "participation_status": "not_started"
+  }
+}
+```
+
+For `not_started`, the server uses `lang` (`uz`, `ru`, `en`) when available on the survey and otherwise uses `default_locale`. Pass the chosen `locale` in the start request. A GET never stores the preference.
+
+For `in_progress` and `completed`, the caller's saved locale takes precedence and `participation_id` identifies their session. Completed surveys remain visible while active. Questions and answers are only available through the participation flow.
+
+The type badge uses the survey's single question type (`single_choice`, `multiple_choice`, `rating`, `short_text`, `long_text`) or `mixed` for multiple types. Empty surveys have a null type. Duration, difficulty and the advertised UZS amount are nullable. Hide unknown values. No payments or credits are created.
+
+An unlimited survey has `remaining_slots: null`. With a limit, each non-test participation reserves one place from its first start, including after completion. Use `can_start` for a new session and `participation_status=in_progress` for Resume. A full survey remains readable and resumable. If the last slot is taken between listing and starting, the start request returns `422 SURVEY_FULL`. Refresh the card.
+
 ## Start or resume
 
 `POST /api/v1/respondent/surveys/{survey}/participate`

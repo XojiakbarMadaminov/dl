@@ -123,6 +123,28 @@ class RespondentParticipationTest extends TestCase
             ->assertJsonPath('error.code', 'SURVEY_NOT_ACTIVE');
     }
 
+    public function test_survey_cards_count_non_test_slots_and_allow_resuming_a_full_survey(): void
+    {
+        $this->activeSurvey->update(['difficulty' => 'easy', 'duration_minutes' => 10, 'reward_uzs' => 45000, 'participant_limit' => 1]);
+        $list = '/api/v1/respondent/surveys';
+        $detail = $list.'/'.$this->activeSurvey->id;
+        $start = $detail.'/participate';
+        Participation::create([
+            'survey_id' => $this->activeSurvey->id, 'user_id' => $this->businessUser->id, 'is_test' => true,
+            'status' => ParticipationStatus::COMPLETED, 'locale' => 'uz', 'started_at' => now(), 'last_activity_at' => now(),
+        ]);
+        $this->actingAs($this->respondentA)->getJson($list)->assertOk()
+            ->assertJsonPath('data.0.survey_type', 'mixed')->assertJsonPath('data.0.remaining_slots', 1)
+            ->assertJsonPath('data.0.can_start', true)->assertJsonPath('data.0.organization_name', 'Participation Org')
+            ->assertJsonPath('data.0.difficulty', 'easy')->assertJsonPath('data.0.reward_uzs', 45000);
+        $id = $this->postJson($start)->assertCreated()->json('participation_id');
+        $this->actingAs($this->respondentB)->getJson($detail)->assertOk()->assertJsonPath('data.remaining_slots', 0)
+            ->assertJsonPath('data.can_start', false)->assertJsonPath('data.participation_status', 'not_started');
+        $this->postJson($start)->assertUnprocessable()->assertJsonPath('error.code', 'SURVEY_FULL');
+        $this->actingAs($this->respondentA)->postJson($start)->assertCreated()->assertJsonPath('participation_id', $id);
+        $this->assertDatabaseCount('participations', 2);
+    }
+
     public function test_respondent_participation_flow_and_answers(): void
     {
         // 1. Respondent A starts participation

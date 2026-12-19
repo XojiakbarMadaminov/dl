@@ -44,6 +44,7 @@ Every 4xx and 5xx response from Dialog APIs is formatted consistently:
 | **422** | `SURVEY_NOT_EDITABLE` | Survey is in a non-editable state (`active`, `closed`, `archived`) | Lock builder UI; show "Survey is locked" banner |
 | **422** | `INVALID_STATUS_TRANSITION` | Attempted invalid lifecycle transition (e.g. publishing draft without review) | Refresh survey status and update action buttons |
 | **422** | `SURVEY_NOT_ACTIVE` | Respondent attempted to answer non-active survey | Show "Survey not open" screen |
+| **422** | `SURVEY_FULL` | The last available slot was taken before starting | Refresh the survey card and disable new starts |
 | **422** | `UNSUPPORTED_SURVEY_LOCALE`| Requested locale is not enabled for this survey | Default to survey `default_locale` |
 | **422** | `CANNOT_DELETE_LAST_PAGE` | Attempted to delete the only remaining page in survey | Show alert: "Survey must contain at least 1 page" |
 | **422** | `SURVEY_HAS_HISTORY` | Survey has moderation or participation history and cannot be hard-deleted | Preserve history; use the supported lifecycle instead |

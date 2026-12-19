@@ -5,6 +5,7 @@ namespace App\Modules\Survey\Actions;
 use App\Exceptions\ApiException;
 use App\Modules\Identity\Enums\PlatformLocale;
 use App\Modules\Survey\Models\Survey;
+use Illuminate\Support\Arr;
 
 class UpdateSurveyAction
 {
@@ -59,6 +60,7 @@ class UpdateSurveyAction
         }
 
         $survey->update([
+            ...Arr::only($data, ['difficulty', 'duration_minutes', 'participant_limit', 'reward_uzs']),
             'default_locale' => $defaultLocale,
             'locales' => $locales,
             'title' => $title,

@@ -4523,7 +4523,7 @@
                                 {
                                     "header": [],
                                     "code": 200,
-                                    "body": "{\n  \"data\": [\n    {\n      \"id\": 1,\n      \"organization_id\": 1,\n      \"status\": \"draft\",\n      \"default_locale\": \"uz\",\n      \"locales\": [\"uz\", \"ru\", \"en\"],\n      \"title\": {\n        \"uz\": \"Mijozlar qoniqishi so\u2018rovi\",\n        \"ru\": \"\u041e\u043f\u0440\u043e\u0441 \u0443\u0434\u043e\u0432\u043b\u0435\u0442\u0432\u043e\u0440\u0435\u043d\u043d\u043e\u0441\u0442\u0438 \u043a\u043b\u0438\u0435\u043d\u0442\u043e\u0432\",\n        \"en\": \"Customer Satisfaction Survey\"\n      },\n      \"description\": null,\n      \"welcome_message\": null,\n      \"thank_you_message\": null,\n      \"internal_note\": \"Q4 Survey\",\n      \"published_at\": null,\n      \"closed_at\": null,\n      \"archived_at\": null,\n      \"created_at\": \"2026-10-17T12:00:00.000000Z\"\n    }\n  ],\n  \"links\": {\n    \"first\": \"http:\/\/localhost:8000\/api\/v1\/business\/organizations\/1\/surveys?page=1\",\n    \"last\": \"http:\/\/localhost:8000\/api\/v1\/business\/organizations\/1\/surveys?page=1\",\n    \"prev\": null,\n    \"next\": null\n  },\n  \"meta\": {\n    \"current_page\": 1,\n    \"from\": 1,\n    \"last_page\": 1,\n    \"per_page\": 20,\n    \"to\": 1,\n    \"total\": 1\n  }\n}",
+                                    "body": "{\n  \"data\": [\n    {\n      \"id\": 1,\n      \"organization_id\": 1,\n      \"status\": \"draft\",\n      \"default_locale\": \"uz\",\n      \"locales\": [\"uz\", \"ru\", \"en\"],\n      \"title\": {\n        \"uz\": \"Mijozlar qoniqishi so\u2018rovi\",\n        \"ru\": \"\u041e\u043f\u0440\u043e\u0441 \u0443\u0434\u043e\u0432\u043b\u0435\u0442\u0432\u043e\u0440\u0435\u043d\u043d\u043e\u0441\u0442\u0438 \u043a\u043b\u0438\u0435\u043d\u0442\u043e\u0432\",\n        \"en\": \"Customer Satisfaction Survey\"\n      },\n      \"description\": null,\n      \"welcome_message\": null,\n      \"thank_you_message\": null,\n      \"internal_note\": \"Q4 Survey\",\n      \"difficulty\": \"easy\",\n      \"duration_minutes\": 10,\n      \"participant_limit\": 100,\n      \"reward_uzs\": 45000,\n      \"published_at\": null,\n      \"closed_at\": null,\n      \"archived_at\": null,\n      \"created_at\": \"2026-10-17T12:00:00.000000Z\"\n    }\n  ],\n  \"links\": {\n    \"first\": \"http:\/\/localhost:8000\/api\/v1\/business\/organizations\/1\/surveys?page=1\",\n    \"last\": \"http:\/\/localhost:8000\/api\/v1\/business\/organizations\/1\/surveys?page=1\",\n    \"prev\": null,\n    \"next\": null\n  },\n  \"meta\": {\n    \"current_page\": 1,\n    \"from\": 1,\n    \"last_page\": 1,\n    \"per_page\": 20,\n    \"to\": 1,\n    \"total\": 1\n  }\n}",
                                     "name": ""
                                 }
                             ]
@@ -4564,7 +4564,7 @@
                                 ],
                                 "body": {
                                     "mode": "raw",
-                                    "raw": "{\"default_locale\":\"uz\",\"locales\":[\"en\"],\"title\":[\"architecto\"],\"description\":[\"architecto\"],\"welcome_message\":[\"architecto\"],\"thank_you_message\":[\"architecto\"],\"internal_note\":\"Q4 2026 Customer Satisfaction Track\"}"
+                                    "raw": "{\"default_locale\":\"uz\",\"locales\":[\"en\"],\"title\":[\"architecto\"],\"description\":[\"architecto\"],\"welcome_message\":[\"architecto\"],\"thank_you_message\":[\"architecto\"],\"internal_note\":\"Q4 2026 Customer Satisfaction Track\",\"difficulty\":\"easy\",\"duration_minutes\":10,\"participant_limit\":100,\"reward_uzs\":45000}"
                                 },
                                 "description": "Create a new draft survey within an organization. Selected locales must be a subset of [uz, ru, en], and default_locale must belong to selected locales."
                             },
@@ -4572,7 +4572,7 @@
                                 {
                                     "header": [],
                                     "code": 201,
-                                    "body": "{\n  \"survey\": {\n    \"id\": 1,\n    \"organization_id\": 1,\n    \"status\": \"draft\",\n    \"default_locale\": \"uz\",\n    \"locales\": [\"uz\", \"ru\", \"en\"],\n    \"title\": {\n      \"uz\": \"Mijozlar qoniqishi so\u2018rovi\",\n      \"ru\": \"\u041e\u043f\u0440\u043e\u0441 \u0443\u0434\u043e\u0432\u043b\u0435\u0442\u0432\u043e\u0440\u0435\u043d\u043d\u043e\u0441\u0442\u0438 \u043a\u043b\u0438\u0435\u043d\u0442\u043e\u0432\",\n      \"en\": \"Customer Satisfaction Survey\"\n    },\n    \"description\": null,\n    \"welcome_message\": null,\n    \"thank_you_message\": null,\n    \"internal_note\": \"Q4 Survey\",\n    \"published_at\": null,\n    \"closed_at\": null,\n    \"archived_at\": null,\n    \"created_at\": \"2026-10-17T12:00:00.000000Z\"\n  }\n}",
+                                    "body": "{\n  \"survey\": {\n    \"id\": 1,\n    \"organization_id\": 1,\n    \"status\": \"draft\",\n    \"default_locale\": \"uz\",\n    \"locales\": [\"uz\", \"ru\", \"en\"],\n    \"title\": {\n      \"uz\": \"Mijozlar qoniqishi so\u2018rovi\",\n      \"ru\": \"\u041e\u043f\u0440\u043e\u0441 \u0443\u0434\u043e\u0432\u043b\u0435\u0442\u0432\u043e\u0440\u0435\u043d\u043d\u043e\u0441\u0442\u0438 \u043a\u043b\u0438\u0435\u043d\u0442\u043e\u0432\",\n      \"en\": \"Customer Satisfaction Survey\"\n    },\n    \"description\": null,\n    \"welcome_message\": null,\n    \"thank_you_message\": null,\n    \"internal_note\": \"Q4 Survey\",\n    \"difficulty\": \"easy\",\n    \"duration_minutes\": 10,\n    \"participant_limit\": 100,\n    \"reward_uzs\": 45000,\n    \"published_at\": null,\n    \"closed_at\": null,\n    \"archived_at\": null,\n    \"created_at\": \"2026-10-17T12:00:00.000000Z\"\n  }\n}",
                                     "name": ""
                                 },
                                 {
@@ -4636,7 +4636,7 @@
                                 {
                                     "header": [],
                                     "code": 200,
-                                    "body": "{\n  \"survey\": {\n    \"id\": 1,\n    \"organization_id\": 1,\n    \"status\": \"draft\",\n    \"default_locale\": \"uz\",\n    \"locales\": [\"uz\", \"ru\", \"en\"],\n    \"title\": {\n      \"uz\": \"Mijozlar qoniqishi so\u2018rovi\",\n      \"ru\": \"\u041e\u043f\u0440\u043e\u0441 \u0443\u0434\u043e\u0432\u043b\u0435\u0442\u0432\u043e\u0440\u0435\u043d\u043d\u043e\u0441\u0442\u0438 \u043a\u043b\u0438\u0435\u043d\u0442\u043e\u0432\",\n      \"en\": \"Customer Satisfaction Survey\"\n    },\n    \"pages\": [\n      {\n        \"id\": 1,\n        \"position\": 1,\n        \"title\": {\"uz\": \"Xizmatlardan foydalanish\", \"ru\": \"\u0418\u0441\u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u043d\u0438\u0435 \u0441\u0435\u0440\u0432\u0438\u0441\u043e\u0432\", \"en\": \"Service Usage\"},\n        \"questions\": [\n          {\n            \"id\": 1,\n            \"type\": \"single_choice\",\n            \"title\": {\"uz\": \"Savol matni\", \"ru\": \"\u0422\u0435\u043a\u0441\u0442 \u0432\u043e\u043f\u0440\u043e\u0441\u0430\", \"en\": \"Question text\"},\n            \"is_required\": true,\n            \"position\": 1,\n            \"options\": [\n              {\"id\": 1, \"label\": {\"uz\": \"Ha\", \"ru\": \"\u0414\u0430\", \"en\": \"Yes\"}, \"position\": 1}\n            ]\n          }\n        ]\n      }\n    ]\n  }\n}",
+                                    "body": "{\n  \"survey\": {\n    \"id\": 1,\n    \"organization_id\": 1,\n    \"status\": \"draft\",\n    \"default_locale\": \"uz\",\n    \"locales\": [\"uz\", \"ru\", \"en\"],\n    \"title\": {\n      \"uz\": \"Mijozlar qoniqishi so\u2018rovi\",\n      \"ru\": \"\u041e\u043f\u0440\u043e\u0441 \u0443\u0434\u043e\u0432\u043b\u0435\u0442\u0432\u043e\u0440\u0435\u043d\u043d\u043e\u0441\u0442\u0438 \u043a\u043b\u0438\u0435\u043d\u0442\u043e\u0432\",\n      \"en\": \"Customer Satisfaction Survey\"\n    },\n    \"difficulty\": \"easy\",\n    \"duration_minutes\": 10,\n    \"participant_limit\": 100,\n    \"reward_uzs\": 45000,\n    \"pages\": [\n      {\n        \"id\": 1,\n        \"position\": 1,\n        \"title\": {\"uz\": \"Xizmatlardan foydalanish\", \"ru\": \"\u0418\u0441\u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u043d\u0438\u0435 \u0441\u0435\u0440\u0432\u0438\u0441\u043e\u0432\", \"en\": \"Service Usage\"},\n        \"questions\": [\n          {\n            \"id\": 1,\n            \"type\": \"single_choice\",\n            \"title\": {\"uz\": \"Savol matni\", \"ru\": \"\u0422\u0435\u043a\u0441\u0442 \u0432\u043e\u043f\u0440\u043e\u0441\u0430\", \"en\": \"Question text\"},\n            \"is_required\": true,\n            \"position\": 1,\n            \"options\": [\n              {\"id\": 1, \"label\": {\"uz\": \"Ha\", \"ru\": \"\u0414\u0430\", \"en\": \"Yes\"}, \"position\": 1}\n            ]\n          }\n        ]\n      }\n    ]\n  }\n}",
                                     "name": ""
                                 }
                             ]
@@ -4689,7 +4689,7 @@
                                 ],
                                 "body": {
                                     "mode": "raw",
-                                    "raw": "{\"default_locale\":\"uz\",\"locales\":[\"uz\"],\"title\":[\"architecto\"],\"description\":[\"architecto\"],\"welcome_message\":[\"architecto\"],\"thank_you_message\":[\"architecto\"],\"internal_note\":\"Reviewed with stakeholders.\"}"
+                                    "raw": "{\"default_locale\":\"uz\",\"locales\":[\"uz\"],\"title\":[\"architecto\"],\"description\":[\"architecto\"],\"welcome_message\":[\"architecto\"],\"thank_you_message\":[\"architecto\"],\"internal_note\":\"Reviewed with stakeholders.\",\"difficulty\":\"easy\",\"duration_minutes\":10,\"participant_limit\":100,\"reward_uzs\":45000}"
                                 },
                                 "description": "Update metadata, title, or locales of a draft survey. Surveys in active, closed, or archived status cannot be edited."
                             },
@@ -4697,7 +4697,7 @@
                                 {
                                     "header": [],
                                     "code": 200,
-                                    "body": "{\n  \"survey\": {\n    \"id\": 1,\n    \"organization_id\": 1,\n    \"status\": \"draft\",\n    \"default_locale\": \"uz\",\n    \"locales\": [\"uz\", \"ru\", \"en\"],\n    \"title\": {\"uz\": \"Mijozlar qoniqishi so\u2018rovi (Yangilangan)\"}\n  }\n}",
+                                    "body": "{\n  \"survey\": {\n    \"id\": 1,\n    \"organization_id\": 1,\n    \"status\": \"draft\",\n    \"default_locale\": \"uz\",\n    \"locales\": [\"uz\", \"ru\", \"en\"],\n    \"difficulty\": \"easy\",\n    \"duration_minutes\": 10,\n    \"participant_limit\": 100,\n    \"reward_uzs\": 45000,\n    \"title\": {\"uz\": \"Mijozlar qoniqishi so\u2018rovi (Yangilangan)\"}\n  }\n}",
                                     "name": ""
                                 },
                                 {
@@ -6279,8 +6279,142 @@
         },
         {
             "name": "Respondent",
-            "description": "\nCore respondent participation flow: starting or resuming surveys, saving page answers, and completing surveys.",
+            "description": "\nBrowse active surveys, start or resume participation, save answers and complete surveys.",
             "item": [
+                {
+                    "name": "List Active Surveys",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/respondent\/surveys",
+                            "query": [
+                                {
+                                    "key": "lang",
+                                    "value": "ru",
+                                    "description": "Preferred language. Existing participations keep their locale. Unavailable languages fall back to the survey default.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "search",
+                                    "value": "\u041e\u0442\u0437\u044b\u0432",
+                                    "description": "Find a literal part of the displayed survey title, ignoring case. Must not be greater than 100 characters.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "difficulty",
+                                    "value": "easy",
+                                    "description": "Filter by difficulty.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "duration",
+                                    "value": "5_to_15",
+                                    "description": "Estimated minutes. The middle range includes both 5 and 15.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "min_reward",
+                                    "value": "30000",
+                                    "description": "Minimum advertised amount in whole UZS (inclusive). Zero disables the filter. Must be at least 0.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "participation_status",
+                                    "value": "not_started",
+                                    "description": "Filter by your participation status. Omit to see all active surveys.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "page",
+                                    "value": "1",
+                                    "description": "Page number. Must be at least 1.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "per_page",
+                                    "value": "20",
+                                    "description": "Items per page. Defaults to 20. Must be between 1 and 100.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/v1\/respondent\/surveys?lang=ru&search=%D0%9E%D1%82%D0%B7%D1%8B%D0%B2&difficulty=easy&duration=5_to_15&min_reward=30000&participation_status=not_started&page=1&per_page=20"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Newest publications first. Each item includes only the caller's participation state (not_started, in_progress or completed).\nBrowsing never starts a participation."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n  \"data\": [\n    {\"id\":1,\"title\":\"\u041e\u0442\u0437\u044b\u0432\u044b\",\"description\":\"\u041e\u0446\u0435\u043d\u0438\u0442\u0435 \u0441\u0435\u0440\u0432\u0438\u0441\",\"organization_name\":\"Example Market\",\"survey_type\":\"multiple_choice\",\"difficulty\":\"easy\",\"duration_minutes\":10,\"reward_uzs\":45000,\"remaining_slots\":87,\"can_start\":true,\"welcome_message\":\"\u0414\u043e\u0431\u0440\u043e \u043f\u043e\u0436\u0430\u043b\u043e\u0432\u0430\u0442\u044c\",\"locales\":[\"uz\",\"ru\"],\"default_locale\":\"uz\",\"locale\":\"ru\",\"published_at\":\"2026-10-19T10:00:00+00:00\",\"participation_id\":null,\"participation_status\":\"not_started\"}\n  ],\n  \"links\":{\"first\":\"?page=1\",\"last\":\"?page=1\",\"prev\":null,\"next\":null},\n  \"meta\":{\"current_page\":1,\"from\":1,\"last_page\":1,\"per_page\":20,\"to\":1,\"total\":1}\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Get Active Survey",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/respondent\/surveys\/:survey",
+                            "query": [
+                                {
+                                    "key": "lang",
+                                    "value": "ru",
+                                    "description": "Preferred language. Existing participations keep their locale. Unavailable languages fall back to the survey default.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/v1\/respondent\/surveys\/:survey?lang=ru",
+                            "variable": [
+                                {
+                                    "id": "survey",
+                                    "key": "survey",
+                                    "value": 1,
+                                    "description": "Active survey ID."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Read localized survey information and the caller's participation state without starting or resuming a session."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"data\":{\"id\":1,\"title\":\"\u041e\u0442\u0437\u044b\u0432\u044b\",\"description\":\"\u041e\u0446\u0435\u043d\u0438\u0442\u0435 \u0441\u0435\u0440\u0432\u0438\u0441\",\"organization_name\":\"Example Market\",\"survey_type\":\"multiple_choice\",\"difficulty\":\"easy\",\"duration_minutes\":10,\"reward_uzs\":45000,\"remaining_slots\":86,\"can_start\":false,\"welcome_message\":\"\u0414\u043e\u0431\u0440\u043e \u043f\u043e\u0436\u0430\u043b\u043e\u0432\u0430\u0442\u044c\",\"locales\":[\"uz\",\"ru\"],\"default_locale\":\"uz\",\"locale\":\"ru\",\"published_at\":\"2026-10-19T10:00:00+00:00\",\"participation_id\":14,\"participation_status\":\"in_progress\"}}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 404,
+                            "body": "{\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Resource not found.\",\"fields\":{}}}",
+                            "name": ""
+                        }
+                    ]
+                },
                 {
                     "name": "Acknowledge Displayed Questions",
                     "request": {
@@ -6368,7 +6502,7 @@
                             "mode": "raw",
                             "raw": "{\"locale\":\"uz\"}"
                         },
-                        "description": "Starts participation in an ACTIVE survey or resumes an in-progress session. Guarantees exactly one participation per user per survey (`UNIQUE(survey_id, user_id)`). In-progress responses share current_step, next, next_step and can_complete with preview. Render current_step; read navigation is provisional until page submission."
+                        "description": "A new start reserves one slot. A full survey returns 422 SURVEY_FULL for new respondents. Existing sessions can still resume.\n\nStarts participation in an ACTIVE survey or resumes an in-progress session. Guarantees exactly one participation per user per survey (`UNIQUE(survey_id, user_id)`). In-progress responses share current_step, next, next_step and can_complete with preview. Render current_step; read navigation is provisional until page submission."
                     },
                     "response": [
                         {

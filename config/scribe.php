@@ -1,5 +1,6 @@
 <?php
 
+use App\Modules\Participation\Http\Documentation\RespondentSurveyOpenApiGenerator;
 use App\Modules\Results\Http\Documentation\ResultsOpenApiGenerator;
 use App\Modules\Survey\Http\Documentation\SurveyLogicOpenApiGenerator;
 use Knuckles\Scribe\Config\AuthIn;
@@ -112,7 +113,7 @@ INTRO,
             'info.version' => '1.0.0',
             'info.description' => 'Dialog survey platform API specification for frontend integration.',
         ],
-        'generators' => [SurveyLogicOpenApiGenerator::class, ResultsOpenApiGenerator::class],
+        'generators' => [SurveyLogicOpenApiGenerator::class, ResultsOpenApiGenerator::class, RespondentSurveyOpenApiGenerator::class],
     ],
 
     'groups' => [

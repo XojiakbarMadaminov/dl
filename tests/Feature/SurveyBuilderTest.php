@@ -58,6 +58,31 @@ class SurveyBuilderTest extends TestCase
         $this->organization = $orgAction->execute('Survey Org', $this->user, '123456789');
     }
 
+    public function test_survey_card_fields_are_optional_validated_and_editable_only_in_drafts(): void
+    {
+        $url = "/api/v1/business/organizations/{$this->organization->id}/surveys";
+        $this->actingAs($this->user);
+        $card = ['duration_minutes' => 10, 'difficulty' => 'easy', 'participant_limit' => 50, 'reward_uzs' => 45000];
+        $response = $this->postJson($url, [
+            'default_locale' => 'uz', 'locales' => ['uz'], 'title' => ['uz' => 'Xarid odatlari'], ...$card,
+        ])->assertCreated()->assertJson(['survey' => $card]);
+        $id = $response->json('survey.id');
+        $this->patchJson("$url/$id", [
+            'duration_minutes' => 0, 'difficulty' => 'bad', 'participant_limit' => -1, 'reward_uzs' => -1,
+        ])->assertUnprocessable()->assertJsonValidationErrors(array_keys($card), 'error.fields');
+        $this->patchJson("$url/$id", ['difficulty' => 'medium', 'participant_limit' => null])->assertOk()
+            ->assertJsonPath('survey.difficulty', 'medium')->assertJsonPath('survey.participant_limit', null)
+            ->assertJsonPath('survey.reward_uzs', 45000);
+        $survey = Survey::findOrFail($id);
+        $survey->pages()->firstOrFail()->questions()->create([
+            'type' => QuestionType::RATING, 'title' => ['uz' => 'Baholang'], 'position' => 1,
+        ]);
+        $survey->update(['status' => SurveyStatus::ACTIVE]);
+        $this->patchJson("$url/$id", ['difficulty' => 'hard'])->assertUnprocessable()->assertJsonPath('error.code', 'SURVEY_NOT_EDITABLE');
+        $this->getJson("/api/v1/respondent/surveys/$id")->assertOk()->assertJsonPath('data.survey_type', 'rating')
+            ->assertJsonPath('data.duration_minutes', 10)->assertJsonPath('data.difficulty', 'medium');
+    }
+
     public function test_can_create_survey_with_valid_locales_and_titles(): void
     {
         $response = $this->actingAs($this->user)->postJson(

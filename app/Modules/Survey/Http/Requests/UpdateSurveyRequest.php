@@ -8,6 +8,8 @@ use Illuminate\Validation\Rule;
 
 class UpdateSurveyRequest extends FormRequest
 {
+    use SurveyCardFields;
+
     public function authorize(): bool
     {
         return $this->user() !== null;
@@ -31,6 +33,7 @@ class UpdateSurveyRequest extends FormRequest
             'thank_you_message' => ['nullable', 'array'],
             'thank_you_message.*' => ['nullable', 'string'],
             'internal_note' => ['nullable', 'string', 'max:5000'],
+            ...$this->cardRules(),
         ];
     }
 
@@ -40,6 +43,7 @@ class UpdateSurveyRequest extends FormRequest
     public function bodyParameters(): array
     {
         return [
+            ...$this->cardParameters(),
             'default_locale' => [
                 'description' => 'The default survey language. Allowed values: uz, ru, en.',
                 'example' => 'uz',

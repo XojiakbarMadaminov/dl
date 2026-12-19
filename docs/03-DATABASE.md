@@ -89,6 +89,10 @@ description         jsonb nullable
 welcome_message     jsonb nullable
 thank_you_message   jsonb nullable
 internal_note       text nullable
+difficulty          varchar nullable
+duration_minutes    integer nullable
+participant_limit   integer nullable
+reward_uzs          bigint nullable
 
 published_at        timestamp nullable
 closed_at           timestamp nullable
@@ -112,6 +116,8 @@ Example:
 ```
 
 `internal_note` is internal business content and is not survey-localized in the MVP.
+
+Respondent cards show optional author-provided difficulty, estimated minutes and advertised UZS amount. There is no payout integration. A single optional participant limit counts all non-test starts under the survey row lock. No demographic quota allocation is involved.
 
 ### survey_pages
 

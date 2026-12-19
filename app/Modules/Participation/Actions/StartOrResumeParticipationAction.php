@@ -61,6 +61,11 @@ class StartOrResumeParticipationAction
             return $existing;
         }
 
+        // The survey row is locked for this transaction. Resuming never takes another slot.
+        if ($survey->participant_limit !== null && $survey->realParticipations()->count() >= $survey->participant_limit) {
+            throw new ApiException('No survey slots remain.', 'SURVEY_FULL', 422);
+        }
+
         $initialStep = $this->surveyFlow->getInitialStep($survey, $locale);
 
         return Participation::create([

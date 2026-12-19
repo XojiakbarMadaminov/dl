@@ -28,9 +28,15 @@ sequenceDiagram
 ## 2. Step-by-Step API Sequence
 
 ### Step 1: Create Draft Survey
+The survey POST and PATCH accept four optional card fields. Set any of them to `null` to clear it on PATCH. Omitted fields remain unchanged. Duration and the participant limit are positive whole numbers. Difficulty is `easy`, `medium` or `hard`. The advertised reward is a nonnegative integer in UZS for display and filtering only. The participant limit counts non-test starts. A null limit leaves participation unlimited.
+
 Endpoint: `POST /api/v1/business/organizations/{organization}/surveys`
 ```json
 {
+  "difficulty": "easy",
+  "duration_minutes": 10,
+  "participant_limit": 100,
+  "reward_uzs": 45000,
   "default_locale": "uz",
   "locales": ["uz", "ru"],
   "title": {

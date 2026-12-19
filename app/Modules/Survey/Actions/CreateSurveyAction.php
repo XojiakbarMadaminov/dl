@@ -21,7 +21,11 @@ class CreateSurveyAction
      *     description?: array<string, string>|null,
      *     welcome_message?: array<string, string>|null,
      *     thank_you_message?: array<string, string>|null,
-     *     internal_note?: string|null
+     *     internal_note?: string|null,
+     *     difficulty?: string|null,
+     *     duration_minutes?: int|null,
+     *     participant_limit?: int|null,
+     *     reward_uzs?: int|null
      * }  $data
      */
     public function execute(Organization $organization, User $creator, array $data): Survey
@@ -77,6 +81,10 @@ class CreateSurveyAction
                 'welcome_message' => $data['welcome_message'] ?? null,
                 'thank_you_message' => $data['thank_you_message'] ?? null,
                 'internal_note' => $data['internal_note'] ?? null,
+                'difficulty' => $data['difficulty'] ?? null,
+                'duration_minutes' => $data['duration_minutes'] ?? null,
+                'participant_limit' => $data['participant_limit'] ?? null,
+                'reward_uzs' => $data['reward_uzs'] ?? null,
             ]);
 
             // Create initial default first page
